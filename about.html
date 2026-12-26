@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre — MIC-1 Web Studio</title>
+  <meta name="description" content="Conheça o MIC-1 Web Studio: bancada educacional 100% client-side para estudo da arquitetura MIC-1/MAC-1, cache L1 e aritmética binária.">
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/about.html">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Arquitetura de Computadores · Bancada Web</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="btn" href="./index.html">Voltar ao Simulador</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="editorial-main">
+    <article class="editorial-card">
+      <div>
+        <p class="editorial-meta">Última atualização: 26/12/2026 · Licença MIT</p>
+        <h1>Sobre o MIC-1 Web Studio</h1>
+      </div>
+
+      <p>
+        O <strong>MIC-1 Web Studio</strong> é um conjunto gratuito de ferramentas educacionais interativas que funciona
+        <strong>100% no navegador (client-side)</strong>, criado para estudantes, monitores e professores de
+        Arquitetura e Organização de Computadores. Sem instalação, sem servidor backend e sem exigir cadastro.
+      </p>
+
+      <h2>As três ferramentas integradas</h2>
+      <ul>
+        <li>
+          <strong>Simulador MIC-1 / MAC-1:</strong> executa programas Assembly MAC-1 com visualização animada do
+          caminho de dados, barramentos A/B/C, memória de controle (ROM e MIR), ciclo de 4 subciclos, breakpoints,
+          execução reversa (Undo), histórico exportável em CSV/JSON e relatório pronto para impressão/PDF.
+        </li>
+        <li>
+          <strong>Laboratório de Cache L1:</strong> permite testar traços de endereços com diferentes mapeamentos
+          (direto, associativo por conjuntos 2/4 vias e totalmente associativo), políticas LRU/FIFO/Random,
+          Write-Through vs. Write-Back, Write-Allocate vs. No-Write-Allocate, AMAT e classificação dos 3Cs
+          (Compulsório, Capacidade e Conflito).
+        </li>
+        <li>
+          <strong>Conversor 16-bit &amp; IEEE-754:</strong> conversão bidirecional de inteiros de 16 bits em
+          complemento de 2, mini-ULA educacional com flags e decomposição visual de ponto flutuante IEEE-754
+          (precisão simples de 32 bits).
+        </li>
+      </ul>
+
+      <h2>Aviso de não afiliação</h2>
+      <p>
+        Este é um projeto independente e de código aberto inspirado nos conceitos didáticos clássicos de
+        microarquitetura MIC-1 e linguagem de máquina MAC-1. O MIC-1 Web Studio <strong>não é afiliado, endossado
+        ou patrocinado por Andrew S. Tanenbaum, Pearson Education ou qualquer editora</strong>. Todos os nomes
+        acadêmicos são citados apenas para referência educacional e bibliográfica.
+      </p>
+
+      <h2>Privacidade e processamento local</h2>
+      <p>
+        Todo código Assembly escrito no editor, traços de cache, configurações e relatórios são processados
+        localmente em JavaScript no seu dispositivo. Nenhum código de aluno ou resultado de simulação é enviado
+        a servidores externos.
+      </p>
+
+      <h2>Autoria e contato</h2>
+      <p>
+        Desenvolvido por <strong>Nicolas Damasceno de Souza</strong> sob a licença MIT.
+        Sugestões, correções de bugs e contribuições didáticas são bem-vindas via GitHub:
+        <a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">github.com/damascenogn/mic1-web-studio</a>.
+      </p>
+
+      <p>
+        Consulte também nossa <a href="./privacy.html">Política de Privacidade</a> e os
+        <a href="./terms.html">Termos de Uso</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-notes">
+        <p>Projeto educacional independente, não afiliado a Andrew S. Tanenbaum ou Pearson Education.</p>
+        <p>100% client-side — seus programas ficam apenas no seu navegador.</p>
+      </div>
+      <nav class="footer-links" aria-label="Links institucionais">
+        <a href="./index.html">Simulador</a>
+        <a href="./about.html">Sobre</a>
+        <a href="./privacy.html">Privacidade</a>
+        <a href="./terms.html">Termos</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

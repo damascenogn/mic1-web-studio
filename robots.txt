@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://damascenogn.github.io/mic1-web-studio/sitemap.xml

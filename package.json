@@ -1,0 +1,25 @@
+{
+  "name": "mic1-web-studio",
+  "version": "1.0.0",
+  "description": "100% browser-based MIC-1 / MAC-1 simulator, L1 Cache Lab, and 16-bit / IEEE-754 Converter.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "mic-1",
+    "mac-1",
+    "computer-architecture",
+    "cache-simulator",
+    "ieee-754",
+    "tanenbaum",
+    "education"
+  ],
+  "author": "Nicolas Damasceno de Souza",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/damascenogn/mic1-web-studio.git"
+  }
+}
