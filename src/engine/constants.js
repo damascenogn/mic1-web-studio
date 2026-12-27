@@ -89,3 +89,8 @@ export function toHex16(v) {
 export function toHex12(v) {
   return `0x${(v & 0x0fff).toString(16).toUpperCase().padStart(3, "0")}`;
 }
+
+/** Normalizes a language tag to "pt" or "en" (defaults to "pt"). */
+export function normalizeLang(lang = "pt") {
+  return String(lang ?? "pt").trim().toLowerCase().startsWith("en") ? "en" : "pt";
+}

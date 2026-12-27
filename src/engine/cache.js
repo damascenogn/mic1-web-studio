@@ -1,5 +1,5 @@
 /**
- * L1 Cache Simulator (Instruction and Data) for MIC-1.
+ * L1 Cache Simulator (Instruction and Data) for MIC-1 — bilingual PT/EN.
  *
  * Features:
  * - Direct-Mapped, Set-Associative, and Fully Associative organizations
@@ -8,10 +8,10 @@
  * - Write policies: Write-Through / Write-Back (with Dirty bit and Flush)
  * - Write allocation: Write-Allocate / No-Write-Allocate
  * - O(1) 3Cs miss classification (Compulsory, Capacity, Conflict) via Map shadow cache
- * - AMAT, RAM traffic, stall cycles, and standalone address-trace runner
+ * - AMAT, RAM traffic, stall cycles, and capped standalone address-trace runner
  */
 
-import { toU16, toHex12 } from "./constants.js";
+import { toU16, toHex12, normalizeLang } from "./constants.js";
 import { MainMemory } from "./memory.js";
 
 const REPLACEMENT_POLICIES = new Set(["lru", "fifo", "random"]);
@@ -22,25 +22,42 @@ const MAX_TOTAL_LINES = 128;
 const MAX_WAYS = 64;
 const MAX_BLOCK_WORDS = 16;
 const MAX_MISS_PENALTY = 100;
+const MAX_TRACE_OPS = 5000;
 
 function isPowerOfTwo(n) {
   return Number.isInteger(n) && n >= 1 && (n & (n - 1)) === 0;
 }
 
-function assertStrictInt(value, name) {
+function rangeErr(lang, msgPt, msgEn) {
+  return new RangeError(lang === "pt" ? msgPt : msgEn);
+}
+
+function assertStrictInt(value, name, lang) {
   if (typeof value !== "number" || !Number.isInteger(value)) {
-    throw new RangeError(`${name} must be an integer (got ${String(value)}).`);
+    throw rangeErr(
+      lang,
+      `${name} deve ser um número inteiro (recebido: ${String(value)}).`,
+      `${name} must be an integer (got ${String(value)}).`,
+    );
   }
   return value;
 }
 
-function assertPolicy(value, allowed, name) {
+function assertPolicy(value, allowed, name, lang) {
   if (typeof value !== "string" || value.trim() === "") {
-    throw new RangeError(`${name} must be a non-empty valid policy string (got ${String(value)}).`);
+    throw rangeErr(
+      lang,
+      `${name} deve ser uma política válida e não vazia (recebido: ${String(value)}).`,
+      `${name} must be a non-empty valid policy string (got ${String(value)}).`,
+    );
   }
   const normalized = value.trim().toLowerCase();
   if (!allowed.has(normalized)) {
-    throw new RangeError(`Invalid ${name}: '${value}'.`);
+    throw rangeErr(
+      lang,
+      `Política inválida para ${name}: '${value}'.`,
+      `Invalid ${name}: '${value}'.`,
+    );
   }
   return normalized;
 }
@@ -74,6 +91,7 @@ export class Cache {
   constructor(name, mainMemory, opts = {}) {
     this.name = name;
     this.memory = mainMemory;
+    this.lang = normalizeLang(opts.lang ?? "pt");
     this._randomSeed = Number.isInteger(opts.randomSeed) ? opts.randomSeed : 42;
     this.configure({
       numSets: opts.numSets ?? 4,
@@ -84,7 +102,13 @@ export class Cache {
       writeAllocPolicy: opts.writeAllocPolicy ?? "write_allocate",
       hitTime: opts.hitTime ?? 1,
       missPenalty: opts.missPenalty ?? 4,
+      lang: this.lang,
     });
+  }
+
+  /** Sets display/error language ("pt" or "en"). */
+  setLanguage(lang) {
+    this.lang = normalizeLang(lang);
   }
 
   /**
@@ -92,32 +116,48 @@ export class Cache {
    * @param {object} opts
    */
   configure(opts = {}) {
+    const activeLang = normalizeLang(opts.lang ?? this.lang ?? "pt");
     const numSets = assertStrictInt(
       opts.numSets !== undefined ? opts.numSets : this.numSets,
       "numSets",
+      activeLang,
     );
     const ways = assertStrictInt(
       opts.ways !== undefined ? opts.ways : this.ways,
       "ways",
+      activeLang,
     );
     const wordsPerBlock = assertStrictInt(
       opts.wordsPerBlock !== undefined ? opts.wordsPerBlock : this.wordsPerBlock,
       "wordsPerBlock",
+      activeLang,
     );
 
     if (!isPowerOfTwo(numSets)) {
-      throw new RangeError(`numSets must be a power of 2 (got ${numSets}).`);
+      throw rangeErr(
+        activeLang,
+        `numSets deve ser potência de 2 (recebido: ${numSets}).`,
+        `numSets must be a power of 2 (got ${numSets}).`,
+      );
     }
     if (ways < 1 || ways > MAX_WAYS) {
-      throw new RangeError(`ways must be between 1 and ${MAX_WAYS} (got ${ways}).`);
+      throw rangeErr(
+        activeLang,
+        `ways deve estar entre 1 e ${MAX_WAYS} (recebido: ${ways}).`,
+        `ways must be between 1 and ${MAX_WAYS} (got ${ways}).`,
+      );
     }
     if (numSets * ways > MAX_TOTAL_LINES) {
-      throw new RangeError(
+      throw rangeErr(
+        activeLang,
+        `numSets * ways deve ser <= ${MAX_TOTAL_LINES} (recebido: ${numSets * ways}).`,
         `numSets * ways must be <= ${MAX_TOTAL_LINES} (got ${numSets * ways}).`,
       );
     }
     if (!isPowerOfTwo(wordsPerBlock) || wordsPerBlock > MAX_BLOCK_WORDS) {
-      throw new RangeError(
+      throw rangeErr(
+        activeLang,
+        `wordsPerBlock deve ser potência de 2 <= ${MAX_BLOCK_WORDS} (recebido: ${wordsPerBlock}).`,
         `wordsPerBlock must be a power of 2 <= ${MAX_BLOCK_WORDS} (got ${wordsPerBlock}).`,
       );
     }
@@ -126,7 +166,9 @@ export class Cache {
     const bitsIndex = Math.log2(numSets);
     const bitsTag = 12 - bitsIndex - bitsOffset;
     if (bitsTag < 0) {
-      throw new RangeError(
+      throw rangeErr(
+        activeLang,
+        `Configuração excede o espaço de 12 bits (bitsIndex=${bitsIndex}, bitsOffset=${bitsOffset}).`,
         `Configuration exceeds 12-bit address space (bitsIndex=${bitsIndex}, bitsOffset=${bitsOffset}).`,
       );
     }
@@ -135,36 +177,48 @@ export class Cache {
       opts.replacementPolicy !== undefined ? opts.replacementPolicy : this.replacementPolicy,
       REPLACEMENT_POLICIES,
       "replacementPolicy",
+      activeLang,
     );
     const writePolicy = assertPolicy(
       opts.writePolicy !== undefined ? opts.writePolicy : this.writePolicy,
       WRITE_POLICIES,
       "writePolicy",
+      activeLang,
     );
     const writeAllocPolicy = assertPolicy(
       opts.writeAllocPolicy !== undefined ? opts.writeAllocPolicy : this.writeAllocPolicy,
       WRITE_ALLOC_POLICIES,
       "writeAllocPolicy",
+      activeLang,
     );
 
     const hitTime = assertStrictInt(
       opts.hitTime !== undefined ? opts.hitTime : this.hitTime,
       "hitTime",
+      activeLang,
     );
     const missPenalty = assertStrictInt(
       opts.missPenalty !== undefined ? opts.missPenalty : this.missPenalty,
       "missPenalty",
+      activeLang,
     );
 
     if (hitTime < 1) {
-      throw new RangeError(`hitTime must be >= 1 (got ${hitTime}).`);
+      throw rangeErr(
+        activeLang,
+        `hitTime deve ser >= 1 (recebido: ${hitTime}).`,
+        `hitTime must be >= 1 (got ${hitTime}).`,
+      );
     }
     if (missPenalty < 0 || missPenalty > MAX_MISS_PENALTY) {
-      throw new RangeError(
+      throw rangeErr(
+        activeLang,
+        `missPenalty deve estar entre 0 e ${MAX_MISS_PENALTY} (recebido: ${missPenalty}).`,
         `missPenalty must be between 0 and ${MAX_MISS_PENALTY} (got ${missPenalty}).`,
       );
     }
 
+    this.lang = activeLang;
     this.numSets = numSets;
     this.ways = ways;
     this.wordsPerBlock = wordsPerBlock;
@@ -206,7 +260,7 @@ export class Cache {
     this.fifoCounter = 0;
     this._rngState = this._randomSeed | 0;
     this._seenBlocks = new Set();
-    this._shadowFa = new Map(); // Insertion order = LRU -> MRU
+    this._shadowFa = new Map();
     this.lastEvent = null;
   }
 
@@ -408,11 +462,7 @@ export class Cache {
     return count;
   }
 
-  /**
-   * Reads a 16-bit word through the cache.
-   * @param {number} addr
-   * @returns {{ value: number, hit: boolean, event: object }}
-   */
+  /** Reads a 16-bit word through the cache. */
   read(addr) {
     this.accesses += 1;
     this.reads += 1;
@@ -483,12 +533,7 @@ export class Cache {
     return { value, hit: false, event: this.lastEvent };
   }
 
-  /**
-   * Writes a 16-bit word according to write and write-allocation policies.
-   * @param {number} addr
-   * @param {number} val
-   * @returns {{ hit: boolean, event: object }}
-   */
+  /** Writes a 16-bit word according to write and write-allocation policies. */
   write(addr, val) {
     const value = toU16(val);
     this.accesses += 1;
@@ -609,13 +654,18 @@ export class Cache {
 
   _modeDescription() {
     const pol = this.replacementPolicy.toUpperCase();
+    const isPt = this.lang === "pt";
     if (this.numSets === 1 && this.ways > 1) {
-      return `Fully Associative (${this.ways} lines, ${pol})`;
+      return isPt
+        ? `Totalmente Associativo (${this.ways} linhas, ${pol})`
+        : `Fully Associative (${this.ways} lines, ${pol})`;
     }
     if (this.ways === 1) {
-      return "Direct Mapped";
+      return isPt ? "Mapeamento Direto" : "Direct-Mapped";
     }
-    return `${this.ways}-way Set-Associative (${pol})`;
+    return isPt
+      ? `Associativo ${this.ways}-vias (${pol})`
+      : `${this.ways}-way Set-Associative (${pol})`;
   }
 
   /** Exports a serializable snapshot of cache geometry, metrics, and lines. */
@@ -684,6 +734,7 @@ export class Cache {
   /** Creates a lightweight deep clone of mutable cache state for undo snapshots. */
   cloneState() {
     return {
+      lang: this.lang,
       numSets: this.numSets,
       ways: this.ways,
       wordsPerBlock: this.wordsPerBlock,
@@ -730,6 +781,7 @@ export class Cache {
 
   /** Restores mutable cache state from a snapshot returned by `cloneState()`. */
   restoreState(snap) {
+    if (snap.lang) this.lang = normalizeLang(snap.lang);
     this.numSets = snap.numSets;
     this.ways = snap.ways;
     this.wordsPerBlock = snap.wordsPerBlock;
@@ -774,7 +826,7 @@ export class Cache {
   }
 }
 
-function parseTraceInt(token, lineNum) {
+function parseTraceInt(token, lineNum, lang) {
   const s = token.trim();
   if (/^[+-]?\d+$/.test(s)) return parseInt(s, 10);
   if (/^([+-]?)0[xX]([0-9a-fA-F]+)$/.test(s)) {
@@ -792,7 +844,11 @@ function parseTraceInt(token, lineNum) {
     const v = parseInt(m[2], 8);
     return m[1] === "-" ? -v : v;
   }
-  throw new Error(`Trace line ${lineNum}: invalid integer '${token}'.`);
+  throw new Error(
+    lang === "pt"
+      ? `Linha ${lineNum} do trace: inteiro inválido '${token}'.`
+      : `Trace line ${lineNum}: invalid integer '${token}'.`,
+  );
 }
 
 function stripTraceComments(line) {
@@ -807,56 +863,101 @@ function stripTraceComments(line) {
 /**
  * Executes a standalone memory-access trace against a fresh MainMemory + Cache.
  * Accepts lines like: `R 0x040`, `W 64 123`, `W 0x050`, or `0x040` (implicit read).
+ * Capped at 5,000 non-empty operations.
  * @param {string} traceText
  * @param {object} [config={}]
+ * @param {"pt"|"en"} [lang="pt"]
  */
-export function runAddressTrace(traceText, config = {}) {
+export function runAddressTrace(traceText, config = {}, lang = "pt") {
+  const activeLang = normalizeLang(config.lang ?? lang);
   const memory = new MainMemory();
-  const cache = new Cache(config.name ?? "Trace Cache", memory, config);
+  const defaultName = activeLang === "pt" ? "Cache do Trace" : "Trace Cache";
+  const cache = new Cache(config.name ?? defaultName, memory, {
+    ...config,
+    lang: activeLang,
+  });
   const events = [];
   const lines = String(traceText ?? "").split(/\r?\n/);
+  let opCount = 0;
 
   for (let i = 0; i < lines.length; i += 1) {
     const lineNum = i + 1;
     const clean = stripTraceComments(lines[i]);
     if (!clean) continue;
 
+    opCount += 1;
+    if (opCount > MAX_TRACE_OPS) {
+      throw rangeErr(
+        activeLang,
+        `O trace excedeu o limite máximo de ${MAX_TRACE_OPS} operações.`,
+        `Trace exceeded the maximum limit of ${MAX_TRACE_OPS} operations.`,
+      );
+    }
+
     const parts = clean.split(/[\s,]+/).filter(Boolean);
     const firstUpper = parts[0].toUpperCase();
 
     if (firstUpper === "R" || firstUpper === "READ") {
       if (parts.length !== 2) {
-        throw new Error(`Trace line ${lineNum}: READ requires exactly 1 address.`);
+        throw new Error(
+          activeLang === "pt"
+            ? `Linha ${lineNum} do trace: READ exige exatamente 1 endereço.`
+            : `Trace line ${lineNum}: READ requires exactly 1 address.`,
+        );
       }
-      const addr = parseTraceInt(parts[1], lineNum);
+      const addr = parseTraceInt(parts[1], lineNum, activeLang);
       if (addr < 0 || addr > 4095) {
-        throw new Error(`Trace line ${lineNum}: address out of bounds (0..4095): ${addr}.`);
+        throw new Error(
+          activeLang === "pt"
+            ? `Linha ${lineNum} do trace: endereço fora do limite (0..4095): ${addr}.`
+            : `Trace line ${lineNum}: address out of bounds (0..4095): ${addr}.`,
+        );
       }
       const { event } = cache.read(addr);
       events.push(event);
     } else if (firstUpper === "W" || firstUpper === "WRITE") {
       if (parts.length < 2 || parts.length > 3) {
-        throw new Error(`Trace line ${lineNum}: WRITE requires address and optional value.`);
+        throw new Error(
+          activeLang === "pt"
+            ? `Linha ${lineNum} do trace: WRITE exige endereço e valor opcional.`
+            : `Trace line ${lineNum}: WRITE requires address and optional value.`,
+        );
       }
-      const addr = parseTraceInt(parts[1], lineNum);
+      const addr = parseTraceInt(parts[1], lineNum, activeLang);
       if (addr < 0 || addr > 4095) {
-        throw new Error(`Trace line ${lineNum}: address out of bounds (0..4095): ${addr}.`);
+        throw new Error(
+          activeLang === "pt"
+            ? `Linha ${lineNum} do trace: endereço fora do limite (0..4095): ${addr}.`
+            : `Trace line ${lineNum}: address out of bounds (0..4095): ${addr}.`,
+        );
       }
-      const val = parts.length === 3 ? parseTraceInt(parts[2], lineNum) : 0;
+      const val = parts.length === 3 ? parseTraceInt(parts[2], lineNum, activeLang) : 0;
       if (val < -32768 || val > 65535) {
-        throw new Error(`Trace line ${lineNum}: write value out of 16-bit range: ${val}.`);
+        throw new Error(
+          activeLang === "pt"
+            ? `Linha ${lineNum} do trace: valor de escrita fora da faixa de 16 bits: ${val}.`
+            : `Trace line ${lineNum}: write value out of 16-bit range: ${val}.`,
+        );
       }
       const { event } = cache.write(addr, val);
       events.push(event);
     } else if (parts.length === 1) {
-      const addr = parseTraceInt(parts[0], lineNum);
+      const addr = parseTraceInt(parts[0], lineNum, activeLang);
       if (addr < 0 || addr > 4095) {
-        throw new Error(`Trace line ${lineNum}: address out of bounds (0..4095): ${addr}.`);
+        throw new Error(
+          activeLang === "pt"
+            ? `Linha ${lineNum} do trace: endereço fora do limite (0..4095): ${addr}.`
+            : `Trace line ${lineNum}: address out of bounds (0..4095): ${addr}.`,
+        );
       }
       const { event } = cache.read(addr);
       events.push(event);
     } else {
-      throw new Error(`Trace line ${lineNum}: invalid entry '${clean}'.`);
+      throw new Error(
+        activeLang === "pt"
+          ? `Linha ${lineNum} do trace: entrada inválida '${clean}'.`
+          : `Trace line ${lineNum}: invalid entry '${clean}'.`,
+      );
     }
   }
 

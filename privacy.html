@@ -3,10 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
   <title>Política de Privacidade — MIC-1 Web Studio</title>
-  <meta name="description" content="Política de Privacidade do MIC-1 Web Studio (LGPD/GDPR): execução 100% client-side, uso de armazenamento local e transparência sobre anúncios.">
+  <meta name="description" content="Política de Privacidade (LGPD/GDPR) do MIC-1 Web Studio: processamento 100% client-side, localStorage, fontes externas e transparência sobre anúncios.">
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
   <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/privacy.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/privacy.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/privacy.html">
+  <meta property="og:title" content="Política de Privacidade — MIC-1 Web Studio">
+  <meta property="og:description" content="Política de Privacidade (LGPD/GDPR) do MIC-1 Web Studio: processamento 100% client-side, localStorage, fontes externas e transparência sobre anúncios.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Política de Privacidade — MIC-1 Web Studio">
+  <meta name="twitter:description" content="Política de Privacidade (LGPD/GDPR) do MIC-1 Web Studio: processamento 100% client-side, localStorage, fontes externas e transparência sobre anúncios.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,7 +41,7 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="./index.html">
+      <a class="brand" href="./">
         <img class="brand-mark" src="./favicon.svg" alt="" width="34" height="34">
         <span class="brand-text">
           <span class="brand-title">MIC-1 Web Studio</span>
@@ -23,7 +49,8 @@
         </span>
       </a>
       <div class="header-actions">
-        <a class="btn" href="./index.html">Voltar ao Simulador</a>
+        <a class="btn btn-sm btn-ghost" href="./en/privacy.html" hreflang="en">English</a>
+        <a class="btn btn-sm btn-primary" href="./">Voltar ao Simulador</a>
       </div>
     </div>
   </header>
@@ -31,78 +58,53 @@
   <main class="editorial-main">
     <article class="editorial-card">
       <div>
-        <p class="editorial-meta">Última atualização: 26/12/2026</p>
+        <p class="editorial-meta">Última atualização: 27/12/2026</p>
         <h1>Política de Privacidade</h1>
       </div>
-
+      
       <p>
-        Esta Política de Privacidade descreve como o <strong>MIC-1 Web Studio</strong> trata informações durante
-        o uso das suas ferramentas web, em conformidade com os princípios da <strong>LGPD</strong> (Lei nº 13.709/2018)
-        e do <strong>GDPR</strong> (Regulamento Geral de Proteção de Dados da União Europeia).
+        Esta Política de Privacidade explica como o <strong>MIC-1 Web Studio</strong> trata dados durante o uso das
+        suas ferramentas web, em alinhamento com a <strong>LGPD</strong> (Lei nº 13.709/2018) e o
+        <strong>GDPR</strong> (Regulamento Geral de Proteção de Dados).
       </p>
 
       <h2>1. Ausência de servidor e não coleta de código</h2>
       <p>
-        O MIC-1 Web Studio é uma aplicação estática executada <strong>100% no navegador do usuário</strong>.
-        Não possuímos backend próprio, banco de dados remoto ou contas de usuário. Seu código Assembly MAC-1,
-        traços de cache, valores do conversor, breakpoints e históricos de execução <strong>nunca são enviados</strong>
-        para nossos servidores.
+        O aplicativo é totalmente estático e roda <strong>100% no seu navegador</strong>. Não há backend próprio,
+        banco de dados remoto ou cadastro. Seu código Assembly MAC-1, traces de cache, breakpoints e históricos
+        <strong>nunca são enviados</strong> para nossos servidores.
       </p>
 
       <h2>2. Armazenamento local (localStorage e URL)</h2>
       <p>
-        Para melhorar a experiência de estudo, o aplicativo pode salvar localmente no seu navegador
-        (via <code>localStorage</code>) preferências como idioma selecionado (PT-BR/EN), último programa editado
-        e configurações da cache. Quando você utiliza o botão <strong>Compartilhar</strong>, os dados do programa
-        são codificados exclusivamente no fragmento (<code>#</code>) da própria URL copiada por você — essa parte
-        da URL não é enviada a servidores HTTP.
-      </p>
-      <p>
-        Você pode apagar esses dados a qualquer momento limpando os dados de site nas configurações do seu navegador.
+        Para conveniência do estudante, preferências como idioma (PT-BR/EN), último programa editado, configuração
+        da cache e decisão de consentimento de cookies (se exibido) ficam salvos localmente em
+        <code>localStorage</code>. O botão <strong>Compartilhar</strong> codifica o código apenas no fragmento
+        (<code>#</code>) da URL, parte que não é transmitida em requisições HTTP.
       </p>
 
       <h2>3. Fontes externas e hospedagem</h2>
       <p>
-        As páginas carregam fontes tipográficas através do <strong>Google Fonts</strong> (<code>Space Grotesk</code>
-        e <code>IBM Plex Mono</code>) e podem ser hospedadas pelo <strong>GitHub Pages</strong>. Ao acessar o site,
-        esses provedores de infraestrutura podem processar metadados técnicos padrão de conexão (como endereço IP,
-        navegador e horário de requisição), conforme suas próprias políticas de privacidade.
+        As páginas carregam fontes tipográficas via <strong>Google Fonts</strong> e são hospedadas em infraestrutura
+        estática (como GitHub Pages ou Cloudflare Pages). Esses provedores podem registrar metadados técnicos padrão
+        de rede (endereço IP, navegador, data/hora), regidos por suas próprias políticas de privacidade.
       </p>
 
       <h2>4. Cookies e publicidade (caso ativada)</h2>
       <p>
-        Atualmente, o MIC-1 Web Studio não exibe anúncios invasivos nem rastreadores comportamentais próprios.
-        O layout reserva espaços discretos que <strong>poderão futuramente</strong> ser utilizados por redes de
-        patrocínio ou publicidade como <strong>Google AdSense</strong> ou <strong>EthicalAds</strong> para ajudar
-        a manter o projeto gratuito.
+        Por padrão, anúncios permanecem desativados. Caso redes como <strong>Google AdSense</strong> ou
+        <strong>EthicalAds</strong> sejam ativadas futuramente em domínio próprio para sustentar o projeto:
       </p>
       <ul>
-        <li>
-          Caso o Google AdSense seja ativado, terceiros (incluindo o Google) poderão utilizar cookies para veicular
-          anúncios com base em visitas anteriores a este ou a outros sites.
-        </li>
-        <li>
-          Quando aplicável, usuários podem desativar a publicidade personalizada nas Configurações de Anúncios do
-          Google ou em iniciativas de controle de privacidade como <em>YourOnlineChoices</em>.
-        </li>
-        <li>
-          O EthicalAds, caso utilizado, é uma rede voltada a desenvolvedores que não depende de cookies de
-          rastreamento entre sites.
-        </li>
+        <li>No Google AdSense, terceiros podem usar cookies para veicular anúncios com base em visitas anteriores, sendo possível gerenciar preferências nas Configurações de Anúncios do Google e no banner de consentimento.</li>
+        <li>No EthicalAds, anúncios voltados a desenvolvedores não utilizam cookies de rastreamento entre sites.</li>
       </ul>
 
-      <h2>5. Seus direitos (LGPD / GDPR)</h2>
+      <h2>5. Seus direitos e contato</h2>
       <p>
-        Como não coletamos nem armazenamos dados pessoais identificáveis em servidores próprios, o controle sobre
-        preferências locais e histórico permanece integralmente com você no seu navegador. Para dúvidas relacionadas
-        a esta política, abra uma issue no repositório público:
-        <a href="https://github.com/damascenogn/mic1-web-studio/issues" rel="noopener noreferrer" target="_blank">github.com/damascenogn/mic1-web-studio/issues</a>.
-      </p>
-
-      <h2>6. Atualizações</h2>
-      <p>
-        Esta política pode ser atualizada periodicamente para refletir mudanças técnicas ou a ativação futura de
-        parceiros de hospedagem/publicidade. A data da última revisão aparece no topo desta página.
+        Você pode remover todas as preferências locais limpando os dados do site no navegador. Para solicitações
+        relacionadas à privacidade, escreva para <a href="mailto:contato@SEU-DOMINIO.com">contato@SEU-DOMINIO.com</a> ou abra uma
+        issue em <a href="https://github.com/damascenogn/mic1-web-studio/issues" rel="noopener noreferrer" target="_blank">github.com/damascenogn/mic1-web-studio/issues</a>.
       </p>
     </article>
   </main>
@@ -110,14 +112,22 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-notes">
-        <p>Projeto educacional independente, não afiliado a Andrew S. Tanenbaum ou Pearson Education.</p>
+        <p>Projeto educacional independente — não afiliado a Andrew S. Tanenbaum ou Pearson Education.</p>
         <p>100% client-side — seus programas ficam apenas no seu navegador.</p>
+        <nav class="footer-tools-links" aria-label="Páginas das ferramentas">
+          <a href="./">MIC-1 (PT)</a>
+          <a href="./cache-lab/">Cache Lab (PT)</a>
+          <a href="./converter/">Conversor (PT)</a>
+          <a href="./en/">MIC-1 (EN)</a>
+          <a href="./en/cache-lab/">Cache Lab (EN)</a>
+          <a href="./en/converter/">Converter (EN)</a>
+        </nav>
       </div>
       <nav class="footer-links" aria-label="Links institucionais">
-        <a href="./index.html">Simulador</a>
         <a href="./about.html">Sobre</a>
         <a href="./privacy.html">Privacidade</a>
         <a href="./terms.html">Termos</a>
+        <a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a>
       </nav>
     </div>
   </footer>

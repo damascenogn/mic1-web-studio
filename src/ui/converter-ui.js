@@ -1,20 +1,40 @@
+import { APP_CONFIG } from "../config.js";
 import {
   convert16Bit,
   computeAlu16,
   decodeIeee754,
   encodeIeee754FromBits,
 } from "../engine/converter.js";
+import { getLang } from "../i18n.js";
 import { escHTML } from "./cache-lab.js";
+
+const CONV_STORAGE_KEY = APP_CONFIG.storageKeys.converter;
 
 function setText(id, val) {
   const el = document.getElementById(id);
   if (el) el.textContent = String(val ?? "");
 }
 
+function loadConverterState() {
+  try {
+    const raw = localStorage.getItem(CONV_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveConverterState(state) {
+  try {
+    localStorage.setItem(CONV_STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // Ignore storage errors.
+  }
+}
+
 function normalizeBits16(conv) {
   if (typeof conv?.bin === "string") {
-    const clean = conv.bin.replace(/[^01]/g, "").padStart(16, "0").slice(-16);
-    return clean;
+    return conv.bin.replace(/[^01]/g, "").padStart(16, "0").slice(-16);
   }
   const u16 = Number(conv?.u16 ?? 0) & 0xffff;
   return u16.toString(2).padStart(16, "0");
@@ -64,7 +84,7 @@ function renderIeeeVisual(visualEl, bits32) {
 
 /**
  * Initializes the 16-bit two's complement converter, 16-bit ALU simulator,
- * and IEEE-754 32-bit float inspector inside #view-converter.
+ * and IEEE-754 32-bit float inspector inside #view-converter with localStorage persistence.
  */
 export function initConverterUI({ t }) {
   const view = document.getElementById("view-converter");
@@ -87,7 +107,22 @@ export function initConverterUI({ t }) {
   const ieeeBitsInputEl = document.getElementById("ieee-bits-input");
   const ieeeVisualEl = document.getElementById("ieee-bits-visual");
 
-  let currentU16 = 0;
+  let currentU16 = 42;
+  let lastIeeeSource = "value";
+  let persistTimer = null;
+
+  function schedulePersist() {
+    if (persistTimer) clearTimeout(persistTimer);
+    persistTimer = setTimeout(() => {
+      saveConverterState({
+        dec: decEl?.value ?? "42",
+        aluA: aluAEl?.value ?? "15",
+        aluB: aluBEl?.value ?? "27",
+        aluOp: aluOpEl?.value ?? "add",
+        ieee: ieeeInputEl?.value ?? "-12.75",
+      });
+    }, 200);
+  }
 
   function applyConversionResult(conv, skipField = null) {
     if (!conv || conv.ok === false || conv.error) return;
@@ -125,8 +160,9 @@ export function initConverterUI({ t }) {
 
     renderBitsStrip(stripEl, u16, (bit) => {
       const toggled = (currentU16 ^ (1 << bit)) & 0xffff;
-      const res = convert16Bit(String(toggled), "u16");
+      const res = convert16Bit(String(toggled), "u16", getLang());
       applyConversionResult(res.ok !== false ? res : { ok: true, u16: toggled }, null);
+      schedulePersist();
     });
   }
 
@@ -134,7 +170,7 @@ export function initConverterUI({ t }) {
     if (!inputEl) return;
     const raw = inputEl.value.trim();
     if (!raw || raw === "-" || raw === "0x" || raw === "0X") return;
-    const res = convert16Bit(raw, baseName);
+    const res = convert16Bit(raw, baseName, getLang());
     if (!res || res.ok === false) {
       inputEl.classList.add("input-invalid");
       inputEl.setAttribute("aria-invalid", "true");
@@ -145,6 +181,7 @@ export function initConverterUI({ t }) {
     inputEl.removeAttribute("aria-invalid");
     inputEl.removeAttribute("title");
     applyConversionResult(res, baseName);
+    schedulePersist();
   }
 
   decEl?.addEventListener("input", () => handleBaseInput(decEl, "dec"));
@@ -175,15 +212,11 @@ export function initConverterUI({ t }) {
       const flagsEl = document.getElementById("alu-flags");
       if (flagsEl) {
         const flags = res?.flags || {};
-        const n = Boolean(flags.N);
-        const z = Boolean(flags.Z);
-        const c = Boolean(flags.C);
-        const v = Boolean(flags.V);
         flagsEl.innerHTML = [
-          ["N", n],
-          ["Z", z],
-          ["C", c],
-          ["V", v],
+          ["N", Boolean(flags.N)],
+          ["Z", Boolean(flags.Z)],
+          ["C", Boolean(flags.C)],
+          ["V", Boolean(flags.V)],
         ]
           .map(
             ([label, on]) =>
@@ -191,6 +224,7 @@ export function initConverterUI({ t }) {
           )
           .join("");
       }
+      schedulePersist();
     } catch (err) {
       setText("alu-res-s16", err?.message || "ERR");
     }
@@ -233,7 +267,8 @@ export function initConverterUI({ t }) {
     if (!ieeeInputEl) return;
     const raw = ieeeInputEl.value.trim();
     if (!raw) return;
-    const info = decodeIeee754(raw);
+    lastIeeeSource = "value";
+    const info = decodeIeee754(raw, getLang());
     if (!info || info.ok === false) {
       ieeeInputEl.classList.add("input-invalid");
       ieeeInputEl.setAttribute("aria-invalid", "true");
@@ -244,6 +279,7 @@ export function initConverterUI({ t }) {
     ieeeInputEl.removeAttribute("aria-invalid");
     ieeeInputEl.removeAttribute("title");
     renderIeeeInfo(info, "value");
+    schedulePersist();
   }
 
   function normalizeToBits32(raw) {
@@ -266,8 +302,9 @@ export function initConverterUI({ t }) {
     if (!ieeeBitsInputEl) return;
     const raw = ieeeBitsInputEl.value.trim();
     if (!raw) return;
+    lastIeeeSource = "bits";
     const bits32 = normalizeToBits32(raw);
-    const info = encodeIeee754FromBits(bits32);
+    const info = encodeIeee754FromBits(bits32, getLang());
     if (!info || info.ok === false) {
       ieeeBitsInputEl.classList.add("input-invalid");
       ieeeBitsInputEl.setAttribute("aria-invalid", "true");
@@ -278,13 +315,26 @@ export function initConverterUI({ t }) {
     ieeeBitsInputEl.removeAttribute("aria-invalid");
     ieeeBitsInputEl.removeAttribute("title");
     renderIeeeInfo(info, "bits");
+    schedulePersist();
   }
 
   ieeeInputEl?.addEventListener("input", updateIeeeFromValue);
   ieeeBitsInputEl?.addEventListener("input", updateIeeeFromBits);
 
-  // Initial defaults
-  const initial = convert16Bit(decEl?.value?.trim() || "42", "dec");
+  // Restore persisted state when available
+  const saved = loadConverterState();
+  if (saved && typeof saved === "object") {
+    if (decEl && saved.dec !== undefined) decEl.value = String(saved.dec);
+    if (aluAEl && saved.aluA !== undefined) aluAEl.value = String(saved.aluA);
+    if (aluBEl && saved.aluB !== undefined) aluBEl.value = String(saved.aluB);
+    if (aluOpEl && saved.aluOp && Array.from(aluOpEl.options || []).some((o) => o.value === saved.aluOp)) {
+      aluOpEl.value = saved.aluOp;
+    }
+    if (ieeeInputEl && saved.ieee !== undefined) ieeeInputEl.value = String(saved.ieee);
+  }
+
+  // Initial render
+  const initial = convert16Bit(decEl?.value?.trim() || "42", "dec", getLang());
   applyConversionResult(initial.ok !== false ? initial : { ok: true, u16: 42 }, null);
   updateAlu();
 
@@ -295,8 +345,17 @@ export function initConverterUI({ t }) {
 
   return {
     refreshLanguage() {
+      const lang = getLang();
+      const conv = convert16Bit(String(currentU16), "u16", lang);
+      if (conv && conv.ok !== false) {
+        applyConversionResult(conv, null);
+      }
       updateAlu();
-      void t;
+      if (lastIeeeSource === "bits") {
+        updateIeeeFromBits();
+      } else {
+        updateIeeeFromValue();
+      }
     },
   };
 }

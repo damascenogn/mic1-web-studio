@@ -1,5 +1,5 @@
-import { APP_CONFIG, initAdSlots } from "./config.js";
-import { getLang, toggleLang, t, applyI18nToDom } from "./i18n.js";
+import { APP_CONFIG, initAdSlots, initConsentBanner } from "./config.js";
+import { initLang, getLang, toggleLang, t, applyI18nToDom } from "./i18n.js";
 import { Mic1Simulator, compareCacheConfigs } from "./engine/processor.js";
 import { MAC1_EXAMPLES } from "./examples.js";
 import { renderDatapathSvg } from "./ui/svg-datapath.js";
@@ -18,8 +18,8 @@ import { initConverterUI } from "./ui/converter-ui.js";
 import {
   exportHistoryCsv,
   exportHistoryJson,
-  encodeCodeToHash,
-  decodeCodeFromHash,
+  encodeShareHash,
+  decodeShareHash,
   triggerLabPrintReport,
 } from "./ui/report-export.js";
 
@@ -30,14 +30,14 @@ const ALU_NAMES = { 0: "+", 1: "AND", 2: "A", 3: "~A" };
 const SH_NAMES = { 0: "NO", 1: "LSH", 2: "RSH" };
 const COND_NAMES = { 0: "NO", 1: "N", 2: "Z", 3: "UNC" };
 
-const sim = new Mic1Simulator();
+let sim = null;
 let playTimer = null;
 let saveDebounceTimer = null;
 let toastTimer = null;
 let lastCompareResults = null;
 let cacheLabHandle = null;
 let converterHandle = null;
-let lastAssemblerMsg = null;
+let lastAssemblerMsg = null; // { key, params, kind }
 
 function byId(id) {
   return document.getElementById(id);
@@ -61,11 +61,11 @@ function showToast(message, kind = "info", durationMs = 3400) {
   }, durationMs);
 }
 
-function setAssemblerMessage(text, kind = "info") {
-  lastAssemblerMsg = { text, kind };
+function setAssemblerMessage(key, params = {}, kind = "info") {
+  lastAssemblerMsg = { key, params, kind };
   const el = byId("msg-assembler");
   if (!el) return;
-  el.textContent = text;
+  el.textContent = key ? t(key, params) : "";
   el.className = `msg-assembler ${kind}`;
 }
 
@@ -124,9 +124,7 @@ function syncEditorGutter() {
   if (!editor || !gutter) return;
   const lineCount = Math.max(1, editor.value.split("\n").length);
   const lines = [];
-  for (let i = 1; i <= lineCount; i++) {
-    lines.push(i);
-  }
+  for (let i = 1; i <= lineCount; i++) lines.push(i);
   gutter.textContent = lines.join("\n");
   gutter.scrollTop = editor.scrollTop;
 }
@@ -156,16 +154,18 @@ function renderClockAndTrace(state) {
     const fase = parseInt(el.getAttribute("data-fase"), 10);
     el.classList.remove("ativa", "concluida");
     if (activeSub > 0) {
-      if (fase === activeSub) {
-        el.classList.add("ativa");
-      } else if (fase < activeSub) {
-        el.classList.add("concluida");
-      }
+      if (fase === activeSub) el.classList.add("ativa");
+      else if (fase < activeSub) el.classList.add("concluida");
     }
   });
 
-  setText("rastro-titulo", trace.microText || t("status.ready"));
-  setText("rastro-desc", trace.description || "");
+  if (Number(trace.cycle ?? 0) === 0 && activeSub === 0) {
+    setText("rastro-titulo", t("rastro.initial.title"));
+    setText("rastro-desc", t("rastro.initial.desc"));
+  } else {
+    setText("rastro-titulo", trace.microText || t("status.ready"));
+    setText("rastro-desc", trace.description || "");
+  }
 
   const listEl = byId("lista-subciclos");
   if (listEl) {
@@ -255,7 +255,6 @@ function renderListing(state) {
 
   const pc = getPcFromState(state);
   const listing = state?.listing || [];
-  // Matches index.html 4 columns: End | Hex | Bin | Assembly
   tbody.innerHTML = listing
     .map((item) => {
       const addr = Number(item.address ?? 0);
@@ -391,7 +390,6 @@ function renderHistory(state) {
     return;
   }
 
-  // processor.js exportState().history is already newest-first.
   tbody.innerHTML = filtered
     .map(
       (h) => `<tr>
@@ -437,7 +435,6 @@ function formatStopReason(state) {
 }
 
 function renderStatusAndKpis(state) {
-  // Exact index.html toolbar counters
   setText("cnt-micro", state.microCycles ?? 0);
   setText("cnt-stall", state.stallCycles ?? 0);
   setText("cnt-macro", state.macroCount ?? 0);
@@ -469,6 +466,7 @@ function renderStatusAndKpis(state) {
 }
 
 function renderAll() {
+  if (!sim) return;
   const state = sim.exportState();
   renderStatusAndKpis(state);
   renderDatapathSvg(state, t);
@@ -491,7 +489,7 @@ function handleActionError(err) {
   stopPlay();
   const msg = err?.message || String(err);
   showToast(t("status.error", { msg }), "error", 5000);
-  setAssemblerMessage(t("status.error", { msg }), "error");
+  setAssemblerMessage("status.error", { msg }, "error");
 }
 
 function stopPlay() {
@@ -513,11 +511,11 @@ function notifyIfStopped(state) {
     showToast(t("status.halted"), "ok");
     return true;
   }
-  if (state.stopReason === "breakpoint_pc" || state.stopReason === "breakpoint_mpc") {
-    showToast(formatStopReason(state).text, "warn");
-    return true;
-  }
-  if (state.stopReason === "limit") {
+  if (
+    state.stopReason === "breakpoint_pc" ||
+    state.stopReason === "breakpoint_mpc" ||
+    state.stopReason === "limit"
+  ) {
     showToast(formatStopReason(state).text, "warn");
     return true;
   }
@@ -541,13 +539,9 @@ function startPlay() {
       const mode = byId("cfg-play-mode")?.value || "micro";
       const speedVal = Math.max(40, parseInt(byId("cfg-play-speed")?.value || "450", 10) || 450);
 
-      if (mode === "subcycle") {
-        sim.stepSubcycle();
-      } else if (mode === "macro") {
-        sim.stepMacro();
-      } else {
-        sim.stepMicro();
-      }
+      if (mode === "subcycle") sim.stepSubcycle();
+      else if (mode === "macro") sim.stepMacro();
+      else sim.stepMicro();
 
       const st = sim.exportState();
       renderAll();
@@ -564,7 +558,6 @@ function startPlay() {
         return;
       }
 
-      // Also honor breakpoints when stepping continuously in play mode.
       if (st.nextSubcycle === 1) {
         const pcNow = getPcFromState(st);
         const bpPc = getBpSet(st.breakpointsPc);
@@ -596,18 +589,18 @@ function assembleFromEditor({ silentOk = false } = {}) {
   const source = editor?.value ?? "";
   try {
     saveStoredCode(source);
+    sim.setLanguage?.(getLang());
     const res = sim.loadAssembly(source);
     const wordsCount =
       res?.count ?? res?.wordCount ?? res?.listing?.length ?? sim.exportState().listing?.length ?? 0;
-    const msg = t("editor.assembledOk", { words: wordsCount });
-    setAssemblerMessage(msg, "ok");
-    if (!silentOk) showToast(msg, "ok");
+    setAssemblerMessage("editor.assembledOk", { words: wordsCount }, "ok");
+    if (!silentOk) showToast(t("editor.assembledOk", { words: wordsCount }), "ok");
     renderAll();
     return true;
   } catch (err) {
-    const msg = t("editor.assembleErr", { msg: err?.message || String(err) });
-    setAssemblerMessage(msg, "error");
-    showToast(msg, "error", 5000);
+    const rawMsg = err?.message || String(err);
+    setAssemblerMessage("editor.assembleErr", { msg: rawMsg }, "error");
+    showToast(t("editor.assembleErr", { msg: rawMsg }), "error", 5000);
     return false;
   }
 }
@@ -663,7 +656,7 @@ function readCacheConfigFromDom() {
 }
 
 function applyCacheConfigToDom(cfg) {
-  if (!cfg) return;
+  if (!cfg || typeof cfg !== "object") return;
   setSelectValueSafe(byId("cfg-mode"), [cfg.mode]);
   setSelectValueSafe(byId("cfg-sets"), [cfg.numSets]);
   setSelectValueSafe(byId("cfg-block"), [cfg.wordsPerBlock]);
@@ -673,7 +666,7 @@ function applyCacheConfigToDom(cfg) {
   const wa = normalizeWriteAllocPolicy(cfg.writeAllocPolicy);
   setSelectValueSafe(byId("cfg-alloc"), [wa, wa === "no_write_allocate" ? "nwa" : "wa"]);
   if (byId("cfg-penalty") && cfg.missPenalty !== undefined) {
-    setSelectValueSafe(byId("cfg-penalty"), [Math.max(0, Math.min(100, Number(cfg.missPenalty) || 4))]);
+    setSelectValueSafe(byId("cfg-penalty"), [Math.max(0, Math.min(100, Number(cfg.missPenalty) || 0))]);
   }
   syncCacheModeSets();
 }
@@ -686,6 +679,9 @@ function switchTool(toolName, { updateHash = true } = {}) {
     const active = btn.getAttribute("data-tool") === target;
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
+    if (btn.getAttribute("role") === "tab") {
+      btn.setAttribute("aria-selected", String(active));
+    }
   });
 
   valid.forEach((name) => {
@@ -696,18 +692,46 @@ function switchTool(toolName, { updateHash = true } = {}) {
   });
 
   if (updateHash && !window.location.hash.includes("code=")) {
-    const desired = target === "mic1" ? "" : `#${target}`;
+    const defaultTool = document.body?.dataset?.defaultTool || "mic1";
+    const desired = target === defaultTool ? "" : `#${target}`;
     if (window.location.hash !== desired) {
       history.replaceState(null, "", desired || window.location.pathname + window.location.search);
     }
   }
 }
 
-function detectToolFromHash(hash) {
+function detectInitialTool(hash) {
   const raw = String(hash || "").toLowerCase();
+  if (raw.includes("code=")) return "mic1";
   if (raw.includes("cache-lab")) return "cache-lab";
   if (raw.includes("converter")) return "converter";
+  const bodyDefault = document.body?.dataset?.defaultTool;
+  if (bodyDefault === "cache-lab" || bodyDefault === "converter" || bodyDefault === "mic1") {
+    return bodyDefault;
+  }
   return "mic1";
+}
+
+function enableTablistArrowNav(containerSelector, itemSelector) {
+  document.querySelectorAll(containerSelector).forEach((container) => {
+    container.addEventListener("keydown", (e) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+      const items = Array.from(container.querySelectorAll(itemSelector));
+      if (!items.length) return;
+      const idx = items.indexOf(document.activeElement);
+      if (idx === -1) return;
+
+      e.preventDefault();
+      let nextIdx = idx;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % items.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + items.length) % items.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = items.length - 1;
+
+      items[nextIdx].focus();
+      items[nextIdx].click();
+    });
+  });
 }
 
 function bindInspectorTabs() {
@@ -726,35 +750,54 @@ function bindInspectorTabs() {
       });
     });
   });
+  enableTablistArrowNav(".abas", ".aba[data-aba]");
+}
+
+function applySharedHash(hash) {
+  const { code, cacheCfg } = decodeShareHash(hash);
+  if (cacheCfg) {
+    applyCacheConfigToDom(cacheCfg);
+    const normalized = readCacheConfigFromDom();
+    saveStoredCacheCfg(normalized);
+    try {
+      sim.configureCaches(normalized);
+    } catch {
+      // Ignore invalid shared cache settings.
+    }
+  }
+  if (code !== null) {
+    const editor = byId("editor-asm");
+    if (editor) {
+      editor.value = code;
+      syncEditorGutter();
+      assembleFromEditor({ silentOk: true });
+    }
+    return true;
+  }
+  return Boolean(cacheCfg);
 }
 
 function bindEvents() {
-  // Navigation between the 3 tools
   document.querySelectorAll("#nav-tools .tool-tab[data-tool]").forEach((btn) => {
     btn.addEventListener("click", () => {
       switchTool(btn.getAttribute("data-tool"));
     });
   });
+  enableTablistArrowNav("#nav-tools", ".tool-tab[data-tool]");
 
   window.addEventListener("hashchange", () => {
-    const decoded = decodeCodeFromHash(window.location.hash);
-    if (decoded !== null) {
-      const editor = byId("editor-asm");
-      if (editor) {
-        editor.value = decoded;
-        syncEditorGutter();
-        assembleFromEditor({ silentOk: true });
+    if (window.location.hash.includes("code=") || window.location.hash.includes("cfg=")) {
+      if (applySharedHash(window.location.hash)) {
         showToast(t("share.restored"), "ok");
       }
       switchTool("mic1", { updateHash: false });
       return;
     }
-    switchTool(detectToolFromHash(window.location.hash), { updateHash: false });
+    switchTool(detectInitialTool(window.location.hash), { updateHash: false });
   });
 
   bindInspectorTabs();
 
-  // Editor & gutter sync
   const editor = byId("editor-asm");
   if (editor) {
     editor.addEventListener("input", () => {
@@ -767,7 +810,6 @@ function bindEvents() {
     });
   }
 
-  // Example selector
   byId("select-example")?.addEventListener("change", (e) => {
     const id = e.target.value;
     const ex = MAC1_EXAMPLES.find((item) => item.id === id);
@@ -781,10 +823,8 @@ function bindEvents() {
     }
   });
 
-  // Assemble button
   byId("btn-assemble")?.addEventListener("click", () => assembleFromEditor());
 
-  // Simulation controls
   byId("btn-subcycle")?.addEventListener("click", () => {
     try {
       stopPlay();
@@ -860,7 +900,6 @@ function bindEvents() {
 
   byId("btn-play")?.addEventListener("click", startPlay);
 
-  // Breakpoint clear buttons
   byId("btn-clear-bps-asm")?.addEventListener("click", () => {
     try {
       const bps = getBpSet(sim.exportState().breakpointsPc);
@@ -883,11 +922,9 @@ function bindEvents() {
     }
   });
 
-  // Memory & History filters
   byId("mem-filter")?.addEventListener("input", () => renderMemory(sim.exportState()));
   byId("filter-hist")?.addEventListener("input", () => renderHistory(sim.exportState()));
 
-  // Export CSV / JSON (chronological order for spreadsheet/report readability)
   byId("btn-export-csv")?.addEventListener("click", () => {
     try {
       const chronological = [...(sim.exportState().history || [])].reverse();
@@ -908,7 +945,6 @@ function bindEvents() {
     }
   });
 
-  // Cache config controls
   byId("cfg-mode")?.addEventListener("change", syncCacheModeSets);
 
   byId("btn-apply-cache")?.addEventListener("click", () => {
@@ -940,7 +976,7 @@ function bindEvents() {
     try {
       const source = byId("editor-asm")?.value ?? "";
       const baseCfg = readCacheConfigFromDom();
-      const results = compareCacheConfigs(source, baseCfg.missPenalty, 500);
+      const results = compareCacheConfigs(source, baseCfg.missPenalty, 500, getLang());
       lastCompareResults = results;
       renderCompareResults(results, "tbody-compare", "compare-bars", "wrap-compare", t);
       showToast(t("cache.cmp.done", { n: results?.length ?? 0 }), "ok");
@@ -949,9 +985,9 @@ function bindEvents() {
     }
   });
 
-  // Global actions: language, share, print
   byId("btn-lang")?.addEventListener("click", () => {
-    toggleLang();
+    const lang = toggleLang();
+    sim?.setLanguage?.(lang);
     applyI18nToDom(document);
     populateExamples();
     if (playTimer) {
@@ -960,16 +996,27 @@ function bindEvents() {
     }
     cacheLabHandle?.refreshLanguage?.();
     converterHandle?.refreshLanguage?.();
-    renderAll();
-    if (lastAssemblerMsg?.text) {
-      setAssemblerMessage(lastAssemblerMsg.text, lastAssemblerMsg.kind);
+    if (lastCompareResults) {
+      try {
+        const source = byId("editor-asm")?.value ?? "";
+        const baseCfg = readCacheConfigFromDom();
+        lastCompareResults = compareCacheConfigs(source, baseCfg.missPenalty, 500, lang);
+      } catch {
+        // Keep existing comparison snapshot on transient editor syntax errors.
+      }
     }
+    renderAll();
+    if (lastAssemblerMsg?.key) {
+      setAssemblerMessage(lastAssemblerMsg.key, lastAssemblerMsg.params, lastAssemblerMsg.kind);
+    }
+    initConsentBanner(t, () => initAdSlots(document));
   });
 
   byId("btn-share")?.addEventListener("click", async () => {
     try {
       const code = byId("editor-asm")?.value ?? "";
-      const hash = encodeCodeToHash(code);
+      const cacheCfg = readCacheConfigFromDom();
+      const hash = encodeShareHash({ code, cacheCfg });
       const shareUrl = `${window.location.origin}${window.location.pathname}${window.location.search}${hash}`;
       history.replaceState(null, "", hash);
 
@@ -988,7 +1035,6 @@ function bindEvents() {
     triggerLabPrintReport();
   });
 
-  // Keyboard shortcuts
   document.addEventListener("keydown", (e) => {
     const tag = (document.activeElement?.tagName || "").toUpperCase();
     const isEditable =
@@ -997,7 +1043,6 @@ function bindEvents() {
       tag === "SELECT" ||
       document.activeElement?.isContentEditable;
 
-    // Ctrl+Enter works even inside the editor
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
       e.preventDefault();
       assembleFromEditor();
@@ -1030,15 +1075,20 @@ function bindEvents() {
 }
 
 function bootstrap() {
+  const initialLang = initLang();
+  sim = new Mic1Simulator({ lang: initialLang });
+  sim.setLanguage?.(initialLang);
+
   applyI18nToDom(document);
   initAdSlots(document);
+  initConsentBanner(t, () => initAdSlots(document));
   populateExamples();
 
   const savedCacheCfg = loadStoredCacheCfg();
   if (savedCacheCfg) {
     applyCacheConfigToDom(savedCacheCfg);
     try {
-      sim.configureCaches(savedCacheCfg);
+      sim.configureCaches(readCacheConfigFromDom());
     } catch {
       // Ignore invalid persisted cache settings.
     }
@@ -1049,11 +1099,20 @@ function bootstrap() {
   cacheLabHandle = initStandaloneCacheLab({ t, notify: showToast });
   converterHandle = initConverterUI({ t });
 
-  const fromHash = decodeCodeFromHash(window.location.hash);
+  const { code: hashCode, cacheCfg: hashCfg } = decodeShareHash(window.location.hash);
+  if (hashCfg) {
+    applyCacheConfigToDom(hashCfg);
+    try {
+      sim.configureCaches(readCacheConfigFromDom());
+    } catch {
+      // Ignore invalid shared cache settings.
+    }
+  }
+
   const fromStorage = loadStoredCode();
   const initialCode =
-    fromHash !== null
-      ? fromHash
+    hashCode !== null
+      ? hashCode
       : fromStorage !== null && fromStorage.trim().length > 0
         ? fromStorage
         : MAC1_EXAMPLES[0]?.code || "";
@@ -1067,11 +1126,11 @@ function bootstrap() {
   bindEvents();
   assembleFromEditor({ silentOk: true });
 
-  if (fromHash !== null) {
+  if (hashCode !== null || hashCfg !== null) {
     showToast(t("share.restored"), "ok");
     switchTool("mic1", { updateHash: false });
   } else {
-    switchTool(detectToolFromHash(window.location.hash), { updateHash: false });
+    switchTool(detectInitialTool(window.location.hash), { updateHash: false });
   }
 }
 

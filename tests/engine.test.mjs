@@ -830,11 +830,11 @@ test("decodeIeee754 and encodeIeee754FromBits handle -12.5, 0, -0, Infinity, NaN
   assert.equal(negZero.hex, "0x80000000");
 
   const posInf = decodeIeee754(Infinity);
-  assert.equal(posInf.classification, "+Infinity");
+  assert.equal(posInf.classification, "+Infinito");
   assert.equal(posInf.hex, "0x7F800000");
 
   const negInf = decodeIeee754(-Infinity);
-  assert.equal(negInf.classification, "-Infinity");
+  assert.equal(negInf.classification, "-Infinito");
   assert.equal(negInf.hex, "0xFF800000");
 
   const nan = decodeIeee754(NaN);
@@ -850,3 +850,137 @@ test("decodeIeee754 and encodeIeee754FromBits handle -12.5, 0, -0, Infinity, NaN
   assert.equal(encodeIeee754FromBits("101").ok, false);
   assert.equal(encodeIeee754FromBits("0".repeat(31) + "2").ok, false);
 });
+
+// ============================================================
+// 8. Station 1A: Trace Cap & Strict PT/EN Localization
+// ============================================================
+
+test("runAddressTrace enforces 5000-operation cap with localized RangeError", () => {
+  const okTrace = Array.from({ length: 5000 }, (_, i) => `R ${i & 0x0fff}`).join("\n");
+  const okRes = runAddressTrace(okTrace, { numSets: 4, ways: 1, wordsPerBlock: 4 }, "pt");
+  assert.equal(okRes.summary.accesses, 5000);
+
+  const tooLong = `${okTrace}\n; comment ignored\nR 0x001`;
+  assert.throws(
+    () => runAddressTrace(tooLong, { numSets: 4, ways: 1, wordsPerBlock: 4 }, "pt"),
+    (err) => err instanceof RangeError && /5000/.test(err.message) && /limite/i.test(err.message),
+  );
+  assert.throws(
+    () => runAddressTrace(tooLong, { numSets: 4, ways: 1, wordsPerBlock: 4, lang: "en" }),
+    (err) => err instanceof RangeError && /5000/.test(err.message) && /limit/i.test(err.message),
+  );
+});
+
+test("assemble emits pure PT or EN AssemblyError messages with error codes", () => {
+  assert.throws(
+    () => assemble("LODD EQU 1\nHALT", "pt"),
+    (err) => err instanceof AssemblyError && err.code === "EQU_SHADOW" && /Linha 1:/.test(err.message) && !/Line 1:/i.test(err.message),
+  );
+  assert.throws(
+    () => assemble("LODD EQU 1\nHALT", "en"),
+    (err) => err instanceof AssemblyError && err.code === "EQU_SHADOW" && /Line 1:/.test(err.message) && !/Linha 1:/i.test(err.message),
+  );
+  assert.throws(
+    () => assemble("", "pt"),
+    (err) => err instanceof AssemblyError && err.code === "EMPTY_SOURCE" && /vazio/.test(err.message),
+  );
+  assert.throws(
+    () => assemble("", "en"),
+    (err) => err instanceof AssemblyError && err.code === "EMPTY_SOURCE" && /empty/.test(err.message),
+  );
+});
+
+test("Mic1Simulator, ControlStore, and Cache stay strictly in PT or EN and switch via setLanguage", () => {
+  const romPt = createControlStore("pt");
+  const romEn = createControlStore("en");
+  assert.match(romPt[0].toObject("pt").comment, /Busca instrução/);
+  assert.match(romEn[0].toObject("en").comment, /Fetch instruction/);
+
+  const simPt = new Mic1Simulator({ lang: "pt" });
+  simPt.loadAssembly(MAC1_EXAMPLES[0].code);
+  const initPt = simPt.exportState();
+  assert.match(initPt.trace.microText, /Pronto para iniciar/);
+  assert.match(initPt.trace.description, /Passo Subciclo/);
+  assert.equal(initPt.iCache.mode, "Mapeamento Direto");
+
+  simPt.stepMicro();
+  const stPt = simPt.exportState();
+  assert.match(stPt.trace.subcycles[0], /Subciclo 1 \(Busca Controle\)/);
+  assert.match(stPt.trace.subcycles[3], /Próximo MPC/);
+  assert.match(stPt.history[0].comment, /Busca instrução/);
+
+  // Switch dynamically to EN
+  simPt.setLanguage("en");
+  const stEnAfter = simPt.exportState();
+  assert.equal(stEnAfter.lang, "en");
+  assert.equal(stEnAfter.iCache.mode, "Direct-Mapped");
+  assert.match(stEnAfter.mir.comment, /Fetch instruction/);
+  assert.match(stEnAfter.history[0].comment, /Fetch instruction/);
+  assert.match(stEnAfter.trace.description, /Fetch instruction/);
+
+  const simEn = new Mic1Simulator({ lang: "en" });
+  simEn.loadAssembly(MAC1_EXAMPLES[0].code);
+  simEn.stepMicro();
+  const stEn = simEn.exportState();
+  assert.match(stEn.trace.subcycles[0], /Subcycle 1 \(Control Fetch\)/);
+  assert.match(stEn.trace.subcycles[3], /Next MPC/);
+  assert.match(stEn.mir.comment, /Fetch instruction/);
+  assert.match(stEn.nextMir.comment, /Increment PC/);
+  assert.equal(stEn.dCache.mode, "Direct-Mapped");
+
+  // Cache localized errors and modes
+  const mem = new MainMemory();
+  assert.throws(
+    () => new Cache("c", mem, { numSets: 3, lang: "pt" }),
+    (err) => err instanceof RangeError && /potência de 2/.test(err.message),
+  );
+  assert.throws(
+    () => new Cache("c", mem, { numSets: 3, lang: "en" }),
+    (err) => err instanceof RangeError && /power of 2/.test(err.message),
+  );
+});
+
+test("compareCacheConfigs emits pure PT or EN names and descriptions without mixing", () => {
+  const pt = compareCacheConfigs(MAC1_EXAMPLES[4].code, 4, 500, "pt");
+  const en = compareCacheConfigs(MAC1_EXAMPLES[4].code, 4, 500, "en");
+  assert.equal(pt.length, 6);
+  assert.equal(en.length, 6);
+
+  assert.match(pt[0].name, /Direto/);
+  assert.match(pt[0].description, /palavras/);
+  assert.doesNotMatch(pt[0].description, /words/);
+  assert.match(pt[5].name, /Totalm\. Assoc\./);
+  assert.match(pt[5].description, /conj\./);
+
+  assert.match(en[0].name, /Direct/);
+  assert.match(en[0].description, /words/);
+  assert.doesNotMatch(en[0].description, /palavras/);
+  assert.match(en[5].name, /Fully Assoc\./);
+  assert.match(en[5].description, /set/);
+});
+
+test("convert16Bit, decodeIeee754, and encodeIeee754FromBits emit pure PT or EN text", () => {
+  const cPt = convert16Bit("-5", "dec", "pt");
+  const cEn = convert16Bit("-5", "dec", "en");
+  assert.match(cPt.twosSteps[1], /Inverter/);
+  assert.match(cEn.twosSteps[1], /Invert/);
+
+  assert.match(convert16Bit("", "dec", "pt").error, /vazio/);
+  assert.match(convert16Bit("", "dec", "en").error, /empty/);
+
+  const infPt = decodeIeee754(Infinity, "pt");
+  const infEn = decodeIeee754(Infinity, "en");
+  assert.equal(infPt.classification, "+Infinito");
+  assert.match(infPt.formula, /Expoente/);
+  assert.equal(infEn.classification, "+Infinity");
+  assert.match(infEn.formula, /Exponent/);
+
+  const encPt = encodeIeee754FromBits("11111111100000000000000000000000", "pt");
+  const encEn = encodeIeee754FromBits("11111111100000000000000000000000", "en");
+  assert.equal(encPt.classification, "-Infinito");
+  assert.equal(encEn.classification, "-Infinity");
+
+  assert.match(encodeIeee754FromBits("101", "pt").error, /Esperados/);
+  assert.match(encodeIeee754FromBits("101", "en").error, /Expected/);
+});
+

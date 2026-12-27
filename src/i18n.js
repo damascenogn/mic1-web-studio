@@ -14,12 +14,42 @@ const MESSAGES = {
     "btn.lang": "EN",
     "btn.lang.title": "Alternar idioma (Português / English)",
     "btn.share": "Compartilhar",
-    "btn.share.title": "Copiar link com o código MAC-1 atual",
+    "btn.share.title": "Copiar link com o código e cache atuais",
     "btn.print": "Relatório PDF",
     "btn.print.title": "Imprimir relatório da sessão",
     "btn.theme": "Tema",
     "btn.github": "GitHub",
     "footer.note": "100% client-side no navegador • Baseado na arquitetura MIC-1 / MAC-1 de Andrew S. Tanenbaum",
+    "footer.independent": "Projeto educacional independente — não afiliado a Andrew S. Tanenbaum ou Pearson Education.",
+    "footer.clientSide": "100% client-side — seus programas ficam apenas no seu navegador.",
+    "footer.about": "Sobre",
+    "footer.privacy": "Privacidade",
+    "footer.terms": "Termos",
+    "footer.github": "GitHub",
+
+    // Accessibility labels
+    "aria.skipLink": "Ir para o conteúdo principal",
+    "aria.controls": "Controles de execução",
+    "aria.clockPhases": "Fases do relógio de 4 subciclos",
+    "aria.inspectorTabs": "Painéis de inspeção",
+    "aria.editorAsm": "Código Assembly MAC-1",
+    "aria.playMode": "Modo de reprodução",
+    "aria.playSpeed": "Velocidade da animação",
+    "aria.memFilter": "Filtrar memória principal",
+    "aria.histFilter": "Filtrar histórico",
+    "aria.footerLinks": "Links institucionais",
+    "aria.adSlot": "Publicidade",
+    "aria.ieeeVisual": "Visualização de sinal, expoente e mantissa IEEE-754",
+    "aria.mic1View": "Simulador MIC-1 / MAC-1",
+    "aria.cacheLabView": "Laboratório de Cache L1",
+    "aria.converterView": "Conversor 16-bit e IEEE-754",
+
+    // Consent banner
+    "consent.aria": "Preferências de privacidade e anúncios",
+    "consent.text": "Podemos exibir anúncios opcionais para manter esta ferramenta gratuita.",
+    "consent.privacyLink": "Política de Privacidade",
+    "consent.accept": "Aceitar anúncios",
+    "consent.essential": "Apenas essenciais",
 
     // MIC-1 Editor & Assembler
     "editor.title": "Editor MAC-1",
@@ -30,6 +60,7 @@ const MESSAGES = {
     "editor.assembledOk": "Programa montado com sucesso ({words} palavra(s)).",
     "editor.assembledCount": "{words} palavra(s) carregada(s)",
     "editor.assembleErr": "Erro de montagem: {msg}",
+    "editor.waitingAssemble": "Aguardando montagem.",
     "editor.clearBps": "Limpar BPs",
     "editor.bpsCount": "{count} BP(s)",
     "editor.loadedExample": "Exemplo carregado: {title}",
@@ -56,8 +87,28 @@ const MESSAGES = {
     "ctrl.mode.subcycle": "Subciclo",
     "ctrl.mode.micro": "Micro",
     "ctrl.mode.macro": "Macro",
+    "play.mode.macro": "Macro",
     "ctrl.speed": "Velocidade",
     "ctrl.shortcuts": "Atalhos: Ctrl+Enter Montar • F7 Subciclo • F8 Micro • F9 Executar • Ctrl+Z Desfazer",
+
+    // Cycle options
+    "opt.cycles.0": "0 ciclos",
+    "opt.cycles.2": "2 ciclos",
+    "opt.cycles.4": "4 ciclos",
+    "opt.cycles.8": "8 ciclos",
+    "opt.cycles.12": "12 ciclos",
+
+    // Clock phases & initial trace
+    "phase.1.num": "Subciclo 1",
+    "phase.1.name": "Carga MIR",
+    "phase.2.num": "Subciclo 2",
+    "phase.2.name": "Leitura A/B → Latch",
+    "phase.3.num": "Subciclo 3",
+    "phase.3.name": "ULA / Shift / Mem",
+    "phase.4.num": "Subciclo 4",
+    "phase.4.name": "Bus C & Próx. MPC",
+    "rastro.initial.title": "Pronto para iniciar",
+    "rastro.initial.desc": "Clique em Subciclo (F7), Micro (F8) ou Play para acompanhar cada fase do ciclo de clock.",
 
     // Status & Stop Reasons
     "status.ready": "Pronto",
@@ -75,24 +126,24 @@ const MESSAGES = {
     "status.nextSub": "Próx.: S{n}",
 
     // Tabs inside MIC-1 view
-    "tab.datapath": "Datapath",
     "tab.assembler": "Montador",
+    "tab.datapath": "Datapath",
     "tab.memory": "Memória",
     "tab.rom": "ROM",
     "tab.history": "Histórico",
-    "tab.cache": "Caches",
+    "tab.cache": "Caches L1",
 
     // Metrics & KPIs
-    "kpi.microCycles": "Ciclos Micro",
-    "kpi.stalls": "Stalls Cache",
+    "kpi.microCycles": "Micro",
+    "kpi.stalls": "Stalls",
     "kpi.totalCycles": "Ciclos Totais",
-    "kpi.macros": "Macroinstruções",
+    "kpi.macros": "Macros",
     "kpi.cpiBase": "CPI Base",
     "kpi.cpiEff": "CPI Efetivo",
-    "kpi.ramTraffic": "Tráfego RAM",
+    "kpi.ramTraffic": "RAM",
     "kpi.amat": "AMAT",
-    "kpi.dirty": "Linhas Sujas",
-    "kpi.3cs": "Misses 3C",
+    "kpi.dirty": "Sujas",
+    "kpi.3cs": "3Cs",
     "kpi.cyclesUnit": "ciclos",
     "kpi.wordsUnit": "pal.",
 
@@ -111,9 +162,9 @@ const MESSAGES = {
     // Listing & Memory
     "listing.title": "Listagem Montada",
     "listing.col.bp": "BP",
-    "listing.col.addr": "End.",
+    "listing.col.addr": "End",
     "listing.col.label": "Rótulo",
-    "listing.col.source": "Código",
+    "listing.col.source": "Assembly",
     "listing.col.hex": "Hex",
     "mem.title": "Memória Principal (4096 × 16 bits)",
     "mem.filter": "Filtrar endereço, rótulo ou instrução...",
@@ -154,24 +205,27 @@ const MESSAGES = {
     "bp.clearedAsm": "Breakpoints de PC removidos.",
     "bp.clearedRom": "Breakpoints de MPC removidos.",
 
-    // Cache Config & Display (MIC-1 + Standalone Lab)
+    // Cache Config & Display
     "cache.title": "Subsistema de Cache L1 (I-Cache & D-Cache)",
+    "cache.labTitle": "Cache do Lab",
+    "cache.directMapped": "Mapeamento Direto",
+    "cache.noAlloc": "Sem Aloc.",
     "cache.mode": "Mapeamento",
     "cache.mode.direto": "Direto (1-way)",
-    "cache.mode.assoc2": "Conjunto Assoc. 2-way",
-    "cache.mode.assoc4": "Conjunto Assoc. 4-way",
-    "cache.mode.fa4": "Total Assoc. (4 linhas)",
-    "cache.mode.fa8": "Total Assoc. (8 linhas)",
+    "cache.mode.assoc2": "Assoc. 2-way",
+    "cache.mode.assoc4": "Assoc. 4-way",
+    "cache.mode.fa4": "Total Assoc. (4)",
+    "cache.mode.fa8": "Total Assoc. (8)",
     "cache.sets": "Conjuntos",
-    "cache.block": "Palavras / Bloco",
+    "cache.block": "Bloco (pal.)",
     "cache.repl": "Substituição",
-    "cache.write": "Política de Escrita",
+    "cache.write": "Escrita",
     "cache.write.wt": "Write-Through",
     "cache.write.wb": "Write-Back",
-    "cache.alloc": "Alocação na Escrita",
+    "cache.alloc": "Alocação",
     "cache.alloc.wa": "Write-Allocate",
     "cache.alloc.nwa": "No-Write-Allocate",
-    "cache.penalty": "Penalidade Miss",
+    "cache.penalty": "Penalidade",
     "cache.apply": "Aplicar Cache",
     "cache.flush": "Flush D-Cache",
     "cache.compare": "Comparar 6 Cenários",
@@ -203,23 +257,30 @@ const MESSAGES = {
     "cache.3c.conflict": "Conflito",
     "cache.infoFmt": "{mode} • {sets}×{ways} • B={block} • {repl} • T:{t}/I:{i}/O:{o} bits",
     "cache.compareTitle": "Comparativo de Arquiteturas de Cache",
+    "cache.cmp.title": "Comparativo de Arquiteturas de Cache",
     "cache.cmp.config": "Cenário",
     "cache.cmp.hitRate": "Hit Rate",
     "cache.cmp.misses": "Misses",
     "cache.cmp.amat": "AMAT",
     "cache.cmp.stalls": "Stalls",
-    "cache.cmp.cycles": "Ciclos Totais",
-    "cache.cmp.ram": "Tráfego RAM",
+    "cache.cmp.cycles": "Ciclos",
+    "cache.cmp.ram": "RAM",
     "cache.cmp.best": "Melhor",
     "cache.cmp.done": "Comparação concluída ({n} cenários).",
     "cache.cmp.barsCycles": "Ciclos Totais",
     "cache.cmp.barsRam": "Tráfego RAM (palavras)",
+    "cache.scenario.direct1": "Direto (4×1, B=1, WT)",
+    "cache.scenario.2way": "2-Way (2×2, B=1, LRU)",
+    "cache.scenario.4way": "4-Way (2×4, B=1, LRU)",
+    "cache.scenario.fa4": "Total Assoc. (1×4, B=1, LRU)",
+    "cache.scenario.direct2": "Direto (4×1, B=2, WT)",
+    "cache.scenario.2wayWb": "2-Way (4×2, B=2, WB)",
 
     // Standalone Cache Lab
     "lab.title": "Laboratório Independente de Cache",
     "lab.subtitle": "Teste traces manuais de endereços (R/W) em diferentes geometrias e políticas.",
     "lab.preset": "Trace de exemplo",
-    "lab.traceLabel": "Trace de endereços (um por linha, ex.: R 0x010 ou W 24)",
+    "lab.traceLabel": "Trace de endereços (ex.: R 0x010 ou W 24)",
     "lab.run": "Simular Trace",
     "lab.flush": "Limpar / Resetar",
     "lab.compare": "Comparar 6 Cenários",
@@ -236,12 +297,12 @@ const MESSAGES = {
     "lab.events.col.detail": "Detalhes",
 
     // Converter & IEEE-754
-    "conv.title": "Conversor 16-bit & ULA",
+    "conv.title": "Conversor 16-bit & Complemento de 2",
     "conv.subtitle": "Representação em complemento de 2, manipulação direta de bits e operações de ULA.",
     "conv.dec": "Decimal (S16: -32768 a 32767)",
     "conv.u16": "Sem sinal (U16: 0 a 65535)",
-    "conv.hex": "Hexadecimal (0x0000 a 0xFFFF)",
-    "conv.oct": "Octal (0 a 177777)",
+    "conv.hex": "Hexadecimal",
+    "conv.oct": "Octal",
     "conv.bitsTitle": "Bits (15 → 0) — clique para inverter",
     "conv.ones": "Complemento de 1",
     "conv.twos": "Complemento de 2 (-x)",
@@ -251,10 +312,14 @@ const MESSAGES = {
     "alu.a": "Operando A (S16)",
     "alu.b": "Operando B (S16)",
     "alu.op": "Operação",
-    "alu.result": "Resultado",
+    "alu.op.shrArith": "SAR (A >> 1 aritm.)",
+    "alu.op.shrLogic": "SHR (A >>> 1 lógico)",
+    "alu.result": "Resultado (S16 / U16)",
+    "alu.hex": "Hexadecimal",
+    "alu.bin": "Binário",
     "alu.flags": "Flags (N / Z / C / V)",
-    "ieee.title": "Inspetor IEEE-754 (Precisão Simples 32-bit)",
-    "ieee.value": "Valor decimal (ex.: -12.75, 0.1, Infinity, NaN)",
+    "ieee.title": "Inspetor IEEE-754 (32-bit)",
+    "ieee.value": "Valor decimal",
     "ieee.bits": "32 bits (binário ou hex)",
     "ieee.sign": "Sinal (1 bit)",
     "ieee.exp": "Expoente (8 bits)",
@@ -264,11 +329,34 @@ const MESSAGES = {
     "ieee.formula": "Fórmula decodificada",
 
     // Share & Clipboard
-    "share.copied": "Link com o código copiado para a área de transferência!",
+    "share.copied": "Link com código e configuração de cache copiado!",
     "share.fallback": "Link pronto na barra de endereços (copie manualmente).",
-    "share.restored": "Código restaurado a partir do link compartilhado.",
+    "share.restored": "Sessão restaurada a partir do link compartilhado.",
 
-    // SVG labels
+    // SVG Static & Dynamic labels
+    "svg.title": "Esquemático interativo do caminho de dados, hierarquia de memória cache L1 e unidade de controle da MIC-1",
+    "svg.zone.datapath": "Caminho de Dados (Datapath · 16 bits)",
+    "svg.zone.memory": "Hierarquia de Memória (L1 & RAM 4K×16)",
+    "svg.zone.control": "Unidade de Controle (Microprograma 256×32)",
+    "svg.zone.legend": "Legenda do Esquemático",
+    "svg.legend.active": "Ativo no subciclo",
+    "svg.legend.hit": "Cache HIT",
+    "svg.legend.miss": "Cache MISS",
+    "svg.legend.control": "Controle",
+    "svg.legend.shortcuts": "Atalhos: Ctrl+Enter Montar · F7 Subciclo · F8 Micro · F9 Executar · Ctrl+Z Desfazer",
+    "svg.bus.a": "BUS A",
+    "svg.bus.c": "BUS C (escrita)",
+    "svg.bus.addr": "ADDR",
+    "svg.block.regbank": "Banco de Registradores",
+    "svg.block.alu": "ULA (16 bits)",
+    "svg.block.shifter": "Deslocador",
+    "svg.block.icache": "I-Cache (L1 Instruções)",
+    "svg.block.dcache": "D-Cache (L1 Dados)",
+    "svg.block.ram": "RAM Principal",
+    "svg.block.ramSub": "4096 × 16 bits",
+    "svg.block.seq": "Lógica Seq.",
+    "svg.block.inc": "Inc (+1)",
+    "svg.block.rom": "ROM de Controle (256 × 32 bits)",
     "svg.ramTraffic": "RAM: {w} pal.",
     "svg.cacheMini": "{hr}% ({h}H/{m}M)",
     "svg.noOp": "NO",
@@ -288,12 +376,42 @@ const MESSAGES = {
     "btn.lang": "PT",
     "btn.lang.title": "Switch language (English / Português)",
     "btn.share": "Share",
-    "btn.share.title": "Copy link with current MAC-1 code",
+    "btn.share.title": "Copy link with current code and cache config",
     "btn.print": "PDF Report",
     "btn.print.title": "Print session report",
     "btn.theme": "Theme",
     "btn.github": "GitHub",
     "footer.note": "100% client-side in your browser • Based on Andrew S. Tanenbaum's MIC-1 / MAC-1 architecture",
+    "footer.independent": "Independent educational project — not affiliated with Andrew S. Tanenbaum or Pearson Education.",
+    "footer.clientSide": "100% client-side — your programs stay exclusively in your browser.",
+    "footer.about": "About",
+    "footer.privacy": "Privacy",
+    "footer.terms": "Terms",
+    "footer.github": "GitHub",
+
+    // Accessibility labels
+    "aria.skipLink": "Skip to main content",
+    "aria.controls": "Execution controls",
+    "aria.clockPhases": "4-subcycle clock phases",
+    "aria.inspectorTabs": "Inspector panels",
+    "aria.editorAsm": "MAC-1 Assembly code",
+    "aria.playMode": "Playback mode",
+    "aria.playSpeed": "Animation speed",
+    "aria.memFilter": "Filter main memory",
+    "aria.histFilter": "Filter execution history",
+    "aria.footerLinks": "Institutional links",
+    "aria.adSlot": "Advertisement",
+    "aria.ieeeVisual": "IEEE-754 sign, exponent, and mantissa bit visualization",
+    "aria.mic1View": "MIC-1 / MAC-1 Simulator",
+    "aria.cacheLabView": "L1 Cache Lab",
+    "aria.converterView": "16-bit and IEEE-754 Converter",
+
+    // Consent banner
+    "consent.aria": "Privacy and advertising preferences",
+    "consent.text": "We may display optional ads to help keep this educational tool free.",
+    "consent.privacyLink": "Privacy Policy",
+    "consent.accept": "Accept ads",
+    "consent.essential": "Essential only",
 
     // MIC-1 Editor & Assembler
     "editor.title": "MAC-1 Editor",
@@ -304,6 +422,7 @@ const MESSAGES = {
     "editor.assembledOk": "Program assembled successfully ({words} word(s)).",
     "editor.assembledCount": "{words} word(s) loaded",
     "editor.assembleErr": "Assembly error: {msg}",
+    "editor.waitingAssemble": "Waiting to assemble.",
     "editor.clearBps": "Clear BPs",
     "editor.bpsCount": "{count} BP(s)",
     "editor.loadedExample": "Loaded example: {title}",
@@ -330,8 +449,28 @@ const MESSAGES = {
     "ctrl.mode.subcycle": "Subcycle",
     "ctrl.mode.micro": "Micro",
     "ctrl.mode.macro": "Macro",
+    "play.mode.macro": "Macro",
     "ctrl.speed": "Speed",
     "ctrl.shortcuts": "Shortcuts: Ctrl+Enter Assemble • F7 Subcycle • F8 Micro • F9 Run • Ctrl+Z Undo",
+
+    // Cycle options
+    "opt.cycles.0": "0 cycles",
+    "opt.cycles.2": "2 cycles",
+    "opt.cycles.4": "4 cycles",
+    "opt.cycles.8": "8 cycles",
+    "opt.cycles.12": "12 cycles",
+
+    // Clock phases & initial trace
+    "phase.1.num": "Subcycle 1",
+    "phase.1.name": "Load MIR",
+    "phase.2.num": "Subcycle 2",
+    "phase.2.name": "Read A/B → Latch",
+    "phase.3.num": "Subcycle 3",
+    "phase.3.name": "ALU / Shift / Mem",
+    "phase.4.num": "Subcycle 4",
+    "phase.4.name": "Bus C & Next MPC",
+    "rastro.initial.title": "Ready to start",
+    "rastro.initial.desc": "Click Subcycle (F7), Micro (F8), or Play to follow each phase of the clock cycle.",
 
     // Status & Stop Reasons
     "status.ready": "Ready",
@@ -349,24 +488,24 @@ const MESSAGES = {
     "status.nextSub": "Next: S{n}",
 
     // Tabs inside MIC-1 view
-    "tab.datapath": "Datapath",
     "tab.assembler": "Assembler",
+    "tab.datapath": "Datapath",
     "tab.memory": "Memory",
     "tab.rom": "ROM",
     "tab.history": "History",
-    "tab.cache": "Caches",
+    "tab.cache": "L1 Caches",
 
     // Metrics & KPIs
-    "kpi.microCycles": "Micro Cycles",
-    "kpi.stalls": "Cache Stalls",
+    "kpi.microCycles": "Micro",
+    "kpi.stalls": "Stalls",
     "kpi.totalCycles": "Total Cycles",
-    "kpi.macros": "Macroinstructions",
+    "kpi.macros": "Macros",
     "kpi.cpiBase": "Base CPI",
     "kpi.cpiEff": "Effective CPI",
-    "kpi.ramTraffic": "RAM Traffic",
+    "kpi.ramTraffic": "RAM",
     "kpi.amat": "AMAT",
-    "kpi.dirty": "Dirty Lines",
-    "kpi.3cs": "3C Misses",
+    "kpi.dirty": "Dirty",
+    "kpi.3cs": "3Cs",
     "kpi.cyclesUnit": "cycles",
     "kpi.wordsUnit": "w",
 
@@ -387,7 +526,7 @@ const MESSAGES = {
     "listing.col.bp": "BP",
     "listing.col.addr": "Addr",
     "listing.col.label": "Label",
-    "listing.col.source": "Source",
+    "listing.col.source": "Assembly",
     "listing.col.hex": "Hex",
     "mem.title": "Main Memory (4096 × 16-bit)",
     "mem.filter": "Filter address, label, or instruction...",
@@ -430,22 +569,25 @@ const MESSAGES = {
 
     // Cache Config & Display
     "cache.title": "L1 Cache Subsystem (I-Cache & D-Cache)",
+    "cache.labTitle": "Lab Cache",
+    "cache.directMapped": "Direct Mapped",
+    "cache.noAlloc": "No-Alloc",
     "cache.mode": "Mapping",
-    "cache.mode.direto": "Direct-Mapped (1-way)",
-    "cache.mode.assoc2": "2-Way Set Associative",
-    "cache.mode.assoc4": "4-Way Set Associative",
-    "cache.mode.fa4": "Fully Associative (4 lines)",
-    "cache.mode.fa8": "Fully Associative (8 lines)",
+    "cache.mode.direto": "Direct (1-way)",
+    "cache.mode.assoc2": "2-Way Assoc.",
+    "cache.mode.assoc4": "4-Way Assoc.",
+    "cache.mode.fa4": "Fully Assoc. (4)",
+    "cache.mode.fa8": "Fully Assoc. (8)",
     "cache.sets": "Sets",
-    "cache.block": "Words / Block",
+    "cache.block": "Block (words)",
     "cache.repl": "Replacement",
-    "cache.write": "Write Policy",
+    "cache.write": "Write",
     "cache.write.wt": "Write-Through",
     "cache.write.wb": "Write-Back",
-    "cache.alloc": "Write Allocation",
+    "cache.alloc": "Allocation",
     "cache.alloc.wa": "Write-Allocate",
     "cache.alloc.nwa": "No-Write-Allocate",
-    "cache.penalty": "Miss Penalty",
+    "cache.penalty": "Penalty",
     "cache.apply": "Apply Cache",
     "cache.flush": "Flush D-Cache",
     "cache.compare": "Compare 6 Scenarios",
@@ -477,23 +619,30 @@ const MESSAGES = {
     "cache.3c.conflict": "Conflict",
     "cache.infoFmt": "{mode} • {sets}×{ways} • B={block} • {repl} • T:{t}/I:{i}/O:{o} bits",
     "cache.compareTitle": "Cache Architecture Comparison",
+    "cache.cmp.title": "Cache Architecture Comparison",
     "cache.cmp.config": "Scenario",
     "cache.cmp.hitRate": "Hit Rate",
     "cache.cmp.misses": "Misses",
     "cache.cmp.amat": "AMAT",
     "cache.cmp.stalls": "Stalls",
-    "cache.cmp.cycles": "Total Cycles",
-    "cache.cmp.ram": "RAM Traffic",
+    "cache.cmp.cycles": "Cycles",
+    "cache.cmp.ram": "RAM",
     "cache.cmp.best": "Best",
     "cache.cmp.done": "Comparison complete ({n} scenarios).",
     "cache.cmp.barsCycles": "Total Cycles",
     "cache.cmp.barsRam": "RAM Traffic (words)",
+    "cache.scenario.direct1": "Direct (4×1, B=1, WT)",
+    "cache.scenario.2way": "2-Way (2×2, B=1, LRU)",
+    "cache.scenario.4way": "4-Way (2×4, B=1, LRU)",
+    "cache.scenario.fa4": "Fully Assoc. (1×4, B=1, LRU)",
+    "cache.scenario.direct2": "Direct (4×1, B=2, WT)",
+    "cache.scenario.2wayWb": "2-Way (4×2, B=2, WB)",
 
     // Standalone Cache Lab
     "lab.title": "Standalone Cache Lab",
     "lab.subtitle": "Experiment with manual address traces (R/W) across cache geometries and policies.",
     "lab.preset": "Sample trace",
-    "lab.traceLabel": "Address trace (one per line, e.g. R 0x010 or W 24)",
+    "lab.traceLabel": "Address trace (e.g. R 0x010 or W 24)",
     "lab.run": "Simulate Trace",
     "lab.flush": "Clear / Reset",
     "lab.compare": "Compare 6 Scenarios",
@@ -510,12 +659,12 @@ const MESSAGES = {
     "lab.events.col.detail": "Details",
 
     // Converter & IEEE-754
-    "conv.title": "16-bit Converter & ALU",
+    "conv.title": "16-bit Converter & Two's Complement",
     "conv.subtitle": "Two's complement representation, clickable bit toggles, and ALU flag inspector.",
     "conv.dec": "Signed Decimal (S16: -32768 to 32767)",
     "conv.u16": "Unsigned (U16: 0 to 65535)",
-    "conv.hex": "Hexadecimal (0x0000 to 0xFFFF)",
-    "conv.oct": "Octal (0 to 177777)",
+    "conv.hex": "Hexadecimal",
+    "conv.oct": "Octal",
     "conv.bitsTitle": "Bits (15 → 0) — click to toggle",
     "conv.ones": "One's Complement",
     "conv.twos": "Two's Complement (-x)",
@@ -525,10 +674,14 @@ const MESSAGES = {
     "alu.a": "Operand A (S16)",
     "alu.b": "Operand B (S16)",
     "alu.op": "Operation",
-    "alu.result": "Result",
+    "alu.op.shrArith": "SAR (A >> 1 arith.)",
+    "alu.op.shrLogic": "SHR (A >>> 1 logical)",
+    "alu.result": "Result (S16 / U16)",
+    "alu.hex": "Hexadecimal",
+    "alu.bin": "Binary",
     "alu.flags": "Flags (N / Z / C / V)",
-    "ieee.title": "IEEE-754 Inspector (Single Precision 32-bit)",
-    "ieee.value": "Decimal value (e.g. -12.75, 0.1, Infinity, NaN)",
+    "ieee.title": "IEEE-754 Inspector (32-bit)",
+    "ieee.value": "Decimal value",
     "ieee.bits": "32 bits (binary or hex)",
     "ieee.sign": "Sign (1 bit)",
     "ieee.exp": "Exponent (8 bits)",
@@ -538,11 +691,34 @@ const MESSAGES = {
     "ieee.formula": "Decoded formula",
 
     // Share & Clipboard
-    "share.copied": "Shareable link with code copied to clipboard!",
+    "share.copied": "Shareable link with code and cache config copied!",
     "share.fallback": "Shareable link updated in the address bar (copy manually).",
-    "share.restored": "Code restored from shared link.",
+    "share.restored": "Session restored from shared link.",
 
-    // SVG labels
+    // SVG Static & Dynamic labels
+    "svg.title": "Interactive schematic of the MIC-1 datapath, L1 cache memory hierarchy, and control unit",
+    "svg.zone.datapath": "Datapath (16-bit)",
+    "svg.zone.memory": "Memory Hierarchy (L1 & RAM 4K×16)",
+    "svg.zone.control": "Control Unit (Microprogram 256×32)",
+    "svg.zone.legend": "Schematic Legend",
+    "svg.legend.active": "Active in subcycle",
+    "svg.legend.hit": "Cache HIT",
+    "svg.legend.miss": "Cache MISS",
+    "svg.legend.control": "Control",
+    "svg.legend.shortcuts": "Shortcuts: Ctrl+Enter Assemble · F7 Subcycle · F8 Micro · F9 Run · Ctrl+Z Undo",
+    "svg.bus.a": "BUS A",
+    "svg.bus.c": "BUS C (write)",
+    "svg.bus.addr": "ADDR",
+    "svg.block.regbank": "Register Bank",
+    "svg.block.alu": "ALU (16-bit)",
+    "svg.block.shifter": "Shifter",
+    "svg.block.icache": "I-Cache (L1 Instructions)",
+    "svg.block.dcache": "D-Cache (L1 Data)",
+    "svg.block.ram": "Main RAM",
+    "svg.block.ramSub": "4096 × 16 bits",
+    "svg.block.seq": "Seq. Logic",
+    "svg.block.inc": "Inc (+1)",
+    "svg.block.rom": "Control ROM (256 × 32 bits)",
     "svg.ramTraffic": "RAM: {w} w",
     "svg.cacheMini": "{hr}% ({h}H/{m}M)",
     "svg.noOp": "NO",
@@ -554,6 +730,12 @@ const MESSAGES = {
 };
 
 function detectInitialLang() {
+  if (typeof document !== "undefined") {
+    const bodyDefault = document.body?.dataset?.defaultLang;
+    if (bodyDefault === "en" || bodyDefault === "pt") {
+      return bodyDefault;
+    }
+  }
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === "pt" || saved === "en") return saved;
@@ -566,6 +748,17 @@ function detectInitialLang() {
 }
 
 let currentLang = detectInitialLang();
+
+/**
+ * Re-initializes language (useful when DOM body dataset becomes available).
+ */
+export function initLang() {
+  currentLang = detectInitialLang();
+  if (typeof document !== "undefined" && document.documentElement) {
+    document.documentElement.lang = currentLang === "pt" ? "pt-BR" : "en";
+  }
+  return currentLang;
+}
 
 /**
  * Returns active UI language code ("pt" | "en").
@@ -612,7 +805,7 @@ export function t(key, params = {}) {
 }
 
 /**
- * Applies translations to DOM elements carrying data-i18n* attributes.
+ * Applies translations to DOM elements carrying data-i18n* attributes and toggles .edu-lang blocks.
  */
 export function applyI18nToDom(root = document) {
   if (!root || !root.querySelectorAll) return;
@@ -639,5 +832,11 @@ export function applyI18nToDom(root = document) {
   root.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
     const key = el.getAttribute("data-i18n-aria-label");
     if (key) el.setAttribute("aria-label", t(key));
+  });
+
+  root.querySelectorAll(".edu-lang[data-lang]").forEach((el) => {
+    const active = el.getAttribute("data-lang") === currentLang;
+    el.classList.toggle("is-active", active);
+    el.setAttribute("aria-hidden", String(!active));
   });
 }

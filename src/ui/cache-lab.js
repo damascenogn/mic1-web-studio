@@ -1,6 +1,10 @@
+import { APP_CONFIG } from "../config.js";
 import { runAddressTrace } from "../engine/cache.js";
 import { CACHE_TRACE_PRESETS } from "../examples.js";
 import { getLang } from "../i18n.js";
+
+const TRACE_KEY = APP_CONFIG.storageKeys.trace;
+const LAB_CFG_KEY = APP_CONFIG.storageKeys.labCfg;
 
 /**
  * Escapes untrusted strings for safe HTML interpolation (XSS defense).
@@ -87,6 +91,17 @@ function setText(id, val) {
   if (el) el.textContent = String(val);
 }
 
+function localizedCacheMode(cacheState, t) {
+  const sets = Number(cacheState?.numSets ?? 1);
+  const ways = Number(cacheState?.ways ?? 1);
+  const repl = String(cacheState?.replacementPolicy || "lru").toUpperCase();
+  if (sets === 1 && ways > 1) {
+    return `${t("cache.mode.fa4").replace(/\s*\(\d+\)\s*$/, "")} (${ways}, ${repl})`;
+  }
+  if (ways === 1) return t("cache.directMapped");
+  return `${ways}-Way (${repl})`;
+}
+
 /**
  * Renders top-level cache KPIs and the decoded last cache access banner.
  */
@@ -96,8 +111,7 @@ export function renderCacheSummary(state, t = (k) => k) {
   const ic = state.iCache || {};
   const dc = state.dCache || {};
 
-  const dirty = dc.dirtyLines ?? 0;
-  setText("cnt-dirty", dirty);
+  setText("cnt-dirty", dc.dirtyLines ?? 0);
 
   const iAcc = Number(ic.accesses ?? 0);
   const dAcc = Number(dc.accesses ?? 0);
@@ -126,7 +140,6 @@ export function renderCacheSummary(state, t = (k) => k) {
     kpi3c.title = `${t("cache.3c.compulsory")}: ${cComp} • ${t("cache.3c.capacity")}: ${cCap} • ${t("cache.3c.conflict")}: ${cConf}`;
   }
 
-  // Last access breakdown
   const titleEl = document.getElementById("access-title");
   const badgeEl = document.getElementById("access-badge");
   const bitsEl = document.getElementById("access-bits");
@@ -197,7 +210,7 @@ export function renderCacheSummary(state, t = (k) => k) {
     if (ev.writeBack) {
       chips.push(`<span class="bit-chip chip-wb">${escHTML(t("cache.wb"))}</span>`);
     } else if (ev.type === "WRITE" && !ev.allocated && !hit) {
-      chips.push(`<span class="bit-chip chip-wt">No-Alloc</span>`);
+      chips.push(`<span class="bit-chip chip-wt">${escHTML(t("cache.noAlloc"))}</span>`);
     }
 
     const stall = Number(ev.stallCycles ?? ev.stall ?? 0);
@@ -260,7 +273,7 @@ export function renderCacheTable(cacheState, tbodyId, badgeId, infoId, showDirty
   const infoEl = infoId ? document.getElementById(infoId) : null;
   if (infoEl) {
     infoEl.textContent = t("cache.infoFmt", {
-      mode: cacheState.mode || "Direct Mapped",
+      mode: localizedCacheMode(cacheState, t),
       sets: cacheState.numSets ?? 1,
       ways: cacheState.ways ?? 1,
       block: cacheState.wordsPerBlock ?? 1,
@@ -357,7 +370,7 @@ export function renderCompareResults(results, tbodyId, barsId, wrapId, t = (k) =
   const list = Array.isArray(results) ? results : [];
   if (!list.length) return;
 
-  const getLabel = (r) => r.label || r.name || r.configLabel || "Config";
+  const getLabel = (r) => r.label || r.name || r.configLabel || "—";
   const getCycles = (r) => Number(r.totalCycles ?? r.stallCycles ?? r.cycles ?? 0);
   const getRam = (r) =>
     Number(
@@ -469,7 +482,47 @@ export function renderCompareResults(results, tbodyId, barsId, wrapId, t = (k) =
   }
 }
 
-function getStandaloneConfig() {
+function loadStoredLabTrace() {
+  try {
+    return localStorage.getItem(TRACE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function saveStoredLabTrace(text) {
+  try {
+    localStorage.setItem(TRACE_KEY, String(text ?? ""));
+  } catch {
+    // Ignore storage errors.
+  }
+}
+
+function loadStoredLabCfg() {
+  try {
+    const raw = localStorage.getItem(LAB_CFG_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveStoredLabCfg(cfg) {
+  try {
+    localStorage.setItem(LAB_CFG_KEY, JSON.stringify(cfg));
+  } catch {
+    // Ignore storage errors.
+  }
+}
+
+function setSelectSafe(el, value) {
+  if (!el || value === undefined || value === null) return;
+  const str = String(value);
+  const hasOpt = Array.from(el.options || []).some((o) => o.value === str);
+  if (hasOpt) el.value = str;
+}
+
+function getStandaloneConfig(t) {
   const modeVal = document.getElementById("lab-mode")?.value || "direto";
   const setsVal = document.getElementById("lab-sets")?.value || "4";
   const blockVal = Math.max(1, parseInt(document.getElementById("lab-block")?.value || "1", 10) || 1);
@@ -481,7 +534,7 @@ function getStandaloneConfig() {
 
   const { numSets, ways } = parseCacheMode(modeVal, setsVal);
   return {
-    name: "Lab Cache",
+    name: t("cache.labTitle"),
     mode: modeVal,
     numSets,
     ways,
@@ -492,6 +545,19 @@ function getStandaloneConfig() {
     hitTime: 1,
     missPenalty: penaltyVal,
   };
+}
+
+function applyStoredLabCfg(cfg) {
+  if (!cfg || typeof cfg !== "object") return;
+  setSelectSafe(document.getElementById("lab-mode"), cfg.mode);
+  setSelectSafe(document.getElementById("lab-sets"), cfg.numSets);
+  setSelectSafe(document.getElementById("lab-block"), cfg.wordsPerBlock);
+  setSelectSafe(document.getElementById("lab-repl"), normalizeReplacementPolicy(cfg.replacementPolicy));
+  setSelectSafe(document.getElementById("lab-write"), normalizeWritePolicy(cfg.writePolicy));
+  setSelectSafe(document.getElementById("lab-alloc"), normalizeWriteAllocPolicy(cfg.writeAllocPolicy));
+  if (cfg.missPenalty !== undefined) {
+    setSelectSafe(document.getElementById("lab-penalty"), Math.max(0, Math.min(100, Number(cfg.missPenalty) || 0)));
+  }
 }
 
 function syncLabModeSets() {
@@ -510,11 +576,12 @@ function syncLabModeSets() {
   }
 }
 
-function buildStandaloneScenarios(penalty) {
+function buildStandaloneScenarios(penalty, t) {
   const safePenalty = Math.max(0, Math.min(100, Number.isInteger(penalty) ? penalty : 4));
   return [
     {
-      label: "Direto (4×1, B=1, WT)",
+      labelKey: "cache.scenario.direct1",
+      label: t("cache.scenario.direct1"),
       numSets: 4,
       ways: 1,
       wordsPerBlock: 1,
@@ -525,7 +592,8 @@ function buildStandaloneScenarios(penalty) {
       missPenalty: safePenalty,
     },
     {
-      label: "2-Way (2×2, B=1, LRU)",
+      labelKey: "cache.scenario.2way",
+      label: t("cache.scenario.2way"),
       numSets: 2,
       ways: 2,
       wordsPerBlock: 1,
@@ -536,7 +604,8 @@ function buildStandaloneScenarios(penalty) {
       missPenalty: safePenalty,
     },
     {
-      label: "4-Way (2×4, B=1, LRU)",
+      labelKey: "cache.scenario.4way",
+      label: t("cache.scenario.4way"),
       numSets: 2,
       ways: 4,
       wordsPerBlock: 1,
@@ -547,7 +616,8 @@ function buildStandaloneScenarios(penalty) {
       missPenalty: safePenalty,
     },
     {
-      label: "Full-Assoc (1×4, B=1, LRU)",
+      labelKey: "cache.scenario.fa4",
+      label: t("cache.scenario.fa4"),
       numSets: 1,
       ways: 4,
       wordsPerBlock: 1,
@@ -558,7 +628,8 @@ function buildStandaloneScenarios(penalty) {
       missPenalty: safePenalty,
     },
     {
-      label: "Direto (4×1, B=2, WT)",
+      labelKey: "cache.scenario.direct2",
+      label: t("cache.scenario.direct2"),
       numSets: 4,
       ways: 1,
       wordsPerBlock: 2,
@@ -569,7 +640,8 @@ function buildStandaloneScenarios(penalty) {
       missPenalty: safePenalty,
     },
     {
-      label: "2-Way (4×2, B=2, WB)",
+      labelKey: "cache.scenario.2wayWb",
+      label: t("cache.scenario.2wayWb"),
       numSets: 4,
       ways: 2,
       wordsPerBlock: 2,
@@ -587,7 +659,6 @@ function renderLabRunOutput(runResult, t) {
   const events = Array.isArray(runResult?.events) ? runResult.events : [];
   const summary = runResult?.summary || state || {};
 
-  // Exact index.html IDs (#lab-tbody-lines, #lab-tbody-events, #lab-kpi-*)
   renderCacheTable(state, "lab-tbody-lines", "lab-badge", "lab-info", true, t);
 
   if (state) {
@@ -621,7 +692,7 @@ function renderLabRunOutput(runResult, t) {
         if (ev.offset !== undefined) details.push(`O:${ev.offset}`);
         if (ev.evicted) details.push(t("cache.evict"));
         if (ev.writeBack) details.push("WB");
-        if (ev.type === "WRITE" && !ev.allocated && !hit) details.push("No-Alloc");
+        if (ev.type === "WRITE" && !ev.allocated && !hit) details.push(t("cache.noAlloc"));
         if (Number(ev.stallCycles ?? ev.stall ?? 0) > 0) details.push(`+${ev.stallCycles ?? ev.stall}c`);
 
         return `<tr class="${hit ? "event-hit" : "event-miss"}">
@@ -638,7 +709,7 @@ function renderLabRunOutput(runResult, t) {
 }
 
 /**
- * Initializes the standalone Cache Lab (#view-cache-lab) events and preset traces.
+ * Initializes the standalone Cache Lab (#view-cache-lab) events, persistence, and preset traces.
  */
 export function initStandaloneCacheLab({ t, notify }) {
   const view = document.getElementById("view-cache-lab");
@@ -650,9 +721,11 @@ export function initStandaloneCacheLab({ t, notify }) {
   const runBtn = document.getElementById("btn-run-trace");
   const flushBtn = document.getElementById("btn-flush-lab");
   const compareBtn = document.getElementById("btn-lab-compare");
+  const cfgIds = ["lab-mode", "lab-sets", "lab-block", "lab-repl", "lab-write", "lab-alloc", "lab-penalty"];
 
   let lastRun = null;
   let lastComparison = null;
+  let traceDebounce = null;
 
   function populatePresets() {
     if (!presetSelect) return;
@@ -672,30 +745,51 @@ export function initStandaloneCacheLab({ t, notify }) {
 
   populatePresets();
 
-  if (traceInput && !traceInput.value.trim() && CACHE_TRACE_PRESETS.length > 0) {
-    traceInput.value = CACHE_TRACE_PRESETS[0].trace;
+  const savedCfg = loadStoredLabCfg();
+  if (savedCfg) {
+    applyStoredLabCfg(savedCfg);
   }
-
   syncLabModeSets();
+
+  const savedTrace = loadStoredLabTrace();
+  if (traceInput) {
+    if (savedTrace !== null && savedTrace.trim().length > 0) {
+      traceInput.value = savedTrace;
+    } else if (!traceInput.value.trim() && CACHE_TRACE_PRESETS.length > 0) {
+      traceInput.value = CACHE_TRACE_PRESETS[0].trace;
+    }
+    traceInput.addEventListener("input", () => {
+      if (traceDebounce) clearTimeout(traceDebounce);
+      traceDebounce = setTimeout(() => saveStoredLabTrace(traceInput.value), 250);
+    });
+  }
 
   if (presetSelect) {
     presetSelect.addEventListener("change", () => {
       const preset = CACHE_TRACE_PRESETS.find((p) => p.id === presetSelect.value);
       if (preset && traceInput) {
         traceInput.value = preset.trace;
+        saveStoredLabTrace(preset.trace);
       }
     });
   }
 
-  if (modeEl) {
-    modeEl.addEventListener("change", syncLabModeSets);
-  }
+  cfgIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("change", () => {
+      if (id === "lab-mode") syncLabModeSets();
+      saveStoredLabCfg(getStandaloneConfig(t));
+    });
+  });
 
   const executeTrace = () => {
     try {
       const text = traceInput?.value || "";
-      const cfg = getStandaloneConfig();
-      const res = runAddressTrace(text, cfg);
+      saveStoredLabTrace(text);
+      const cfg = getStandaloneConfig(t);
+      saveStoredLabCfg(cfg);
+      const res = runAddressTrace(text, cfg, getLang());
       lastRun = res;
       if (!res || !res.events || res.events.length === 0) {
         notify?.(t("lab.traceEmpty"), "warn");
@@ -714,9 +808,16 @@ export function initStandaloneCacheLab({ t, notify }) {
     try {
       lastRun = null;
       lastComparison = null;
-      const cfg = getStandaloneConfig();
-      const empty = runAddressTrace("", cfg);
+      const cfg = getStandaloneConfig(t);
+      const empty = runAddressTrace("", cfg, getLang());
       renderLabRunOutput({ events: [], state: empty?.state, summary: empty?.summary }, t);
+      const wrap = document.getElementById("lab-compare-wrap");
+      if (wrap) {
+        wrap.classList.add("hidden");
+        wrap.hidden = true;
+      }
+      const cmpTbody = document.getElementById("lab-compare-tbody");
+      if (cmpTbody) cmpTbody.innerHTML = "";
       const bars = document.getElementById("lab-compare-bars");
       if (bars) bars.innerHTML = "";
     } catch (err) {
@@ -727,16 +828,19 @@ export function initStandaloneCacheLab({ t, notify }) {
   const compareLab = () => {
     try {
       const text = traceInput?.value || "";
+      saveStoredLabTrace(text);
       const rawPenalty = parseInt(document.getElementById("lab-penalty")?.value || "4", 10);
       const basePenalty = Number.isNaN(rawPenalty) ? 4 : Math.max(0, Math.min(100, rawPenalty));
-      const scenarios = buildStandaloneScenarios(basePenalty);
+      const lang = getLang();
+      const scenarios = buildStandaloneScenarios(basePenalty, t);
       const results = scenarios.map((sc) => {
-        const res = runAddressTrace(text, sc);
+        const res = runAddressTrace(text, sc, lang);
         const st = res?.state || {};
         const sm = res?.summary || {};
         const accesses = Number(sm.accesses ?? st.accesses ?? res?.events?.length ?? 0);
         const stalls = Number(sm.stallCycles ?? st.stallCycles ?? 0);
         return {
+          labelKey: sc.labelKey,
           label: sc.label,
           hitRate: Number(sm.hitRate ?? st.hitRate ?? 0),
           misses: Number(sm.misses ?? st.misses ?? 0),
@@ -765,19 +869,32 @@ export function initStandaloneCacheLab({ t, notify }) {
   if (runBtn) runBtn.addEventListener("click", executeTrace);
   if (flushBtn) flushBtn.addEventListener("click", resetLab);
   if (compareBtn) compareBtn.addEventListener("click", compareLab);
+  if (modeEl) modeEl.addEventListener("change", syncLabModeSets);
 
-  // Initial empty render so table headers/info match selected configuration
   resetLab();
 
   return {
     refreshLanguage() {
       populatePresets();
       if (lastRun) {
+        try {
+          const text = traceInput?.value || "";
+          const cfg = getStandaloneConfig(t);
+          lastRun = runAddressTrace(text, cfg, getLang());
+        } catch {
+          // Keep existing lastRun if input became temporarily invalid.
+        }
         renderLabRunOutput(lastRun, t);
       } else {
-        resetLab();
+        const cfg = getStandaloneConfig(t);
+        const empty = runAddressTrace("", cfg, getLang());
+        renderLabRunOutput({ events: [], state: empty?.state, summary: empty?.summary }, t);
       }
       if (lastComparison) {
+        lastComparison = lastComparison.map((r) => ({
+          ...r,
+          label: r.labelKey ? t(r.labelKey) : r.label,
+        }));
         renderCompareResults(
           lastComparison,
           "lab-compare-tbody",

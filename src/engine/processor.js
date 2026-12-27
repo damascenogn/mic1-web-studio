@@ -1,13 +1,7 @@
 /**
  * MIC-1 Microarchitecture Simulation Engine (Andrew S. Tanenbaum).
- *
- * Executes the 4 clock subcycles faithfully for each microinstruction:
- *   Subcycle 1: Control Store fetch (MPC -> MIR)
- *   Subcycle 2: Read registers A and B into Latch A and Latch B
- *   Subcycle 3: AMUX -> ALU (computes N and Z) -> Shifter; MAR <- Latch B if MAR=1
- *   Subcycle 4: Write Bus C to register C (if ENC=1), write MBR (if MBR=1),
- *               memory/cache access (RD/WR, 2 cycles each), and compute next MPC
- *               via Mmux + Microsequencing Logic.
+ * Bilingual PT/EN output without mixing languages across traces, MIR comments,
+ * cache descriptions, history, or comparison scenarios.
  */
 
 import {
@@ -29,6 +23,7 @@ import {
   toHex16,
   toHex12,
   toBin16,
+  normalizeLang,
 } from "./constants.js";
 import { MainMemory } from "./memory.js";
 import { Cache } from "./cache.js";
@@ -44,22 +39,35 @@ function round2(val) {
   return Math.round(val * 100) / 100;
 }
 
-export class Mic1Simulator {
-  constructor() {
-    this.memory = new MainMemory();
-    this.controlStore = createControlStore();
+function formatMissCategory(cat, lang) {
+  if (!cat) return "";
+  if (lang === "pt") {
+    if (cat === "COMPULSORY") return "COMPULSÓRIO";
+    if (cat === "CAPACITY") return "CAPACIDADE";
+    if (cat === "CONFLICT") return "CONFLITO";
+  }
+  return cat;
+}
 
-    // Split Harvard L1 caches: Instruction Cache (I-Cache) and Data Cache (D-Cache)
-    this.iCache = new Cache("Instruction Cache (I-Cache)", this.memory, {
-      numSets: 4,
-      ways: 1,
-      wordsPerBlock: 4,
-    });
-    this.dCache = new Cache("Data Cache (D-Cache)", this.memory, {
-      numSets: 4,
-      ways: 1,
-      wordsPerBlock: 4,
-    });
+export class Mic1Simulator {
+  /**
+   * @param {{ lang?: "pt"|"en" }} [opts={}]
+   */
+  constructor({ lang = "pt" } = {}) {
+    this.lang = normalizeLang(lang);
+    this.memory = new MainMemory();
+    this.controlStore = createControlStore(this.lang);
+
+    this.iCache = new Cache(
+      this.lang === "pt" ? "Cache de Instruções (I-Cache)" : "Instruction Cache (I-Cache)",
+      this.memory,
+      { numSets: 4, ways: 1, wordsPerBlock: 4, lang: this.lang },
+    );
+    this.dCache = new Cache(
+      this.lang === "pt" ? "Cache de Dados (D-Cache)" : "Data Cache (D-Cache)",
+      this.memory,
+      { numSets: 4, ways: 1, wordsPerBlock: 4, lang: this.lang },
+    );
 
     this.listing = [];
     this.symbols = {};
@@ -75,13 +83,52 @@ export class Mic1Simulator {
     this.resetCpu();
   }
 
+  /** Switches simulator language dynamically for control store, caches, trace, and history. */
+  setLanguage(lang) {
+    const nextLang = normalizeLang(lang);
+    this.lang = nextLang;
+    this.controlStore = createControlStore(nextLang);
+    this.iCache.name =
+      nextLang === "pt" ? "Cache de Instruções (I-Cache)" : "Instruction Cache (I-Cache)";
+    this.dCache.name =
+      nextLang === "pt" ? "Cache de Dados (D-Cache)" : "Data Cache (D-Cache)";
+    this.iCache.setLanguage(nextLang);
+    this.dCache.setLanguage(nextLang);
+
+    if (this.mir) {
+      this.mir = this.controlStore[this.mir.address];
+    }
+    if (this._miInExecution) {
+      this._miInExecution = this.controlStore[this._miInExecution.address];
+    }
+
+    for (const entry of this.history) {
+      const mi = this.controlStore[entry.mpc];
+      if (mi) entry.comment = mi.comment;
+    }
+
+    if (this.microCycles === 0 && this.nextSubcycle === 1 && !this.halted) {
+      this.lastTrace = this._initialTrace();
+    } else if (this._miInExecution) {
+      const prefix = this.lastTrace.subcycleMode
+        ? nextLang === "pt"
+          ? `[Subciclo ${this.lastTrace.subcycle}/4] `
+          : `[Subcycle ${this.lastTrace.subcycle}/4] `
+        : "";
+      this.lastTrace = {
+        ...this.lastTrace,
+        description: `${prefix}${this._miInExecution.comment}`,
+      };
+    }
+  }
+
   /** Resets registers, latches, caches, and counters while preserving RAM and breakpoints. */
   resetCpu() {
     this.registers = new Uint16Array(16);
     for (const [idx, val] of Object.entries(HARDWARE_CONSTANTS)) {
       this.registers[Number(idx)] = val;
     }
-    this.registers[2] = INITIAL_SP; // SP = 4096
+    this.registers[2] = INITIAL_SP;
 
     this.mar = 0;
     this.mbr = 0;
@@ -125,6 +172,7 @@ export class Mic1Simulator {
   }
 
   _initialTrace() {
+    const isPt = this.lang === "pt";
     return {
       cycle: 0,
       mpcExecuted: null,
@@ -132,8 +180,10 @@ export class Mic1Simulator {
       subcycle: 0,
       nextSubcycle: 1,
       subcycleMode: false,
-      microText: "Ready to start (MPC = 0)",
-      description: "Use 'Step Subcycle' (1→4) or 'Step Micro' to begin the fetch cycle.",
+      microText: isPt ? "Pronto para iniciar (MPC = 0)" : "Ready to start (MPC = 0)",
+      description: isPt
+        ? "Use 'Passo Subciclo' (1→4) ou 'Passo Micro' para iniciar o ciclo de busca."
+        : "Use 'Step Subcycle' (1→4) or 'Step Micro' to begin the fetch cycle.",
       subcycles: [],
       active: [],
       cacheEvent: null,
@@ -195,6 +245,8 @@ export class Mic1Simulator {
     this.memory.words = snap.memoryWords.slice();
     this.iCache.restoreState(snap.iCache);
     this.dCache.restoreState(snap.dCache);
+    this.iCache.setLanguage(this.lang);
+    this.dCache.setLanguage(this.lang);
     this.history = snap.history.slice();
     this.lastTrace = {
       ...snap.lastTrace,
@@ -208,7 +260,7 @@ export class Mic1Simulator {
     this.mar = snap.mar;
     this.mbr = snap.mbr;
     this.mpc = snap.mpc;
-    this.mir = snap.mir;
+    this.mir = this.controlStore[snap.mir.address];
     this.latchA = snap.latchA;
     this.latchB = snap.latchB;
     this.amuxIn = snap.amuxIn;
@@ -223,7 +275,9 @@ export class Mic1Simulator {
     this.subcycleExecuted = snap.subcycleExecuted;
     this.nextSubcycle = snap.nextSubcycle;
     this._mpcInExecution = snap.mpcInExecution;
-    this._miInExecution = snap.miInExecution;
+    this._miInExecution = snap.miInExecution
+      ? this.controlStore[snap.miInExecution.address]
+      : null;
     this._usesACurrent = snap.usesACurrent;
     this._usesBCurrent = snap.usesBCurrent;
     this.microCycles = snap.microCycles;
@@ -284,7 +338,7 @@ export class Mic1Simulator {
 
   /** Assembles MAC-1 source, loads it into main memory, and resets the CPU. */
   loadAssembly(source) {
-    const result = assemble(source);
+    const result = assemble(source, this.lang);
     this.lastSource = source;
     this.listing = result.listing;
     this.symbols = result.symbols;
@@ -294,10 +348,7 @@ export class Mic1Simulator {
     return result;
   }
 
-  /**
-   * Reconfigures both L1 caches atomically and clears undo history and stopReason.
-   * @param {object} opts
-   */
+  /** Reconfigures both L1 caches atomically and clears undo history and stopReason. */
   configureCaches(opts = {}) {
     const {
       numSets,
@@ -322,6 +373,7 @@ export class Mic1Simulator {
         writeAllocPolicy,
         hitTime,
         missPenalty,
+        lang: this.lang,
       });
       this.iCache.configure({
         numSets,
@@ -332,6 +384,7 @@ export class Mic1Simulator {
         writeAllocPolicy: "write_allocate",
         hitTime,
         missPenalty,
+        lang: this.lang,
       });
     } catch (err) {
       this.iCache.restoreState(prevI);
@@ -352,7 +405,10 @@ export class Mic1Simulator {
     if (flushed > 0) {
       this.lastTrace = {
         ...this.lastTrace,
-        description: `D-Cache flush completed: ${flushed} dirty block(s) written to RAM.`,
+        description:
+          this.lang === "pt"
+            ? `Flush da D-Cache concluído: ${flushed} bloco(s) sujo(s) gravado(s) na RAM.`
+            : `D-Cache flush completed: ${flushed} dirty block(s) written to RAM.`,
       };
     }
     return flushed;
@@ -376,6 +432,7 @@ export class Mic1Simulator {
   }
 
   _runSubcycle1() {
+    const isPt = this.lang === "pt";
     const mpcCurrent = this.mpc;
     if (mpcCurrent === 0) {
       this.currentMacroPc = this.registers[0] & 0x0fff;
@@ -387,7 +444,9 @@ export class Mic1Simulator {
     this._miInExecution = mi;
 
     const active = new Set(["MPC", "FIO_MPC_ROM", "ROM_CONTROLE", "FIO_ROM_MIR", "MIR"]);
-    const text = `Subcycle 1 (Control Fetch): MPC=${mpcCurrent} → MIR loads '${mi.text}'`;
+    const text = isPt
+      ? `Subciclo 1 (Busca Controle): MPC=${mpcCurrent} → MIR carrega '${mi.text}'`
+      : `Subcycle 1 (Control Fetch): MPC=${mpcCurrent} → MIR loads '${mi.text}'`;
 
     this._currentSubcyclesText = [text];
     this._accumulatedActive = new Set(active);
@@ -402,7 +461,7 @@ export class Mic1Simulator {
       nextSubcycle: 2,
       subcycleMode: true,
       microText: mi.text,
-      description: `[Subcycle 1/4] ${mi.comment}`,
+      description: `${isPt ? "[Subciclo 1/4]" : "[Subcycle 1/4]"} ${mi.getComment(this.lang)}`,
       subcycles: this._currentSubcyclesText.slice(),
       active: [...active].sort(),
       cacheEvent: null,
@@ -413,6 +472,7 @@ export class Mic1Simulator {
   }
 
   _runSubcycle2() {
+    const isPt = this.lang === "pt";
     const mi = this._miInExecution;
     const mpcCurrent = this._mpcInExecution;
 
@@ -439,9 +499,9 @@ export class Mic1Simulator {
       active.add("LATCH_B");
     }
 
-    const text =
-      `Subcycle 2 (Register Read): Latch A ← ${REG_NAMES[mi.a]} (${toS16(this.latchA)}), ` +
-      `Latch B ← ${REG_NAMES[mi.b]} (${toS16(this.latchB)})`;
+    const text = isPt
+      ? `Subciclo 2 (Leitura Regs): Latch A ← ${REG_NAMES[mi.a]} (${toS16(this.latchA)}), Latch B ← ${REG_NAMES[mi.b]} (${toS16(this.latchB)})`
+      : `Subcycle 2 (Register Read): Latch A ← ${REG_NAMES[mi.a]} (${toS16(this.latchA)}), Latch B ← ${REG_NAMES[mi.b]} (${toS16(this.latchB)})`;
 
     this._currentSubcyclesText.push(text);
     for (const id of active) this._accumulatedActive.add(id);
@@ -456,7 +516,7 @@ export class Mic1Simulator {
       nextSubcycle: 3,
       subcycleMode: true,
       microText: mi.text,
-      description: `[Subcycle 2/4] ${mi.comment}`,
+      description: `${isPt ? "[Subciclo 2/4]" : "[Subcycle 2/4]"} ${mi.getComment(this.lang)}`,
       subcycles: this._currentSubcyclesText.slice(),
       active: [...active].sort(),
       cacheEvent: null,
@@ -467,6 +527,7 @@ export class Mic1Simulator {
   }
 
   _runSubcycle3() {
+    const isPt = this.lang === "pt";
     const mi = this._miInExecution;
     const mpcCurrent = this._mpcInExecution;
     const usesA = this._usesACurrent;
@@ -506,7 +567,6 @@ export class Mic1Simulator {
     }
 
     this.aluOut = aluResult;
-    // Flags N and Z reflect the ALU output BEFORE the shifter.
     this.flagN = aluResult & 0x8000 ? 1 : 0;
     this.flagZ = aluResult === 0 ? 1 : 0;
 
@@ -536,7 +596,7 @@ export class Mic1Simulator {
       shName = "rshift(1)";
     } else {
       this.shifterOut = aluResult;
-      shName = "none";
+      shName = isPt ? "sem desloc." : "none";
     }
 
     let marMsg = "";
@@ -548,9 +608,10 @@ export class Mic1Simulator {
       marMsg = ` | MAR ← ${this.mar} (${toHex12(this.mar)})`;
     }
 
-    const text =
-      `Subcycle 3 (ALU/SH): AMUX=${amuxOrigin}, ALU(${opName})=${toHex16(aluResult)} ` +
-      `[N=${this.flagN}, Z=${this.flagZ}], SH(${shName})=${toHex16(this.shifterOut)}${marMsg}`;
+    const aluLabel = isPt ? "ULA" : "ALU";
+    const text = isPt
+      ? `Subciclo 3 (ULA/SH): AMUX=${amuxOrigin}, ${aluLabel}(${opName})=${toHex16(aluResult)} [N=${this.flagN}, Z=${this.flagZ}], SH(${shName})=${toHex16(this.shifterOut)}${marMsg}`
+      : `Subcycle 3 (ALU/SH): AMUX=${amuxOrigin}, ${aluLabel}(${opName})=${toHex16(aluResult)} [N=${this.flagN}, Z=${this.flagZ}], SH(${shName})=${toHex16(this.shifterOut)}${marMsg}`;
 
     this._currentSubcyclesText.push(text);
     for (const id of active) this._accumulatedActive.add(id);
@@ -565,7 +626,7 @@ export class Mic1Simulator {
       nextSubcycle: 4,
       subcycleMode: true,
       microText: mi.text,
-      description: `[Subcycle 3/4] ${mi.comment}`,
+      description: `${isPt ? "[Subciclo 3/4]" : "[Subcycle 3/4]"} ${mi.getComment(this.lang)}`,
       subcycles: this._currentSubcyclesText.slice(),
       active: [...active].sort(),
       cacheEvent: null,
@@ -576,6 +637,7 @@ export class Mic1Simulator {
   }
 
   _runSubcycle4() {
+    const isPt = this.lang === "pt";
     const mi = this._miInExecution;
     const mpcCurrent = this._mpcInExecution;
     const active = new Set();
@@ -613,7 +675,9 @@ export class Mic1Simulator {
         active.add("MAR");
         active.add(cacheUsed);
         actions.push(
-          `RD cycle 1/2 (${this.readIsInstruction ? "I-Cache" : "D-Cache"} at ${toHex12(this.mar)})`,
+          isPt
+            ? `RD ciclo 1/2 (${this.readIsInstruction ? "I-Cache" : "D-Cache"} em ${toHex12(this.mar)})`
+            : `RD cycle 1/2 (${this.readIsInstruction ? "I-Cache" : "D-Cache"} at ${toHex12(this.mar)})`,
         );
       } else {
         const targetCache = this.readIsInstruction ? this.iCache : this.dCache;
@@ -631,14 +695,18 @@ export class Mic1Simulator {
         if (hit) {
           detail = `${cacheLabel} HIT`;
         } else {
-          const cat = event.missCategory || "MISS";
+          const cat = formatMissCategory(event.missCategory, this.lang) || "MISS";
           const extras = [];
           if (event.stallCycles) extras.push(`+${event.stallCycles} stall`);
           if (event.writeBack) extras.push("Write-Back");
           const suffix = extras.length > 0 ? ` (${extras.join(", ")})` : "";
           detail = `${cacheLabel} MISS [${cat}] → RAM${suffix}`;
         }
-        actions.push(`RD cycle 2/2 (${detail}): MBR ← ${toHex16(readVal)}`);
+        actions.push(
+          isPt
+            ? `RD ciclo 2/2 (${detail}): MBR ← ${toHex16(readVal)}`
+            : `RD cycle 2/2 (${detail}): MBR ← ${toHex16(readVal)}`,
+        );
       }
     } else {
       this.rdCycles = 0;
@@ -652,11 +720,14 @@ export class Mic1Simulator {
         active.add("MAR");
         active.add("MBR");
         active.add("DCACHE");
-        actions.push(`WR cycle 1/2 (D-Cache at ${toHex12(this.mar)})`);
+        actions.push(
+          isPt
+            ? `WR ciclo 1/2 (D-Cache em ${toHex12(this.mar)})`
+            : `WR cycle 1/2 (D-Cache at ${toHex12(this.mar)})`,
+        );
       } else {
         const { hit, event } = this.dCache.write(this.mar, this.mbr);
         let flushedForCoherence = false;
-        // Write-Back + I-Cache coherence fix: flush dirty line to RAM before invalidating I-Cache
         if (this.iCache.hasAddress(this.mar)) {
           flushedForCoherence = this.dCache.flushAddress(this.mar);
           this.iCache.invalidateAddress(this.mar);
@@ -680,19 +751,25 @@ export class Mic1Simulator {
             this.dCache.writePolicy === "write_through"
               ? " + RAM"
               : flushedForCoherence
-                ? " (Flushed for I-Cache)"
+                ? isPt
+                  ? " (Flush p/ I-Cache)"
+                  : " (Flushed for I-Cache)"
                 : " (Dirty=1)";
           detail = `D-Cache HIT • ${polLabel}${hitExtra}`;
         } else {
-          const cat = event.missCategory || "MISS";
+          const cat = formatMissCategory(event.missCategory, this.lang) || "MISS";
           const alloc = event.allocated ? "Write-Alloc" : "No-Write-Alloc";
           const extras = [alloc];
-          if (event.writeBack) extras.push("Eviction WB");
-          if (flushedForCoherence) extras.push("Coherence Flush");
+          if (event.writeBack) extras.push(isPt ? "Evicção WB" : "Eviction WB");
+          if (flushedForCoherence) extras.push(isPt ? "Flush Coerência" : "Coherence Flush");
           if (event.stallCycles) extras.push(`+${event.stallCycles} stall`);
           detail = `D-Cache MISS [${cat}] • ${polLabel} (${extras.join(", ")})`;
         }
-        actions.push(`WR cycle 2/2 (${detail}): m[${toHex12(this.mar)}] ← ${toHex16(this.mbr)}`);
+        actions.push(
+          isPt
+            ? `WR ciclo 2/2 (${detail}): m[${toHex12(this.mar)}] ← ${toHex16(this.mbr)}`
+            : `WR cycle 2/2 (${detail}): m[${toHex12(this.mar)}] ← ${toHex16(this.mbr)}`,
+        );
       }
     } else {
       this.wrCycles = 0;
@@ -732,12 +809,22 @@ export class Mic1Simulator {
       if ((currentIr & 0xf000) === 0x6000 && newPc === this.currentMacroPc) {
         this.halted = true;
         this.stopReason = "halt";
-        actions.push("HALT detected (JUMP to self)");
+        actions.push(
+          isPt
+            ? "HALT detectado (JUMP para o próprio endereço)"
+            : "HALT detected (JUMP to self)",
+        );
       }
     }
 
-    actions.push(`Next MPC ← ${nextMpc}${branch ? " (branch)" : " (MPC+1)"}`);
-    const text = `Subcycle 4 (Write/Next MPC): ${actions.join(" | ")}`;
+    actions.push(
+      isPt
+        ? `Próximo MPC ← ${nextMpc}${branch ? " (desvio)" : " (MPC+1)"}`
+        : `Next MPC ← ${nextMpc}${branch ? " (branch)" : " (MPC+1)"}`,
+    );
+    const text = isPt
+      ? `Subciclo 4 (Escrita/Próx. MPC): ${actions.join(" | ")}`
+      : `Subcycle 4 (Write/Next MPC): ${actions.join(" | ")}`;
 
     this._currentSubcyclesText.push(text);
     for (const id of active) this._accumulatedActive.add(id);
@@ -752,7 +839,7 @@ export class Mic1Simulator {
       nextSubcycle: 1,
       subcycleMode: true,
       microText: mi.text,
-      description: `[Subcycle 4/4] ${mi.comment}`,
+      description: `${isPt ? "[Subciclo 4/4]" : "[Subcycle 4/4]"} ${mi.getComment(this.lang)}`,
       subcycles: this._currentSubcyclesText.slice(),
       active: [...active].sort(),
       cacheEvent,
@@ -762,7 +849,9 @@ export class Mic1Simulator {
 
     const cacheSummary = cacheEvent
       ? `${cacheUsed === "ICACHE" ? "I-Cache" : "D-Cache"} ${cacheEvent.result}` +
-        (cacheEvent.missCategory ? ` (${cacheEvent.missCategory})` : "")
+        (cacheEvent.missCategory
+          ? ` (${formatMissCategory(cacheEvent.missCategory, this.lang)})`
+          : "")
       : "";
 
     this.history.push({
@@ -771,7 +860,7 @@ export class Mic1Simulator {
       pc: this.registers[0] & 0x0fff,
       ac: toS16(this.registers[1]),
       text: mi.text,
-      comment: mi.comment,
+      comment: mi.getComment(this.lang),
       cache: cacheSummary,
     });
     if (this.history.length > MAX_HISTORY) {
@@ -781,9 +870,7 @@ export class Mic1Simulator {
     return this.lastTrace;
   }
 
-  /**
-   * Executes one full microinstruction (all remaining subcycles 1..4).
-   */
+  /** Executes one full microinstruction (all remaining subcycles 1..4). */
   stepMicro(_saveUndo = true) {
     if (this.halted) return this.lastTrace;
     if (_saveUndo) this._saveSnapshot();
@@ -798,14 +885,14 @@ export class Mic1Simulator {
       ...this.lastTrace,
       active: [...this._accumulatedActive].sort(),
       subcycleMode: false,
-      description: this._miInExecution ? this._miInExecution.comment : this.lastTrace.description,
+      description: this._miInExecution
+        ? this._miInExecution.getComment(this.lang)
+        : this.lastTrace.description,
     };
     return this.lastTrace;
   }
 
-  /**
-   * Executes microinstructions until the current macroinstruction completes (MPC == 0).
-   */
+  /** Executes microinstructions until the current macroinstruction completes (MPC == 0). */
   stepMacro(maxMicros = 40, _saveUndo = true) {
     if (this.halted) return [];
     if (_saveUndo) this._saveSnapshot();
@@ -820,15 +907,19 @@ export class Mic1Simulator {
     return steps;
   }
 
-  /**
-   * Runs until HALT, a breakpoint, or `maxMacros` (validated in 1..10000).
-   * @param {number} [maxMacros=500]
-   * @param {boolean} [respectBreakpoints=true]
-   * @returns {number} Number of macroinstructions executed.
-   */
+  /** Runs until HALT, a breakpoint, or `maxMacros` (validated in 1..10000). */
   runAll(maxMacros = 500, respectBreakpoints = true) {
-    if (typeof maxMacros !== "number" || !Number.isInteger(maxMacros) || maxMacros < 1 || maxMacros > 10000) {
-      throw new RangeError(`maxMacros must be an integer between 1 and 10000 (got ${String(maxMacros)}).`);
+    if (
+      typeof maxMacros !== "number" ||
+      !Number.isInteger(maxMacros) ||
+      maxMacros < 1 ||
+      maxMacros > 10000
+    ) {
+      throw new RangeError(
+        this.lang === "pt"
+          ? `maxMacros deve ser um inteiro entre 1 e 10000 (recebido: ${String(maxMacros)}).`
+          : `maxMacros must be an integer between 1 and 10000 (got ${String(maxMacros)}).`,
+      );
     }
     if (this.halted) {
       this.stopReason = "halt";
@@ -874,7 +965,7 @@ export class Mic1Simulator {
 
   /** Returns the 79 active control-store microinstructions (0..78). */
   getControlStore() {
-    return this.controlStore.slice(0, 79).map((mi) => mi.toObject());
+    return this.controlStore.slice(0, 79).map((mi) => mi.toObject(this.lang));
   }
 
   /** Exports the full serializable simulator state matching Contract A. */
@@ -897,7 +988,6 @@ export class Mic1Simulator {
       symbolsByAddr.set(addr, label);
     }
 
-    // Prioritize relevant addresses and cap at MAX_VISIBLE_MEMORY to keep DOM fast.
     const selected = new Set();
     const addIfRoom = (addr) => {
       if (selected.size < MAX_VISIBLE_MEMORY) {
@@ -946,6 +1036,7 @@ export class Mic1Simulator {
     const cpiEffective = this.macroCount > 0 ? round2(totalCycles / this.macroCount) : 0;
 
     return {
+      lang: this.lang,
       microCycles: this.microCycles,
       stallCycles,
       totalCycles,
@@ -980,8 +1071,8 @@ export class Mic1Simulator {
       undoCount: this._undoStack.length,
       breakpointsPc: [...this.breakpointsPc].sort((a, b) => a - b),
       breakpointsMpc: [...this.breakpointsMpc].sort((a, b) => a - b),
-      mir: this.mir.toObject(),
-      nextMir: this.controlStore[this.mpc].toObject(),
+      mir: this.mir.toObject(this.lang),
+      nextMir: this.controlStore[this.mpc].toObject(this.lang),
       registers,
       iCache,
       dCache,
@@ -998,18 +1089,29 @@ export class Mic1Simulator {
 }
 
 /**
- * Runs the same MAC-1 assembly program across 6 classic L1 cache configurations
- * for comparative analysis of Hit Rate, 3Cs, RAM Traffic, Stalls, and AMAT.
+ * Runs the same MAC-1 assembly program across 6 classic L1 cache configurations.
  * @param {string} source
  * @param {number} [missPenalty=4] Clamped to 0..100.
  * @param {number} [maxMacros=500] Clamped to 1..5000.
+ * @param {"pt"|"en"} [lang="pt"]
  */
-export function compareCacheConfigs(source, missPenalty = 4, maxMacros = 500) {
+export function compareCacheConfigs(source, missPenalty = 4, maxMacros = 500, lang = "pt") {
+  const activeLang = normalizeLang(lang);
+  const isPt = activeLang === "pt";
+
   if (typeof missPenalty !== "number" || !Number.isFinite(missPenalty)) {
-    throw new RangeError(`missPenalty must be a finite number (got ${String(missPenalty)}).`);
+    throw new RangeError(
+      isPt
+        ? `missPenalty deve ser um número finito (recebido: ${String(missPenalty)}).`
+        : `missPenalty must be a finite number (got ${String(missPenalty)}).`,
+    );
   }
   if (typeof maxMacros !== "number" || !Number.isFinite(maxMacros)) {
-    throw new RangeError(`maxMacros must be a finite number (got ${String(maxMacros)}).`);
+    throw new RangeError(
+      isPt
+        ? `maxMacros deve ser um número finito (recebido: ${String(maxMacros)}).`
+        : `maxMacros must be a finite number (got ${String(maxMacros)}).`,
+    );
   }
 
   const penalty = Math.max(0, Math.min(100, Math.trunc(missPenalty)));
@@ -1017,45 +1119,57 @@ export function compareCacheConfigs(source, missPenalty = 4, maxMacros = 500) {
 
   const scenarios = [
     {
-      name: "Direto 4×1 • Bloco 1 • WT",
-      description: "4 words (no spatial locality)",
+      name: isPt ? "Direto 4×1 • Bloco 1 • WT" : "Direct 4×1 • Block 1 • WT",
+      description: isPt
+        ? "4 palavras (sem localidade espacial)"
+        : "4 words (no spatial locality)",
       numSets: 4, ways: 1, wordsPerBlock: 1,
       replacementPolicy: "lru", writePolicy: "write_through", writeAllocPolicy: "write_allocate",
     },
     {
-      name: "Direto 4×1 • Bloco 4 • WT",
-      description: "16 words (classic direct-mapped)",
+      name: isPt ? "Direto 4×1 • Bloco 4 • WT" : "Direct 4×1 • Block 4 • WT",
+      description: isPt
+        ? "16 palavras (Mapeamento Direto clássico)"
+        : "16 words (classic direct-mapped)",
       numSets: 4, ways: 1, wordsPerBlock: 4,
       replacementPolicy: "lru", writePolicy: "write_through", writeAllocPolicy: "write_allocate",
     },
     {
-      name: "Assoc. 2-vias LRU • Bloco 4 • WT",
-      description: "16 words (2 sets × 2 ways, LRU)",
+      name: isPt ? "Assoc. 2-vias LRU • Bloco 4 • WT" : "2-way Assoc. LRU • Block 4 • WT",
+      description: isPt
+        ? "16 palavras (2 conj. × 2 vias, LRU)"
+        : "16 words (2 sets × 2 ways, LRU)",
       numSets: 2, ways: 2, wordsPerBlock: 4,
       replacementPolicy: "lru", writePolicy: "write_through", writeAllocPolicy: "write_allocate",
     },
     {
-      name: "Assoc. 2-vias FIFO • Bloco 4 • WT",
-      description: "16 words (2 sets × 2 ways, FIFO)",
+      name: isPt ? "Assoc. 2-vias FIFO • Bloco 4 • WT" : "2-way Assoc. FIFO • Block 4 • WT",
+      description: isPt
+        ? "16 palavras (2 conj. × 2 vias, FIFO)"
+        : "16 words (2 sets × 2 ways, FIFO)",
       numSets: 2, ways: 2, wordsPerBlock: 4,
       replacementPolicy: "fifo", writePolicy: "write_through", writeAllocPolicy: "write_allocate",
     },
     {
-      name: "Assoc. 2-vias LRU • Bloco 4 • WB",
-      description: "16 words (Write-Back + Write-Allocate)",
+      name: isPt ? "Assoc. 2-vias LRU • Bloco 4 • WB" : "2-way Assoc. LRU • Block 4 • WB",
+      description: isPt
+        ? "16 palavras (Write-Back + Write-Allocate)"
+        : "16 words (Write-Back + Write-Allocate)",
       numSets: 2, ways: 2, wordsPerBlock: 4,
       replacementPolicy: "lru", writePolicy: "write_back", writeAllocPolicy: "write_allocate",
     },
     {
-      name: "Totalm. Assoc. LRU • Bloco 4 • WB",
-      description: "16 words (1 set × 4 ways, zero conflict)",
+      name: isPt ? "Totalm. Assoc. LRU • Bloco 4 • WB" : "Fully Assoc. LRU • Block 4 • WB",
+      description: isPt
+        ? "16 palavras (1 conj. × 4 vias, zero conflito)"
+        : "16 words (1 set × 4 ways, zero conflict)",
       numSets: 1, ways: 4, wordsPerBlock: 4,
       replacementPolicy: "lru", writePolicy: "write_back", writeAllocPolicy: "write_allocate",
     },
   ];
 
   return scenarios.map((cfg) => {
-    const sim = new Mic1Simulator();
+    const sim = new Mic1Simulator({ lang: activeLang });
     sim.configureCaches({
       numSets: cfg.numSets,
       ways: cfg.ways,

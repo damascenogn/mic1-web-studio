@@ -2,7 +2,7 @@
   "name": "MIC-1 Web Studio",
   "short_name": "MIC-1 Studio",
   "description": "Simulador educacional MIC-1/MAC-1, Laboratório de Cache L1 e Conversor 16-bit / IEEE-754 100% no navegador.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f6f8",
@@ -10,10 +10,21 @@
   "lang": "pt-BR",
   "icons": [
     {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
       "src": "./favicon.svg",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/svg+xml"
     }
   ]
 }

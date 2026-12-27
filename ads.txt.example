@@ -1,0 +1,5 @@
+# ads.txt template for Google AdSense (rename to ads.txt when monetization is enabled)
+# Replace pub-0000000000000000 with your real AdSense Publisher ID (without the "ca-" prefix).
+# Docs: https://support.google.com/adsense/answer/7532444
+#
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

@@ -4,7 +4,7 @@
   "description": "100% browser-based MIC-1 / MAC-1 simulator, L1 Cache Lab, and 16-bit / IEEE-754 Converter.",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/engine.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "serve": "python3 -m http.server 8000"
   },
   "keywords": [

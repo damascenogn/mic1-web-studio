@@ -1,6 +1,6 @@
 /**
- * Export utilities, CSV formula-injection neutralization, UTF-8-safe URL hash sharing,
- * and print trigger for MIC-1 Web Studio.
+ * Export utilities, CSV formula-injection neutralization, UTF-8-safe URL hash sharing
+ * (supporting both MAC-1 code and cache configuration), and print trigger.
  */
 
 const FORMULA_PREFIX_RE = /^[=+\-@\t\r]/;
@@ -58,7 +58,6 @@ export function exportHistoryCsv(history = []) {
     );
   }
 
-  // Prepend UTF-8 BOM so Excel preserves accented characters.
   const csvContent = "\uFEFF" + rows.join("\r\n");
   const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
   const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
@@ -82,7 +81,8 @@ export function exportHistoryJson(history = []) {
   triggerBlobDownload(blob, `mic1-history-${stamp}.json`);
 }
 
-function bytesToBase64Url(bytes) {
+function encodeUtf8Base64Url(str) {
+  const bytes = new TextEncoder().encode(String(str ?? ""));
   let binary = "";
   const chunkSize = 0x8000;
   for (let i = 0; i < bytes.length; i += chunkSize) {
@@ -91,7 +91,7 @@ function bytesToBase64Url(bytes) {
   return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
 }
 
-function base64UrlToBytes(b64url) {
+function decodeUtf8Base64Url(b64url) {
   const padded = b64url.replaceAll("-", "+").replaceAll("_", "/");
   const rem = padded.length % 4;
   const full = rem === 0 ? padded : padded + "=".repeat(4 - rem);
@@ -100,49 +100,70 @@ function base64UrlToBytes(b64url) {
   for (let i = 0; i < binary.length; i++) {
     bytes[i] = binary.charCodeAt(i);
   }
-  return bytes;
+  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 }
 
 /**
- * Encodes UTF-8 MAC-1 source code safely into a URL hash fragment (`#code=<base64url>`).
+ * Encodes UTF-8 MAC-1 source code safely into `#code=<base64url>`.
  */
 export function encodeCodeToHash(code) {
-  const encoder = new TextEncoder();
-  const bytes = encoder.encode(String(code ?? ""));
-  return `#code=${bytesToBase64Url(bytes)}`;
+  return `#code=${encodeUtf8Base64Url(code)}`;
 }
 
 /**
- * Decodes MAC-1 source code from a URL hash fragment.
- * Supports `#code=...` and composite hashes like `#tool=mic1&code=...`.
- * Returns null if no code parameter exists or decoding fails.
+ * Encodes MAC-1 source code and optional cache configuration into a compact shareable hash.
  */
-export function decodeCodeFromHash(hash) {
-  if (!hash || typeof hash !== "string") return null;
-  const raw = hash.startsWith("#") ? hash.slice(1) : hash;
-  if (!raw) return null;
+export function encodeShareHash({ code = "", cacheCfg = null } = {}) {
+  const parts = [`code=${encodeUtf8Base64Url(code)}`];
+  if (cacheCfg && typeof cacheCfg === "object") {
+    parts.push(`cfg=${encodeUtf8Base64Url(JSON.stringify(cacheCfg))}`);
+  }
+  return `#${parts.join("&")}`;
+}
 
-  let b64 = null;
-  if (raw.startsWith("code=")) {
-    // Prefer direct split so base64 characters aren't misparsed if extra params are absent.
-    const rest = raw.slice(5);
-    b64 = rest.split("&")[0];
-  } else {
-    const params = new URLSearchParams(raw);
-    if (params.has("code")) {
-      b64 = params.get("code");
+/**
+ * Decodes MAC-1 source code and optional cache configuration from a URL hash fragment.
+ * Always returns `{ code: string | null, cacheCfg: object | null }`.
+ */
+export function decodeShareHash(hash) {
+  const empty = { code: null, cacheCfg: null };
+  if (!hash || typeof hash !== "string") return empty;
+  const raw = hash.startsWith("#") ? hash.slice(1) : hash;
+  if (!raw) return empty;
+
+  const params = new URLSearchParams(raw);
+  let code = null;
+  let cacheCfg = null;
+
+  const codeParam = params.get("code");
+  if (codeParam) {
+    try {
+      code = decodeUtf8Base64Url(codeParam);
+    } catch {
+      code = null;
     }
   }
 
-  if (!b64) return null;
-
-  try {
-    const bytes = base64UrlToBytes(b64);
-    const decoder = new TextDecoder("utf-8", { fatal: true });
-    return decoder.decode(bytes);
-  } catch {
-    return null;
+  const cfgParam = params.get("cfg");
+  if (cfgParam) {
+    try {
+      const parsed = JSON.parse(decodeUtf8Base64Url(cfgParam));
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        cacheCfg = parsed;
+      }
+    } catch {
+      cacheCfg = null;
+    }
   }
+
+  return { code, cacheCfg };
+}
+
+/**
+ * Decodes MAC-1 source code from a URL hash fragment (retrocompatible wrapper).
+ */
+export function decodeCodeFromHash(hash) {
+  return decodeShareHash(hash).code;
 }
 
 /**
