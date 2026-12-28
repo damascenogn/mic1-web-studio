@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>Frame de Pilha com CALL, DESP, LODL, STOL e RETN | MIC-1 Web Studio</title>
+  <meta name="description" content="Calcule a evolução de SP e os deslocamentos relativos (SP + offset) em uma sub-rotina com variável local.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/exercicios/frame-pilha-call-desp-lodl-retn/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/frame-pilha-call-desp-lodl-retn/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/stack-frame-call-desp-lodl-retn/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/frame-pilha-call-desp-lodl-retn/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/exercicios/frame-pilha-call-desp-lodl-retn/">
+  <meta property="og:title" content="Frame de Pilha com CALL, DESP, LODL, STOL e RETN | MIC-1 Web Studio">
+  <meta property="og:description" content="Calcule a evolução de SP e os deslocamentos relativos (SP + offset) em uma sub-rotina com variável local.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Frame de Pilha com CALL, DESP, LODL, STOL e RETN | MIC-1 Web Studio">
+  <meta name="twitter:description" content="Calcule a evolução de SP e os deslocamentos relativos (SP + offset) em uma sub-rotina com variável local.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Frame de Pilha com CALL, DESP, LODL, STOL e RETN",
+      "description": "Calcule a evolução de SP e os deslocamentos relativos (SP + offset) em uma sub-rotina com variável local.",
+      "url": "https://damascenogn.github.io/mic1-web-studio/exercicios/frame-pilha-call-desp-lodl-retn/",
+      "inLanguage": "pt-BR",
+      "learningResourceType": "Practice Problem",
+      "educationalLevel": "Intermediário"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://damascenogn.github.io/mic1-web-studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Exercícios",
+          "item": "https://damascenogn.github.io/mic1-web-studio/exercicios/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Frame de Pilha com CALL, DESP, LODL, STOL e RETN",
+          "item": "https://damascenogn.github.io/mic1-web-studio/exercicios/frame-pilha-call-desp-lodl-retn/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="pt" data-base-path="../../">
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../../" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Arquitetura de Computadores</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Navegação principal do portal">
+        <a href="../../" class="portal-nav-link">Início</a>
+        <div class="portal-nav-group">
+          <a href="../../mic1/" class="portal-nav-link">Ferramentas</a>
+          <div class="portal-nav-dropdown">
+            <a href="../../mic1/">Simulador MIC-1</a>
+            <a href="../../cache-lab/">Lab de Cache</a>
+            <a href="../../converter/">Conversor 16-bit</a>
+          </div>
+        </div>
+        <a href="../../trilhas/" class="portal-nav-link">Trilhas</a>
+        <a href="../../artigos/" class="portal-nav-link">Artigos</a>
+        <a href="../../exercicios/" class="portal-nav-link is-active" aria-current="page">Exercícios</a>
+        <a href="../../referencia/" class="portal-nav-link">Referência</a>
+        <a href="../../about.html" class="portal-nav-link">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../../en/exercises/stack-frame-call-desp-lodl-retn/" hreflang="en" title="Switch to English version">EN</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Alguns mini-widgets interativos e filtros exigem JavaScript habilitado. Todo o conteúdo editorial, artigos, resoluções e referência MAC-1 continua acessível sem JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Início</a><span aria-hidden="true">/</span> <a href="../../exercicios/">Exercícios</a><span aria-hidden="true">/</span> <span aria-current="page">Frame de Pilha com CALL, DESP, LODL, STOL e RETN</span></nav>
+    <article class="article-shell">
+      <header class="article-head">
+        <div class="article-meta-row">
+          <span class="badge badge-intermediate">Intermediário</span>
+          <span class="badge badge-info">MIC-1 / MAC-1</span>
+        </div>
+        <h1>Frame de Pilha com CALL, DESP, LODL, STOL e RETN</h1>
+        <p class="article-lead">Calcule a evolução de SP e os deslocamentos relativos (SP + offset) em uma sub-rotina com variável local.</p>
+      </header>
+
+      <div class="article-body">
+        <section>
+          <h2>Enunciado</h2>
+          <p>Partindo de <code>SP = 4096 (0x1000)</code>, trace a execução da sub-rotina abaixo:</p>
+<pre><code>LOCO 9
+PUSH
+LOCO 6
+PUSH
+CALL SOMA_DUPLA
+STOD RESULT
+INSP 2
+HALT
+
+SOMA_DUPLA: DESP 1
+LODL 2
+ADDL 3
+STOL 0
+LODL 0
+ADDL 2
+INSP 1
+RETN
+
+RESULT: DATA 0</code></pre>
+<p>Responda: (a) qual o valor de <code>SP</code> imediatamente após <code>DESP 1</code>? (b) quais endereços correspondem a <code>LODL 2</code> e <code>ADDL 3</code>? (c) qual o valor final de <code>RESULT</code> e de <code>SP</code> após <code>INSP 2</code>?</p>
+        </section>
+      </div>
+
+      <div class="exercise-cta-bar">
+        <a class="btn btn-primary" href="../../mic1/#code=TE9DTyA5ClBVU0gKTE9DTyA2ClBVU0gKQ0FMTCBTT01BX0RVUExBClNUT0QgUkVTVUxUCklOU1AgMgpIQUxUCgpTT01BX0RVUExBOiBERVNQIDEKTE9ETCAyCkFEREwgMwpTVE9MIDAKTE9ETCAwCkFEREwgMgpJTlNQIDEKUkVUTgoKUkVTVUxUOiBEQVRBIDA">Abrir e rodar no Simulador →</a>
+        
+      </div>
+
+      <details class="hints-details">
+          <summary>Dicas progressivas (clique para revelar)</summary>
+          <ol><li>PUSH e CALL sempre decrementam SP antes de escrever na memória (pilha cresce para endereços menores).</li><li>DESP y subtrai y de SP (reserva variáveis locais); INSP y soma y a SP (libera espaço).</li><li>Com 1 variável local (SP+0) e endereço de retorno (SP+1), os argumentos ficam em SP+2 e SP+3.</li></ol>
+        </details>
+
+      <aside class="ad-slot ad-slot--hidden" id="ad-slot-in-exercise" data-ad-slot-name="in-exercise" data-ad-label="Publicidade" aria-label="Publicidade"></aside>
+
+      <details class="solution-details">
+        <summary>Resolução passo a passo (clique para revelar)</summary>
+        <div class="solution-body"><ol>
+<li><code>PUSH 9</code> → <code>SP=4095, m[4095]=9</code>. <code>PUSH 6</code> → <code>SP=4094, m[4094]=6</code>.</li>
+<li><code>CALL SOMA_DUPLA</code> → <code>SP=4093, m[4093]=0x0005</code> (endereço de retorno: <code>STOD RESULT</code>).</li>
+<li><code>DESP 1</code> → <code>SP=4092</code> (aloca 1 palavra local em <code>SP+0 = 4092</code>).</li>
+<li><code>LODL 2</code> lê <code>m[4092+2]=m[4094]=6</code>. <code>ADDL 3</code> soma <code>m[4092+3]=m[4095]=9</code>, dando <code>AC=15</code>.</li>
+<li><code>STOL 0</code> grava <code>15</code> em <code>m[4092]</code>. <code>LODL 0</code> + <code>ADDL 2</code> calcula <code>15+6=21</code> em <code>AC</code>.</li>
+<li><code>INSP 1</code> volta <code>SP=4093</code>; <code>RETN</code> lê <code>PC=0x0005</code> e incrementa <code>SP=4094</code>; <code>STOD RESULT</code> grava <strong>21</strong>; <code>INSP 2</code> restaura <code>SP=4096</code>.</li>
+</ol></div>
+      </details>
+
+      <div class="takeaway-box">
+        <h2>Lição principal</h2>
+        <p>No MAC-1, toda alocação local (DESP) desloca os offsets dos parâmetros empilhados pelo chamador; esquecer o INSP antes de RETN corrompe o endereço de retorno.</p>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Navegação entre exercícios">
+        <a href="../../exercicios/rastreio-ciclo-mic1-soma-subtracao/">← Anterior: Rastreio de AC, PC, MAR e MBR em Soma e Subtração MAC-1</a>
+        <a href="../../exercicios/pshi-popi-swap-e-desvios-sinalizados/">Operações Indiretas (PSHI/POPI), SWAP e Bug Clássico da Micro 56 Próximo →</a>
+      </nav>
+    </article>
+
+    <section class="related-section">
+    <h2>Exercícios e artigos relacionados</h2>
+    <div class="portal-grid"><a class="content-card" href="../../exercicios/rastreio-ciclo-mic1-soma-subtracao/">
+      <div class="card-kicker-row">
+        <span class="badge badge-basic">Básico</span>
+        <span class="card-meta">Exercícios</span>
+      </div>
+      <h3>Rastreio de AC, PC, MAR e MBR em Soma e Subtração MAC-1</h3>
+      <p>Acompanhe passo a passo a execução das macroinstruções LODD, ADDD, SUBD e STOD no caminho de dados MIC-1.</p>
+      <span class="card-footer-link">Resolver exercício →</span>
+    </a>
+<a class="content-card" href="../../exercicios/frame-pilha-call-desp-lodl-retn/">
+      <div class="card-kicker-row">
+        <span class="badge badge-intermediate">Intermediário</span>
+        <span class="card-meta">Exercícios</span>
+      </div>
+      <h3>Frame de Pilha com CALL, DESP, LODL, STOL e RETN</h3>
+      <p>Calcule a evolução de SP e os deslocamentos relativos (SP + offset) em uma sub-rotina com variável local.</p>
+      <span class="card-footer-link">Resolver exercício →</span>
+    </a>
+<a class="content-card" href="../../artigos/como-funciona-mic1-tanenbaum/">
+      <div class="card-kicker-row">
+        <span class="badge badge-info">Microarquitetura</span>
+        <span class="card-meta">9 min de leitura</span>
+      </div>
+      <h3>Como funciona a arquitetura MIC-1 / MAC-1 de Tanenbaum (passo a passo)</h3>
+      <p>Guia definitivo da microarquitetura MIC-1: banco de registradores, barramentos A/B/C, ciclo de 4 subciclos, decodificação de opcodes na ROM e execução completa de uma soma em MAC-1.</p>
+      <span class="card-footer-link">Ler artigo →</span>
+    </a></div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Projeto educacional independente — não afiliado a Andrew S. Tanenbaum ou Pearson Education.</p>
+        <p>100% client-side — seus programas ficam apenas no seu navegador.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · Licença MIT</p>
+      </div>
+      <div class="footer-col">
+        <h3>Ferramentas</h3>
+        <ul>
+          <li><a href="../../mic1/">Simulador MIC-1</a></li>
+          <li><a href="../../cache-lab/">Lab de Cache</a></li>
+          <li><a href="../../converter/">Conversor 16-bit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Estudo</h3>
+        <ul>
+          <li><a href="../../trilhas/">Trilhas</a></li>
+          <li><a href="../../artigos/">Artigos</a></li>
+          <li><a href="../../exercicios/">Exercícios</a></li>
+          <li><a href="../../referencia/">Referência</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="../../about.html">Sobre</a></li>
+          <li><a href="../../privacy.html">Privacidade</a></li>
+          <li><a href="../../terms.html">Termos</a></li>
+          <li><a href="../../en/exercises/stack-frame-call-desp-lodl-retn/" hreflang="en">English</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Preferências de privacidade e cookies"></div>
+  <script type="module" src="../../src/portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>Microarquitetura MIC-1, Caminho de Dados e os 4 Subciclos | MIC-1 Web Studio</title>
+  <meta name="description" content="Acompanhe o ciclo de busca-decodificação-execução na MIC-1 de Tanenbaum, entenda os 13 campos do registrador MIR e veja o programa 15 + 27 = 42 passo a passo.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/trilhas/microarquitetura-mic1/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/trilhas/microarquitetura-mic1/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/mic1-microarchitecture/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/trilhas/microarquitetura-mic1/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/trilhas/microarquitetura-mic1/">
+  <meta property="og:title" content="Microarquitetura MIC-1, Caminho de Dados e os 4 Subciclos | MIC-1 Web Studio">
+  <meta property="og:description" content="Acompanhe o ciclo de busca-decodificação-execução na MIC-1 de Tanenbaum, entenda os 13 campos do registrador MIR e veja o programa 15 + 27 = 42 passo a passo.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Microarquitetura MIC-1, Caminho de Dados e os 4 Subciclos | MIC-1 Web Studio">
+  <meta name="twitter:description" content="Acompanhe o ciclo de busca-decodificação-execução na MIC-1 de Tanenbaum, entenda os 13 campos do registrador MIR e veja o programa 15 + 27 = 42 passo a passo.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Microarquitetura MIC-1, Caminho de Dados e os 4 Subciclos",
+      "description": "Acompanhe o ciclo de busca-decodificação-execução na MIC-1 de Tanenbaum, entenda os 13 campos do registrador MIR e veja o programa 15 + 27 = 42 passo a passo.",
+      "url": "https://damascenogn.github.io/mic1-web-studio/trilhas/microarquitetura-mic1/",
+      "inLanguage": "pt-BR",
+      "learningResourceType": "Interactive Chapter",
+      "timeRequired": "PT22M",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "MIC-1 Web Studio",
+        "url": "https://damascenogn.github.io/mic1-web-studio"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://damascenogn.github.io/mic1-web-studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Trilhas",
+          "item": "https://damascenogn.github.io/mic1-web-studio/trilhas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Microarquitetura MIC-1, Caminho de Dados e os 4 Subciclos",
+          "item": "https://damascenogn.github.io/mic1-web-studio/trilhas/microarquitetura-mic1/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="pt" data-base-path="../../">
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../../" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Arquitetura de Computadores</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Navegação principal do portal">
+        <a href="../../" class="portal-nav-link">Início</a>
+        <div class="portal-nav-group">
+          <a href="../../mic1/" class="portal-nav-link">Ferramentas</a>
+          <div class="portal-nav-dropdown">
+            <a href="../../mic1/">Simulador MIC-1</a>
+            <a href="../../cache-lab/">Lab de Cache</a>
+            <a href="../../converter/">Conversor 16-bit</a>
+          </div>
+        </div>
+        <a href="../../trilhas/" class="portal-nav-link is-active" aria-current="page">Trilhas</a>
+        <a href="../../artigos/" class="portal-nav-link">Artigos</a>
+        <a href="../../exercicios/" class="portal-nav-link">Exercícios</a>
+        <a href="../../referencia/" class="portal-nav-link">Referência</a>
+        <a href="../../about.html" class="portal-nav-link">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../../en/tracks/mic1-microarchitecture/" hreflang="en" title="Switch to English version">EN</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Alguns mini-widgets interativos e filtros exigem JavaScript habilitado. Todo o conteúdo editorial, artigos, resoluções e referência MAC-1 continua acessível sem JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Início</a><span aria-hidden="true">/</span> <a href="../../trilhas/">Trilhas</a><span aria-hidden="true">/</span> <span aria-current="page">Microarquitetura MIC-1, Caminho de Dados e os 4 Subciclos</span></nav>
+    <article class="article-shell">
+      <header class="article-head">
+        <div class="article-meta-row">
+          <span class="badge badge-info">Módulo 3</span>
+          <span>22 min</span>
+        </div>
+        <h1>Microarquitetura MIC-1, Caminho de Dados e os 4 Subciclos</h1>
+        <p class="article-lead">Módulo 3 · Como uma microinstrução de 32 bits governa registradores, barramentos e memória</p>
+      </header>
+
+      <div class="objectives-box">
+        <h2>Objetivos de aprendizagem</h2>
+        <ul><li>Identificar os barramentos A, B e C, os latches temporários e os registradores de memória MAR/MBR.</li><li>Explicar cada um dos 4 subciclos de clock de uma microinstrução MIC-1.</li><li>Decodificar uma palavra MIR de 32 bits nos seus 13 campos de controle.</li><li>Traçar o fluxo completo da busca inicial (MPC 0 → 1 → 2) até o resultado final em AC.</li></ul>
+      </div>
+
+      <div class="live-widget-box">
+        <div class="live-widget-head">
+          <h2>Laboratório interativo embutido</h2>
+          <a class="btn btn-sm" href="../../mic1/">Abrir ferramenta completa →</a>
+        </div>
+        <p>Use os botões abaixo para avançar o programa de soma simples (15 + 27 = 42) microinstrução por microinstrução e observe PC, AC, MAR, MBR e MPC mudando em tempo real.</p>
+        <div data-widget="mic1-stepper" data-simulator-url="../../mic1/" data-program="; Soma simples: RES = A + B (15 + 27 = 42)
+        LODD VAL_A      ; AC := m[VAL_A]
+        ADDD VAL_B      ; AC := AC + m[VAL_B]
+        STOD RES        ; m[RES] := AC
+        HALT            ; Parada (JUMP para o próprio endereço)
+
+VAL_A:  DATA 15
+VAL_B:  DATA 27
+RES:    DATA 0" data-mic1-href="../../mic1/"></div>
+      </div>
+
+      <div class="article-body">
+        <section><h2>Dois níveis de abstração: MAC-1 acima da MIC-1</h2><p>Ao escrever <code>ADDD VAL_B</code> em Assembly MAC-1, você opera no nível da <strong>arquitetura do conjunto de instruções (ISA)</strong>. O computador real, porém, é um circuito síncrono que não entende mnemônicos diretamente: ele executa um <em>microprograma</em> gravado numa ROM de controle (<code>256 × 32 bits</code>). Cada macroinstrução MAC-1 é traduzida pelo hardware em uma pequena sequência de microinstruções da <strong>MIC-1</strong>.</p>
+<p>O banco de registradores contém 16 entradas de 16 bits. As cinco primeiras são visíveis ou auxiliares diretas (<code>PC</code>, <code>AC</code>, <code>SP</code>, <code>IR</code>, <code>TIR</code>); as cinco seguintes são constantes fixas somente-leitura (<code>0</code>, <code>+1</code>, <code>-1</code>, <code>AMASK=0x0FFF</code>, <code>SMASK=0x00FF</code>); e as seis últimas (<code>A</code> a <code>F</code>) servem como rascunho interno para rotinas mais longas, como <code>SWAP</code> e <code>CALL</code>.</p></section>
+        <section><h2>Os 4 subciclos de clock dentro de cada microinstrução</h2><p>Para impedir corridas elétricas (ler e escrever no mesmo registrador simultaneamente), cada ciclo de clock da MIC-1 é dividido em quatro fases distintas — exatamente as mesmas animadas no simulador completo:</p>
+<ol>
+  <li><strong>Subciclo 1 (Carga da MIR):</strong> o endereço contido em <code>MPC</code> lê a palavra de 32 bits da ROM de Controle e carrega no registrador <code>MIR</code>, estabilizando todos os sinais de controle.</li>
+  <li><strong>Subciclo 2 (Leitura A/B → Latches):</strong> os registradores escolhidos pelos campos <code>A</code> e <code>B</code> são colocados nos barramentos A e B e capturados em <code>Latch A</code> e <code>Latch B</code>.</li>
+  <li><strong>Subciclo 3 (ULA / Shifter / MAR):</strong> o <code>AMUX</code> escolhe entre <code>Latch A</code> e <code>MBR</code>; a <code>ULA</code> calcula o resultado e as flags <code>N/Z</code>; o deslocador aplica shift e, se <code>MAR=1</code>, os 12 bits baixos de <code>Latch B</code> entram em <code>MAR</code>.</li>
+  <li><strong>Subciclo 4 (Bus C, Memória e próximo MPC):</strong> se <code>ENC=1</code>, o resultado volta pelo <code>BUS C</code> ao registrador de destino; se <code>MBR=1</code>, vai para <code>MBR</code>. Sinais <code>RD</code>/<code>WR</code> acessam as caches L1 (2 ciclos de barramento cada). Por fim, o <code>MMUX</code> decide se o próximo <code>MPC</code> recebe <code>MPC + 1</code> ou o endereço de desvio <code>ADDR</code>.</li>
+</ol></section>
+<aside class="ad-slot ad-slot--hidden" id="ad-slot-in-article" data-ad-slot-name="in-article" data-ad-label="Publicidade" aria-label="Publicidade"></aside>
+        <section><h2>A palavra MIR de 32 bits e o ciclo de busca (MPC 0 → 2)</h2><p>Cada microinstrução codifica seus 13 sinais de controle em exatamente 32 bits:</p>
+<table class="data-table">
+  <thead>
+    <tr><th>Bits</th><th>Campo</th><th>Largura</th><th>Função</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="mono">31</td><td class="mono">AMUX</td><td>1 bit</td><td>0 = Latch A · 1 = MBR</td></tr>
+    <tr><td class="mono">30–29</td><td class="mono">COND</td><td>2 bits</td><td>0 = sem desvio · 1 = se N=1 · 2 = se Z=1 · 3 = sempre</td></tr>
+    <tr><td class="mono">28–27</td><td class="mono">ALU</td><td>2 bits</td><td>0 = A+B · 1 = A AND B · 2 = A · 3 = NOT A</td></tr>
+    <tr><td class="mono">26–25</td><td class="mono">SH</td><td>2 bits</td><td>0 = nenhum · 1 = lshift · 2 = rshift (aritm.)</td></tr>
+    <tr><td class="mono">24–20</td><td class="mono">MBR MAR RD WR ENC</td><td>5 bits</td><td>Escrita em MBR/MAR, leitura/escrita memória, habilita Bus C</td></tr>
+    <tr><td class="mono">19–8</td><td class="mono">C · B · A</td><td>3 × 4 bits</td><td>Índices dos registradores de destino (C) e origem (B, A)</td></tr>
+    <tr><td class="mono">7–0</td><td class="mono">ADDR</td><td>8 bits</td><td>Endereço de destino na ROM quando o desvio é tomado</td></tr>
+  </tbody>
+</table>
+<p>As três primeiras linhas da ROM formam o laço principal de busca de qualquer programa MAC-1:</p>
+<ul>
+  <li><code>MPC = 0:</code> <code>mar := pc; rd;</code> — inicia a leitura da próxima instrução na memória via I-Cache.</li>
+  <li><code>MPC = 1:</code> <code>pc := pc + 1; rd;</code> — enquanto a leitura termina (2º ciclo), já avança o <code>PC</code> para economizar tempo.</li>
+  <li><code>MPC = 2:</code> <code>ir := mbr; if n then goto 28;</code> — copia a instrução para <code>IR</code> e inicia a árvore de decodificação binária testando o bit mais significativo (opcode).</li>
+</ul></section>
+        <section><h2>Por que MAR/MBR tornam o desacoplamento possível</h2><p>Note que durante <code>MPC = 1</code>, o registrador <code>PC</code> é incrementado em paralelo ao término do <code>rd</code> iniciado em <code>MPC = 0</code>. Isso funciona apenas porque o endereço enviado à memória foi copiado para o <strong>MAR</strong> (<em>Memory Address Register</em>) e o dado que retorna da memória entra primeiro no <strong>MBR</strong> (<em>Memory Buffer Register</em>). Separar o núcleo de execução da interface de memória é o mesmo princípio presente em barramentos e pipelines modernos.</p></section>
+      </div>
+
+      <div class="takeaway-box">
+        <h2>Pontos-chave para levar para a prova</h2>
+        <ul><li>Cada macroinstrução MAC-1 é executada por uma sequência de microinstruções de 32 bits na ROM (256 × 32).</li><li>Os 4 subciclos evitam conflitos de leitura/escrita simultânea nos mesmos registradores.</li><li>O ciclo de busca (MPC 0 → 1 → 2) já incrementa PC em paralelo ao segundo ciclo de leitura da I-Cache.</li><li>A decodificação de opcodes usa testes sucessivos dos bits de IR/TIR combinados com deslocamentos à esquerda.</li></ul>
+      </div>
+
+      <div class="chapter-progress-bar">
+        <div data-widget="track-progress" data-chapter-id="modulo-3-mic1"></div>
+        <a class="btn btn-primary" href="../../mic1/">Abrir ferramenta completa →</a>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Navegação entre módulos">
+        <a href="../../trilhas/ula-ieee-754/">← Anterior: ULA de 16 bits, Flags (N/Z) e Ponto Flutuante IEEE-754</a>
+        <a href="../../trilhas/memoria-cache-3cs/">Hierarquia de Memória, Cache L1, AMAT e Modelo dos 3Cs Próximo →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Projeto educacional independente — não afiliado a Andrew S. Tanenbaum ou Pearson Education.</p>
+        <p>100% client-side — seus programas ficam apenas no seu navegador.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · Licença MIT</p>
+      </div>
+      <div class="footer-col">
+        <h3>Ferramentas</h3>
+        <ul>
+          <li><a href="../../mic1/">Simulador MIC-1</a></li>
+          <li><a href="../../cache-lab/">Lab de Cache</a></li>
+          <li><a href="../../converter/">Conversor 16-bit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Estudo</h3>
+        <ul>
+          <li><a href="../../trilhas/">Trilhas</a></li>
+          <li><a href="../../artigos/">Artigos</a></li>
+          <li><a href="../../exercicios/">Exercícios</a></li>
+          <li><a href="../../referencia/">Referência</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="../../about.html">Sobre</a></li>
+          <li><a href="../../privacy.html">Privacidade</a></li>
+          <li><a href="../../terms.html">Termos</a></li>
+          <li><a href="../../en/tracks/mic1-microarchitecture/" hreflang="en">English</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Preferências de privacidade e cookies"></div>
+  <script type="module" src="../../src/portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>Write-Back vs. Write-Through and Write-Allocate vs. No-Write-Allocate | MIC-1 Web Studio</title>
+  <meta name="description" content="Learn when to choose Write-Back with dirty bits or Write-Through, compare RAM traffic inside loops using real numbers, and pair Write-Allocate vs. No-Write-Allocate properly.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/en/articles/write-back-vs-write-through/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/artigos/write-back-vs-write-through/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/articles/write-back-vs-write-through/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/artigos/write-back-vs-write-through/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/en/articles/write-back-vs-write-through/">
+  <meta property="og:title" content="Write-Back vs. Write-Through and Write-Allocate vs. No-Write-Allocate | MIC-1 Web Studio">
+  <meta property="og:description" content="Learn when to choose Write-Back with dirty bits or Write-Through, compare RAM traffic inside loops using real numbers, and pair Write-Allocate vs. No-Write-Allocate properly.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Write-Back vs. Write-Through and Write-Allocate vs. No-Write-Allocate | MIC-1 Web Studio">
+  <meta name="twitter:description" content="Learn when to choose Write-Back with dirty bits or Write-Through, compare RAM traffic inside loops using real numbers, and pair Write-Allocate vs. No-Write-Allocate properly.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Write-Back vs. Write-Through and Write-Allocate vs. No-Write-Allocate",
+      "description": "Learn when to choose Write-Back with dirty bits or Write-Through, compare RAM traffic inside loops using real numbers, and pair Write-Allocate vs. No-Write-Allocate properly.",
+      "dateModified": "2026-12-27",
+      "datePublished": "2026-12-27",
+      "inLanguage": "en",
+      "image": "https://damascenogn.github.io/mic1-web-studio/assets/og-image.png",
+      "author": {
+        "@type": "Person",
+        "name": "Nicolas Damasceno de Souza"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MIC-1 Web Studio"
+      },
+      "mainEntityOfPage": "https://damascenogn.github.io/mic1-web-studio/en/articles/write-back-vs-write-through/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does Write-Back almost always pair with Write-Allocate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because Write-Back aims to absorb repeated writes locally inside the cache line; bringing the block in on the first write miss lets subsequent stores hit in 1 cycle instead of hitting RAM every time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the Flush D-Cache button actually do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under Write-Back, modified lines (D=1) hold newer values than main RAM. Flushing scans every dirty line, writes its block back to RAM, and resets D back to 0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Write-Through eliminate write stalls completely?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Even on a cache hit, Write-Through sends traffic down to RAM (or a finite write buffer), limiting scalability across multi-core systems under heavy store pressure."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Write-Back vs. Write-Through and Write-Allocate vs. No-Write-Allocate",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/articles/write-back-vs-write-through/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="en" data-base-path="../../../">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../../../en/" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../../../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Computer Architecture</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Main portal navigation">
+        <a href="../../../en/" class="portal-nav-link">Home</a>
+        <div class="portal-nav-group">
+          <a href="../../../en/mic1/" class="portal-nav-link">Tools</a>
+          <div class="portal-nav-dropdown">
+            <a href="../../../en/mic1/">MIC-1 Simulator</a>
+            <a href="../../../en/cache-lab/">Cache Lab</a>
+            <a href="../../../en/converter/">16-bit Converter</a>
+          </div>
+        </div>
+        <a href="../../../en/tracks/" class="portal-nav-link">Tracks</a>
+        <a href="../../../en/articles/" class="portal-nav-link is-active" aria-current="page">Articles</a>
+        <a href="../../../en/exercises/" class="portal-nav-link">Exercises</a>
+        <a href="../../../en/reference/" class="portal-nav-link">Reference</a>
+        <a href="../../../en/about.html" class="portal-nav-link">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../../../artigos/write-back-vs-write-through/" hreflang="pt-BR" title="Mudar para versão em Português">PT</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Interactive live widgets and instant filters require JavaScript enabled. All editorial articles, walkthroughs, and the MAC-1 reference remain readable without JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../en/">Home</a><span aria-hidden="true">/</span> <a href="../../../en/articles/">Articles</a><span aria-hidden="true">/</span> <span aria-current="page">Write-Back vs. Write-Through and Write-Allocate vs. No-Write-Allocate</span></nav>
+    <article class="article-shell">
+      <header class="article-head">
+        <div class="article-meta-row">
+          <span class="badge badge-info">L1 Cache</span>
+          <span>8 min read</span>
+          <span>Updated 2026-12-27</span>
+        </div>
+        <h1>Write-Back vs. Write-Through and Write-Allocate vs. No-Write-Allocate</h1>
+        <p class="article-lead">Cache reads are straightforward: on a HIT, return the word in 1 cycle. Writes demand harder design choices because the fast cache copy and main memory must stay consistent. Two orthogonal policies — write policy and write-miss allocation — dramatically alter RAM traffic.</p>
+      </header>
+
+      <nav class="toc-box" aria-label="In this article">
+        <h2>In this article</h2>
+        <ol><li><a href="#write-through-vs-write-back-immediate-consistency-vs-bandwidth-savings">Write-Through vs. Write-Back: immediate consistency vs. bandwidth savings</a></li><li><a href="#worked-comparison-100-stores-to-the-same-accumulator">Worked comparison: 100 stores to the same accumulator</a></li><li><a href="#handling-a-write-miss-write-allocate-vs-no-write-allocate">Handling a Write Miss: Write-Allocate vs. No-Write-Allocate</a></li><li><a href="#experimenting-inside-the-cache-lab">Experimenting inside the Cache Lab</a></li></ol>
+      </nav>
+
+      <div class="article-body">
+        <section><h2 id="write-through-vs-write-back-immediate-consistency-vs-bandwidth-savings">Write-Through vs. Write-Back: immediate consistency vs. bandwidth savings</h2><p>When a <code>STOD</code> or <code>STOL</code> hits in D-Cache (<strong>Write Hit</strong>), the controller follows one of two paths:</p>
+<ul>
+  <li><strong>Write-Through (WT):</strong> updates the cache line <em>and</em> immediately forwards the write to RAM (or L2). Lower memory is always up to date, no dirty bit is needed, and eviction is instant — but write traffic can saturate the bus.</li>
+  <li><strong>Write-Back (WB):</strong> updates only the cache line and sets the <strong>dirty bit (D = 1)</strong>. RAM remains stale until the line is evicted or explicitly flushed, at which point the whole modified block writes back in one burst.</li>
+</ul>
+<table class="data-table">
+  <thead>
+    <tr><th>Criterion</th><th>Write-Through (WT)</th><th>Write-Back (WB)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Dirty bit per line</td><td>Not needed</td><td>Required (1 bit)</td></tr>
+    <tr><td>Loop write traffic</td><td>High (1 RAM write per store)</td><td>Low (coalesces stores in block)</td></tr>
+    <tr><td>Line eviction cost</td><td>Zero (RAM already matches)</td><td>Extra write-back if <code>D=1</code></td></tr>
+    <tr><td>Coherence / fault simplicity</td><td>Simpler and predictable</td><td>Requires flush &amp; coherence protocol</td></tr>
+  </tbody>
+</table></section>
+        <section><h2 id="worked-comparison-100-stores-to-the-same-accumulator">Worked comparison: 100 stores to the same accumulator</h2><p>Suppose the loop from <code>02_laco_cache</code> runs <strong>100 iterations</strong> updating variable <code>SOMA</code> inside a <strong>4-word block</strong> already loaded in D-Cache:</p>
+<ul>
+  <li><strong>With Write-Through:</strong> all 100 <code>STOD SOMA</code> stores send 1 word to RAM = <strong>100 words written</strong> across the bus.</li>
+  <li><strong>With Write-Back:</strong> all 100 stores hit inside the cache (<code>D=1</code>). Only on final flush or eviction are the 4 words written to RAM = <strong>4 words written</strong> — a <strong>96% write-traffic reduction</strong>!</li>
+</ul>
+<p>When does Write-Back lose? If a program modifies just <em>one isolated word</em> inside many scattered 8-word blocks with zero reuse, Write-Through sends only <code>1 word</code> per write, whereas Write-Back with Write-Allocate reads 8 words on the miss and writes 8 words back on eviction (<code>16 words</code> total).</p></section>
+<aside class="ad-slot ad-slot--hidden" id="ad-slot-in-article" data-ad-slot-name="in-article" data-ad-label="Advertisement" aria-label="Advertisement"></aside>
+        <section><h2 id="handling-a-write-miss-write-allocate-vs-no-write-allocate">Handling a Write Miss: Write-Allocate vs. No-Write-Allocate</h2><p>When a written address is absent from cache (<strong>Write Miss</strong>), a second independent policy applies:</p>
+<ul>
+  <li><strong>Write-Allocate (WA / Fetch-on-Write):</strong> fetches the full block into cache first, then updates the word. Pairs naturally with <strong>Write-Back</strong> so subsequent accesses hit in cache.</li>
+  <li><strong>No-Write-Allocate (NWA / Write-Around):</strong> writes straight to RAM without pulling the block into cache, protecting hot lines during streaming writes (such as zeroing a large output buffer).</li>
+</ul>
+<h3>The 4 policy combinations in practice</h3>
+<table class="data-table">
+  <thead>
+    <tr><th>Combination</th><th>Real-world prevalence</th><th>Best fit</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Write-Back + Write-Allocate</td><td>Standard in L1/L2/L3</td><td>Tight loops, stack frames, reused arrays</td></tr>
+    <tr><td>Write-Through + No-Write-Allocate</td><td>Common in I/O &amp; simple L1</td><td>Simple hardware or write-once streaming</td></tr>
+    <tr><td>Write-Through + Write-Allocate</td><td>Teaching / transitional</td><td>Read-after-write workloads needing immediate hits</td></tr>
+    <tr><td>Write-Back + No-Write-Allocate</td><td>Rare</td><td>Usually forfeits coalescing benefits</td></tr>
+  </tbody>
+</table></section>
+        <section><h2 id="experimenting-inside-the-cache-lab">Experimenting inside the Cache Lab</h2><p>Load the <code>Repeated writes (WT vs WB)</code> preset in the Cache Lab. Run it with <code>Write-Through + No-Write-Allocate</code> and note the <strong>RAM Traffic</strong>. Switch to <code>Write-Back + Write-Allocate</code>, run again, and observe the dirty indicator (<code>D=1</code>) alongside the steep drop in total words transferred to main memory.</p>
+<h3>Real hardware nuance: write buffers and multi-core coherence</h3>
+<p>In physical processors, neither policy operates in isolation. Write-Through caches usually attach a small FIFO <strong>write buffer</strong> so the CPU core can continue executing immediately after queueing a store instead of stalling for full DRAM latency; stalls return only if bursts fill the buffer faster than DRAM drains it. Meanwhile, Write-Back caches dominate modern multi-core L1/L2 hierarchies precisely because cutting bus bandwidth frees shared interconnects for other cores. To keep cores from observing stale values, hardware enforces cache coherence protocols such as <strong>MESI</strong> (Modified, Exclusive, Shared, Invalid) or <strong>MOESI</strong>, transferring ownership of dirty lines on demand.</p>
+<h3>Checklist: picking a policy for your workload</h3>
+<ul>
+  <li><strong>Heavy counter/accumulator updates or stack frames:</strong> choose <code>Write-Back + Write-Allocate</code> to coalesce repeated writes and avoid redundant RAM stores.</li>
+  <li><strong>Single-pass streaming writes (logging, frame clearing):</strong> choose <code>Write-Through + No-Write-Allocate</code> (or non-temporal stores) so write-once data never evicts hot working sets.</li>
+  <li><strong>Self-modifying code or DMA buffers:</strong> remember to flush dirty D-Cache lines explicitly before another agent (such as an instruction fetcher or I/O device) reads the backing RAM address.</li>
+</ul></section>
+      </div>
+
+      <section class="edu-section">
+          <h3>Frequently asked questions</h3>
+          <div class="faq-list">
+            <details class="faq-item"><summary>Why does Write-Back almost always pair with Write-Allocate?</summary><p>Because Write-Back aims to absorb repeated writes locally inside the cache line; bringing the block in on the first write miss lets subsequent stores hit in 1 cycle instead of hitting RAM every time.</p></details>
+            <details class="faq-item"><summary>What does the Flush D-Cache button actually do?</summary><p>Under Write-Back, modified lines (D=1) hold newer values than main RAM. Flushing scans every dirty line, writes its block back to RAM, and resets D back to 0.</p></details>
+            <details class="faq-item"><summary>Does Write-Through eliminate write stalls completely?</summary><p>No. Even on a cache hit, Write-Through sends traffic down to RAM (or a finite write buffer), limiting scalability across multi-core systems under heavy store pressure.</p></details>
+          </div>
+        </section>
+
+      <section class="related-section" style="padding:1.15rem;box-shadow:none;background:var(--surface-subtle)">
+        <h2>Practice now</h2>
+        <div class="portal-grid">
+          <a class="tool-card" href="../../../en/cache-lab/">
+            <span class="badge badge-info">Open full tool</span>
+            <h3>Cache Lab</h3>
+            <span class="card-footer-link">Open full tool →</span>
+          </a>
+          <a class="content-card" href="../../../en/exercises/direct-mapped-tag-index-offset/">
+              <span class="badge badge-basic">Basic</span>
+              <h3>Tag / Index / Offset Decoding and Spatial Locality</h3>
+              <span class="card-footer-link">Solve exercise →</span>
+            </a>
+          <a class="content-card" href="../../../en/exercises/conflict-thrashing-amat-write-back/">
+              <span class="badge badge-exam">Exam Level</span>
+              <h3>Conflict Thrashing (3Cs), Write-Back, and AMAT Calculation</h3>
+              <span class="card-footer-link">Solve exercise →</span>
+            </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Independent educational project — not affiliated with Andrew S. Tanenbaum or Pearson Education.</p>
+        <p>100% client-side — your programs stay exclusively in your browser.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · MIT License</p>
+      </div>
+      <div class="footer-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="../../../en/mic1/">MIC-1 Simulator</a></li>
+          <li><a href="../../../en/cache-lab/">Cache Lab</a></li>
+          <li><a href="../../../en/converter/">16-bit Converter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Study</h3>
+        <ul>
+          <li><a href="../../../en/tracks/">Tracks</a></li>
+          <li><a href="../../../en/articles/">Articles</a></li>
+          <li><a href="../../../en/exercises/">Exercises</a></li>
+          <li><a href="../../../en/reference/">Reference</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal &amp; Info</h3>
+        <ul>
+          <li><a href="../../../en/about.html">About</a></li>
+          <li><a href="../../../en/privacy.html">Privacy</a></li>
+          <li><a href="../../../en/terms.html">Terms</a></li>
+          <li><a href="../../../artigos/write-back-vs-write-through/" hreflang="pt-BR">Português</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Privacy and cookie preferences"></div>
+  <script type="module" src="../../../src/portal.js"></script>
+</body>
+</html>

@@ -1,93 +1,62 @@
 # MIC-1 Web Studio
 
-Bancada educacional **100% client-side** (JavaScript ES Modules, sem build step e sem backend) para estudo de Arquitetura e Organização de Computadores diretamente no navegador, agora em arquitetura **multi-página HTML dedicada PT-BR + EN (12 páginas)**.
+Portal educacional **100% client-side** (JavaScript ES Modules, zero dependências externas, sem build step) para Arquitetura e Organização de Computadores. Combina **3 ferramentas interativas isoladas** com um **Livro Vivo em 4 módulos**, **Biblioteca de Artigos**, **Banco de Exercícios Resolvidos com Simulado**, **Referência Técnica MAC-1** e **Glossário Visual** — totalizando **50 páginas HTML estáticas (25 PT-BR + 25 EN)**.
 
 > **Aviso de não afiliação:** projeto independente e autoral sob licença MIT, inspirado nos conceitos clássicos de MIC-1 / MAC-1. Não é afiliado, endossado ou patrocinado por Andrew S. Tanenbaum ou Pearson Education.
 
-## Páginas geradas (PT-BR e EN)
+## Arquitetura do Portal (50 páginas)
 
-| Ferramenta / Página | Português (PT-BR) | English (EN) |
-| --- | --- | --- |
-| Simulador MIC-1 / MAC-1 | `index.html` (`/`) | `en/index.html` (`/en/`) |
-| Laboratório de Cache L1 | `cache-lab/index.html` (`/cache-lab/`) | `en/cache-lab/index.html` (`/en/cache-lab/`) |
-| Conversor 16-bit, ULA & IEEE-754 | `converter/index.html` (`/converter/`) | `en/converter/index.html` (`/en/converter/`) |
-| Sobre / About | `about.html` | `en/about.html` |
-| Privacidade / Privacy | `privacy.html` | `en/privacy.html` |
-| Termos / Terms | `terms.html` | `en/terms.html` |
+| Seção | Português (PT-BR) | English (EN) | Qtd. |
+| --- | --- | --- | --- |
+| Portal Hub | `index.html` (`/`) | `en/index.html` (`/en/`) | 2 |
+| Ferramentas isoladas | `mic1/`, `cache-lab/`, `converter/` | `en/mic1/`, `en/cache-lab/`, `en/converter/` | 6 |
+| Livro Vivo (Trilhas) | `trilhas/` + 4 capítulos | `en/tracks/` + 4 chapters | 10 |
+| Biblioteca de Artigos | `artigos/` + 4 artigos | `en/articles/` + 4 articles | 10 |
+| Exercícios & Simulado | `exercicios/` + 6 resolvidos | `en/exercises/` + 6 solved | 14 |
+| Referência MAC-1 & Glossário | `referencia/` | `en/reference/` | 2 |
+| Institucionais / Legais | `about.html`, `privacy.html`, `terms.html` | `en/about.html`, `en/privacy.html`, `en/terms.html` | 6 |
 
-Todas as 12 páginas HTML e o `sitemap.xml` (com `xhtml:link rel="alternate" hreflang`) são gerados de forma determinística e sem dependências externas por:
+Todas as **50 páginas** (idioma único puro por DOM, sem duplicação PT/EN na mesma página) e o `sitemap.xml` (com `xhtml:link rel="alternate" hreflang`) são gerados de forma determinística por:
 
 ```bash
 node scripts/generate-pages.mjs
 ```
 
-> Nunca edite manualmente os 12 HTMLs sem refletir a alteração em `scripts/generate-pages.mjs`.
+Os conteúdos vivem em módulos dedicados:
+- `scripts/content/tracks-and-articles.mjs` (4 módulos do Livro Vivo, 4 artigos aprofundados e guias das 3 ferramentas)
+- `scripts/content/exercises-and-ref.mjs` (6 exercícios resolvidos, 5 questões de simulado por idioma, 25 entradas MAC-1 e 18 termos de glossário com SVGs inline)
 
-## Ferramentas incluídas
+## Entrypoints client-side
 
-1. **Simulador MIC-1 / MAC-1** — Montador MAC-1 com editor sincronizado, 23 macroinstruções + `HALT` + diretivas (`ORG`, `EQU`, `DATA`, `.BLOCK`), caminho de dados SVG animado, ciclo de 4 subciclos, ROM 256×32, breakpoints PC/MPC, Undo, Play (`Subciclo` / `Micro` / `Macro`), exportação CSV/JSON, compartilhamento via hash (`#`) e relatório PDF.
-2. **Laboratório Independente de Cache L1** — Traces manuais `R`/`W`, mapeamento direto, associativo 2/4 vias e totalmente associativo (4/8 linhas), `LRU`/`FIFO`/`Random`, `Write-Through`/`Write-Back`, `Write-Allocate`/`No-Write-Allocate`, penalidade `0..12`, AMAT, classificação dos **3Cs** e comparativo de 6 cenários.
-3. **Conversor 16-bit, ULA & IEEE-754** — Conversão `S16`/`U16`/Hex/Octal com bits clicáveis, passo a passo de complemento de 2, mini-ULA com flags `N/Z/C/V` e inspetor bidirecional IEEE-754 de 32 bits.
+- **`src/portal.js`** — entrypoint leve para Hub, Trilhas, Artigos, Exercícios, Referência e páginas legais (menu mobile, consentimento, ad slots e mini-widgets interativos reais via `src/ui/live-widgets.js`).
+- **`src/main.js`** — carregado apenas nas 6 páginas isoladas de ferramenta (`/mic1/`, `/cache-lab/`, `/converter/` e espelhos `/en/`).
 
 ## Como rodar localmente e testar
-
-Sirva o diretório via HTTP local (necessário para ES Modules):
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Acesse `http://localhost:8000` (ou `/cache-lab/`, `/converter/`, `/en/`).
-
-Testes automatizados (Node.js nativo):
+Abra `http://localhost:8000`. Para rodar os testes automatizados da engine e integridade:
 
 ```bash
-node --test tests/engine.test.mjs
+npm test
 ```
 
-(Ou `npm test`.)
+## Deploy e configuração
 
-## Deploy e infraestrutura
-
-- **GitHub Pages (`.github/workflows/pages.yml`):** no push em `main`, o workflow monta uma pasta limpa `_site/` contendo **apenas** arquivos públicos web (`index.html`, `about.html`, `privacy.html`, `terms.html`, `cache-lab/`, `converter/`, `en/`, `assets/`, `src/`, `styles/`, `favicon.svg`, `manifest.webmanifest`, `robots.txt`, `sitemap.xml`) — excluindo `tests/`, `scripts/`, `package.json` e `README.md`.
-- **Cloudflare Pages (`_headers`):** inclui cabeçalhos `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` e `Cache-Control` para `/assets/*` e `/styles/*`.
-- **Anúncios (`ads.txt.example`):** template pronto para renomear para `ads.txt` apenas quando Google AdSense for ativado.
-
-## Checklist de 3 passos manuais para lançamento em domínio próprio
-
-1. **Domínio próprio:** aponte o DNS para GitHub Pages ou Cloudflare Pages e substitua `https://damascenogn.github.io/mic1-web-studio` em `scripts/generate-pages.mjs` e `robots.txt`; depois execute `node scripts/generate-pages.mjs` para regerar as 12 páginas e o `sitemap.xml`.
-2. **E-mail de contato real:** troque o placeholder `contato@SEU-DOMINIO.com` em `scripts/generate-pages.mjs` e execute `node scripts/generate-pages.mjs`.
-3. **Monetização opcional (`src/config.js`):** por padrão, anúncios ficam desativados (`.ad-slot--hidden` e `#consent-banner` oculto). Para ativar:
-   - **AdSense:** preencha `enabled: true`, `provider: "adsense"`, `adsenseClient`, `adsenseSlotMid` (e `requireConsent: true` se aplicável), e renomeie `ads.txt.example` → `ads.txt` com seu Publisher ID.
-   - **EthicalAds:** preencha `enabled: true`, `provider: "ethicalads"` e `ethicalAdsPublisher`.
-
-## Estrutura do projeto
-
-```text
-mic1-web-studio/
-├── scripts/generate-pages.mjs  # Gerador determinístico (12 HTMLs + sitemap.xml)
-├── index.html                  # Simulador MIC-1 (PT-BR)
-├── cache-lab/index.html        # Lab de Cache L1 (PT-BR)
-├── converter/index.html        # Conversor 16-bit & IEEE-754 (PT-BR)
-├── en/                         # Espelho completo em inglês (6 páginas)
-├── about.html / privacy.html / terms.html
-├── assets/                     # og-image.png, icon-192.png, icon-512.png, apple-touch-icon.png
-├── styles/main.css             # Design system editorial responsivo + reduced-motion + print ativo
-├── src/                        # Engine, UI e i18n (ES Modules, zero deps)
-├── _headers                    # Cabeçalhos de segurança e cache (Cloudflare Pages)
-├── ads.txt.example             # Template AdSense
-├── manifest.webmanifest        # PWA com ícones PNG + SVG
-├── robots.txt / sitemap.xml    # SEO multi-idioma com hreflang
-└── .github/workflows/pages.yml # Publicação limpa via _site/
-```
+- **GitHub Pages (`.github/workflows/pages.yml`):** no push em `main`, copia somente arquivos públicos web (`index.html`, `about.html`, `privacy.html`, `terms.html`, `mic1`, `cache-lab`, `converter`, `trilhas`, `artigos`, `exercicios`, `referencia`, `en`, `assets`, `src`, `styles`, `favicon.svg`, `manifest.webmanifest`, `robots.txt`, `sitemap.xml`) para `_site/`.
+- **Cloudflare Pages (`_headers`):** CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` e cache longo para `/assets/*`.
+- **Checklist manual para domínio próprio / anúncios:**
+  1. Troque `https://damascenogn.github.io/mic1-web-studio` em `scripts/generate-pages.mjs` e `robots.txt` e rode `node scripts/generate-pages.mjs`.
+  2. Substitua o placeholder `contato@SEU-DOMINIO.com` em `scripts/generate-pages.mjs` e `src/config.js`.
+  3. Anúncios ficam desativados por padrão. Para ativar Google AdSense ou EthicalAds, ajuste `APP_CONFIG.ads` em `src/config.js` e renomeie `ads.txt.example` para `ads.txt`.
 
 ## English Summary
 
-**MIC-1 Web Studio** is a free, zero-dependency, 100% client-side multi-page Computer Architecture workbench (12 static HTML pages across PT-BR and EN generated deterministically via `node scripts/generate-pages.mjs`).
+**MIC-1 Web Studio** is a free, zero-dependency, 100% client-side Computer Architecture portal comprising **50 deterministic static HTML pages** (25 PT-BR + 25 EN): 3 standalone tools (`mic1/`, `cache-lab/`, `converter/`), a 4-chapter Living Book with live embedded widgets, 4 in-depth articles, 6 step-by-step solved exercises + quick quiz, a searchable 25-entry MAC-1 reference + 18-term visual SVG glossary, and GDPR/LGPD legal pages.
 
-- Run locally: `python3 -m http.server 8000`
-- Run tests: `node --test tests/engine.test.mjs`
-- Hosting: `.github/workflows/pages.yml` deploys a clean `_site/` artifact; `_headers` provides Cloudflare Pages CSP/security headers; `ads.txt.example` is ready for optional AdSense activation in `src/config.js`.
+Generate all pages and `sitemap.xml` with `node scripts/generate-pages.mjs`. Serve locally with `python3 -m http.server 8000`.
 
 *Independent educational project — not affiliated with Andrew S. Tanenbaum or Pearson Education.*
 

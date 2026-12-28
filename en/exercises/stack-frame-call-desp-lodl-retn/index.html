@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>Stack Frame Trace with CALL, DESP, LODL, STOL, and RETN | MIC-1 Web Studio</title>
+  <meta name="description" content="Track SP changes and relative stack offsets (SP + x) inside a subroutine with a local variable.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/stack-frame-call-desp-lodl-retn/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/frame-pilha-call-desp-lodl-retn/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/stack-frame-call-desp-lodl-retn/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/frame-pilha-call-desp-lodl-retn/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/en/exercises/stack-frame-call-desp-lodl-retn/">
+  <meta property="og:title" content="Stack Frame Trace with CALL, DESP, LODL, STOL, and RETN | MIC-1 Web Studio">
+  <meta property="og:description" content="Track SP changes and relative stack offsets (SP + x) inside a subroutine with a local variable.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stack Frame Trace with CALL, DESP, LODL, STOL, and RETN | MIC-1 Web Studio">
+  <meta name="twitter:description" content="Track SP changes and relative stack offsets (SP + x) inside a subroutine with a local variable.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Stack Frame Trace with CALL, DESP, LODL, STOL, and RETN",
+      "description": "Track SP changes and relative stack offsets (SP + x) inside a subroutine with a local variable.",
+      "url": "https://damascenogn.github.io/mic1-web-studio/en/exercises/stack-frame-call-desp-lodl-retn/",
+      "inLanguage": "en",
+      "learningResourceType": "Practice Problem",
+      "educationalLevel": "Intermediate"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Exercises",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/exercises/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Stack Frame Trace with CALL, DESP, LODL, STOL, and RETN",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/exercises/stack-frame-call-desp-lodl-retn/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="en" data-base-path="../../../">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../../../en/" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../../../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Computer Architecture</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Main portal navigation">
+        <a href="../../../en/" class="portal-nav-link">Home</a>
+        <div class="portal-nav-group">
+          <a href="../../../en/mic1/" class="portal-nav-link">Tools</a>
+          <div class="portal-nav-dropdown">
+            <a href="../../../en/mic1/">MIC-1 Simulator</a>
+            <a href="../../../en/cache-lab/">Cache Lab</a>
+            <a href="../../../en/converter/">16-bit Converter</a>
+          </div>
+        </div>
+        <a href="../../../en/tracks/" class="portal-nav-link">Tracks</a>
+        <a href="../../../en/articles/" class="portal-nav-link">Articles</a>
+        <a href="../../../en/exercises/" class="portal-nav-link is-active" aria-current="page">Exercises</a>
+        <a href="../../../en/reference/" class="portal-nav-link">Reference</a>
+        <a href="../../../en/about.html" class="portal-nav-link">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../../../exercicios/frame-pilha-call-desp-lodl-retn/" hreflang="pt-BR" title="Mudar para versão em Português">PT</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Interactive live widgets and instant filters require JavaScript enabled. All editorial articles, walkthroughs, and the MAC-1 reference remain readable without JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../en/">Home</a><span aria-hidden="true">/</span> <a href="../../../en/exercises/">Exercises</a><span aria-hidden="true">/</span> <span aria-current="page">Stack Frame Trace with CALL, DESP, LODL, STOL, and RETN</span></nav>
+    <article class="article-shell">
+      <header class="article-head">
+        <div class="article-meta-row">
+          <span class="badge badge-intermediate">Intermediate</span>
+          <span class="badge badge-info">MIC-1 / MAC-1</span>
+        </div>
+        <h1>Stack Frame Trace with CALL, DESP, LODL, STOL, and RETN</h1>
+        <p class="article-lead">Track SP changes and relative stack offsets (SP + x) inside a subroutine with a local variable.</p>
+      </header>
+
+      <div class="article-body">
+        <section>
+          <h2>Problem Statement</h2>
+          <p>Starting from <code>SP = 4096 (0x1000)</code>, trace this subroutine:</p>
+<pre><code>LOCO 9
+PUSH
+LOCO 6
+PUSH
+CALL SOMA_DUPLA
+STOD RESULT
+INSP 2
+HALT
+
+SOMA_DUPLA: DESP 1
+LODL 2
+ADDL 3
+STOL 0
+LODL 0
+ADDL 2
+INSP 1
+RETN
+
+RESULT: DATA 0</code></pre>
+<p>Answer: (a) what is <code>SP</code> right after <code>DESP 1</code>? (b) which memory addresses do <code>LODL 2</code> and <code>ADDL 3</code> read? (c) what are the final values of <code>RESULT</code> and <code>SP</code> after <code>INSP 2</code>?</p>
+        </section>
+      </div>
+
+      <div class="exercise-cta-bar">
+        <a class="btn btn-primary" href="../../../en/mic1/#code=TE9DTyA5ClBVU0gKTE9DTyA2ClBVU0gKQ0FMTCBTT01BX0RVUExBClNUT0QgUkVTVUxUCklOU1AgMgpIQUxUCgpTT01BX0RVUExBOiBERVNQIDEKTE9ETCAyCkFEREwgMwpTVE9MIDAKTE9ETCAwCkFEREwgMgpJTlNQIDEKUkVUTgoKUkVTVUxUOiBEQVRBIDA">Open &amp; run in Simulator →</a>
+        
+      </div>
+
+      <details class="hints-details">
+          <summary>Progressive hints (click to reveal)</summary>
+          <ol><li>PUSH and CALL decrement SP before writing to memory (stack grows downward).</li><li>DESP y subtracts y from SP (allocates locals); INSP y adds y to SP (deallocates).</li><li>With 1 local at SP+0 and the return address at SP+1, caller arguments sit at SP+2 and SP+3.</li></ol>
+        </details>
+
+      <aside class="ad-slot ad-slot--hidden" id="ad-slot-in-exercise" data-ad-slot-name="in-exercise" data-ad-label="Advertisement" aria-label="Advertisement"></aside>
+
+      <details class="solution-details">
+        <summary>Step-by-step solution (click to reveal)</summary>
+        <div class="solution-body"><ol>
+<li><code>PUSH 9</code> → <code>SP=4095, m[4095]=9</code>. <code>PUSH 6</code> → <code>SP=4094, m[4094]=6</code>.</li>
+<li><code>CALL SOMA_DUPLA</code> → <code>SP=4093, m[4093]=0x0005</code> (return address: <code>STOD RESULT</code>).</li>
+<li><code>DESP 1</code> → <code>SP=4092</code> (allocates 1 local word at <code>SP+0 = 4092</code>).</li>
+<li><code>LODL 2</code> reads <code>m[4092+2]=m[4094]=6</code>. <code>ADDL 3</code> adds <code>m[4092+3]=m[4095]=9</code>, giving <code>AC=15</code>.</li>
+<li><code>STOL 0</code> saves <code>15</code> at <code>m[4092]</code>. <code>LODL 0</code> + <code>ADDL 2</code> yields <code>15+6=21</code> in <code>AC</code>.</li>
+<li><code>INSP 1</code> sets <code>SP=4093</code>; <code>RETN</code> pops <code>PC=0x0005</code> and increments <code>SP=4094</code>; <code>STOD RESULT</code> writes <strong>21</strong>; <code>INSP 2</code> restores <code>SP=4096</code>.</li>
+</ol></div>
+      </details>
+
+      <div class="takeaway-box">
+        <h2>Key takeaway</h2>
+        <p>Every DESP shifts parameter offsets upward by the local count, and omitting the matching INSP before RETN breaks the return address.</p>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Exercise navigation">
+        <a href="../../../en/exercises/mic1-cycle-trace-add-sub/">← Previous: Tracing AC, PC, MAR, and MBR Through MAC-1 Add and Subtract</a>
+        <a href="../../../en/exercises/pshi-popi-swap-signed-branches/">Indirect Stack Ops (PSHI/POPI), SWAP, and the Classic Micro 56 Trap Next →</a>
+      </nav>
+    </article>
+
+    <section class="related-section">
+    <h2>Related exercises &amp; articles</h2>
+    <div class="portal-grid"><a class="content-card" href="../../../en/exercises/mic1-cycle-trace-add-sub/">
+      <div class="card-kicker-row">
+        <span class="badge badge-basic">Basic</span>
+        <span class="card-meta">Exercises</span>
+      </div>
+      <h3>Tracing AC, PC, MAR, and MBR Through MAC-1 Add and Subtract</h3>
+      <p>Step through LODD, ADDD, SUBD, and STOD across the MIC-1 datapath and verify final register and memory values.</p>
+      <span class="card-footer-link">Solve exercise →</span>
+    </a>
+<a class="content-card" href="../../../en/exercises/stack-frame-call-desp-lodl-retn/">
+      <div class="card-kicker-row">
+        <span class="badge badge-intermediate">Intermediate</span>
+        <span class="card-meta">Exercises</span>
+      </div>
+      <h3>Stack Frame Trace with CALL, DESP, LODL, STOL, and RETN</h3>
+      <p>Track SP changes and relative stack offsets (SP + x) inside a subroutine with a local variable.</p>
+      <span class="card-footer-link">Solve exercise →</span>
+    </a>
+<a class="content-card" href="../../../en/articles/how-mic1-tanenbaum-works/">
+      <div class="card-kicker-row">
+        <span class="badge badge-info">Microarchitecture</span>
+        <span class="card-meta">9 min read</span>
+      </div>
+      <h3>How Tanenbaum's MIC-1 / MAC-1 Architecture Works (Step by Step)</h3>
+      <p>Complete guide to the MIC-1 microarchitecture: register bank, buses A/B/C, the 4-subcycle clock, opcode decoding in Control ROM, and a full trace of a MAC-1 addition.</p>
+      <span class="card-footer-link">Read article →</span>
+    </a></div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Independent educational project — not affiliated with Andrew S. Tanenbaum or Pearson Education.</p>
+        <p>100% client-side — your programs stay exclusively in your browser.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · MIT License</p>
+      </div>
+      <div class="footer-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="../../../en/mic1/">MIC-1 Simulator</a></li>
+          <li><a href="../../../en/cache-lab/">Cache Lab</a></li>
+          <li><a href="../../../en/converter/">16-bit Converter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Study</h3>
+        <ul>
+          <li><a href="../../../en/tracks/">Tracks</a></li>
+          <li><a href="../../../en/articles/">Articles</a></li>
+          <li><a href="../../../en/exercises/">Exercises</a></li>
+          <li><a href="../../../en/reference/">Reference</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal &amp; Info</h3>
+        <ul>
+          <li><a href="../../../en/about.html">About</a></li>
+          <li><a href="../../../en/privacy.html">Privacy</a></li>
+          <li><a href="../../../en/terms.html">Terms</a></li>
+          <li><a href="../../../exercicios/frame-pilha-call-desp-lodl-retn/" hreflang="pt-BR">Português</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Privacy and cookie preferences"></div>
+  <script type="module" src="../../../src/portal.js"></script>
+</body>
+</html>

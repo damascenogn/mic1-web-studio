@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>Memory Hierarchy, L1 Cache, AMAT, and the 3Cs Model | MIC-1 Web Studio</title>
+  <meta name="description" content="Learn temporal and spatial locality, slice 12-bit addresses into Tag/Index/Offset, compute AMAT, and eliminate thrashing by comparing direct-mapped vs. 2-way caches.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/cache-memory-3cs/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/trilhas/memoria-cache-3cs/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/cache-memory-3cs/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/trilhas/memoria-cache-3cs/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/en/tracks/cache-memory-3cs/">
+  <meta property="og:title" content="Memory Hierarchy, L1 Cache, AMAT, and the 3Cs Model | MIC-1 Web Studio">
+  <meta property="og:description" content="Learn temporal and spatial locality, slice 12-bit addresses into Tag/Index/Offset, compute AMAT, and eliminate thrashing by comparing direct-mapped vs. 2-way caches.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Memory Hierarchy, L1 Cache, AMAT, and the 3Cs Model | MIC-1 Web Studio">
+  <meta name="twitter:description" content="Learn temporal and spatial locality, slice 12-bit addresses into Tag/Index/Offset, compute AMAT, and eliminate thrashing by comparing direct-mapped vs. 2-way caches.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Memory Hierarchy, L1 Cache, AMAT, and the 3Cs Model",
+      "description": "Learn temporal and spatial locality, slice 12-bit addresses into Tag/Index/Offset, compute AMAT, and eliminate thrashing by comparing direct-mapped vs. 2-way caches.",
+      "url": "https://damascenogn.github.io/mic1-web-studio/en/tracks/cache-memory-3cs/",
+      "inLanguage": "en",
+      "learningResourceType": "Interactive Chapter",
+      "timeRequired": "PT22M",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "MIC-1 Web Studio",
+        "url": "https://damascenogn.github.io/mic1-web-studio"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tracks",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/tracks/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Memory Hierarchy, L1 Cache, AMAT, and the 3Cs Model",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/tracks/cache-memory-3cs/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="en" data-base-path="../../../">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../../../en/" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../../../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Computer Architecture</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Main portal navigation">
+        <a href="../../../en/" class="portal-nav-link">Home</a>
+        <div class="portal-nav-group">
+          <a href="../../../en/mic1/" class="portal-nav-link">Tools</a>
+          <div class="portal-nav-dropdown">
+            <a href="../../../en/mic1/">MIC-1 Simulator</a>
+            <a href="../../../en/cache-lab/">Cache Lab</a>
+            <a href="../../../en/converter/">16-bit Converter</a>
+          </div>
+        </div>
+        <a href="../../../en/tracks/" class="portal-nav-link is-active" aria-current="page">Tracks</a>
+        <a href="../../../en/articles/" class="portal-nav-link">Articles</a>
+        <a href="../../../en/exercises/" class="portal-nav-link">Exercises</a>
+        <a href="../../../en/reference/" class="portal-nav-link">Reference</a>
+        <a href="../../../en/about.html" class="portal-nav-link">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../../../trilhas/memoria-cache-3cs/" hreflang="pt-BR" title="Mudar para versão em Português">PT</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Interactive live widgets and instant filters require JavaScript enabled. All editorial articles, walkthroughs, and the MAC-1 reference remain readable without JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../en/">Home</a><span aria-hidden="true">/</span> <a href="../../../en/tracks/">Tracks</a><span aria-hidden="true">/</span> <span aria-current="page">Memory Hierarchy, L1 Cache, AMAT, and the 3Cs Model</span></nav>
+    <article class="article-shell">
+      <header class="article-head">
+        <div class="article-meta-row">
+          <span class="badge badge-info">Module 4</span>
+          <span>22 min</span>
+        </div>
+        <h1>Memory Hierarchy, L1 Cache, AMAT, and the 3Cs Model</h1>
+        <p class="article-lead">Module 4 · How Tag, Index, and Offset accelerate loops and why conflict misses happen</p>
+      </header>
+
+      <div class="objectives-box">
+        <h2>Learning objectives</h2>
+        <ul><li>Explain temporal and spatial locality with concrete MAC-1 program patterns.</li><li>Split a 12-bit address into Tag, Index, and Offset for any cache geometry.</li><li>Calculate AMAT from Hit Time, Miss Rate, and Miss Penalty.</li><li>Classify misses into Compulsory, Capacity, and Conflict using the 3Cs model.</li></ul>
+      </div>
+
+      <div class="live-widget-box">
+        <div class="live-widget-head">
+          <h2>Embedded interactive lab</h2>
+          <a class="btn btn-sm" href="../../../en/cache-lab/">Open full tool →</a>
+        </div>
+        <p>Switch between Direct-Mapped (4×1) and 2-Way (2×2) on the conflict trace below to see how increasing associativity at the exact same capacity wipes out thrashing.</p>
+        <div data-widget="cache-mini" data-simulator-url="../../../en/cache-lab/" data-trace="R 0x040, R 0x050, R 0x040, R 0x050, R 0x040, R 0x050, R 0x040, R 0x050" data-map="4x1" data-block="4" data-cache-href="../../../en/cache-lab/"></div>
+      </div>
+
+      <div class="article-body">
+        <section><h2>Why an L1 cache sits between CPU and RAM</h2><p>Processor logic scaled far faster than DRAM latency. Fetching every instruction and variable straight from main RAM stalls execution constantly. Real systems solve that gap with a pyramid: a small, fast <strong>L1 cache</strong> (1-cycle hit time) near the CPU keeps copies of the hottest regions of RAM.</p>
+<p>Caching works because real programs obey two forms of locality:</p>
+<ul>
+  <li><strong>Temporal locality:</strong> if a loop reads variable <code>CONT</code> now, it will likely read it again a few cycles later.</li>
+  <li><strong>Spatial locality:</strong> if the CPU fetches instruction <code>0x000</code>, it will almost certainly fetch <code>0x001</code>, <code>0x002</code>, and <code>0x003</code> next — so caches transfer multi-word <em>blocks</em>.</li>
+</ul></section>
+        <section><h2>Splitting a 12-bit address into Tag, Index, and Offset</h2><p>The MIC-1 memory contains <code>4096 = 2<sup>12</sup></code> words, giving <strong>12-bit</strong> addresses (<code>0x000</code> to <code>0xFFF</code>). Cache hardware slices each address into three fields:</p>
+<ul>
+  <li><code>bitsOffset = log<sub>2</sub>(words per block)</code> — picks a word inside the cached block.</li>
+  <li><code>bitsIndex = log<sub>2</sub>(number of sets)</code> — picks which set to inspect.</li>
+  <li><code>bitsTag = 12 - bitsIndex - bitsOffset</code> — uniquely identifies which RAM block lives there.</li>
+</ul>
+<table class="data-table">
+  <thead>
+    <tr><th>Geometry (capacity = 16 words)</th><th>Sets × Ways</th><th>Block</th><th>Tag / Index / Offset</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Direct-Mapped</td><td class="mono">4 × 1</td><td class="mono">4 words</td><td class="mono">8 / 2 / 2 bits</td></tr>
+    <tr><td>2-Way Set-Associative</td><td class="mono">2 × 2</td><td class="mono">4 words</td><td class="mono">9 / 1 / 2 bits</td></tr>
+    <tr><td>Fully Associative</td><td class="mono">1 × 4</td><td class="mono">4 words</td><td class="mono">10 / 0 / 2 bits</td></tr>
+  </tbody>
+</table>
+<p>At fixed capacity, higher associativity trades index bits for extra tag bits compared in parallel.</p></section>
+<aside class="ad-slot ad-slot--hidden" id="ad-slot-in-article" data-ad-slot-name="in-article" data-ad-label="Advertisement" aria-label="Advertisement"></aside>
+        <section><h2>Calculating AMAT and the real cost of stalls</h2><p>The standard cache metric is <strong>AMAT</strong> (<em>Average Memory Access Time</em>):</p>
+<p><code>AMAT = Hit Time + Miss Rate × Miss Penalty</code></p>
+<p>Assume <code>Hit Time = 1 cycle</code> and <code>Miss Penalty = 10 cycles</code>. A <strong>90% hit rate</strong> (<code>Miss Rate = 0.10</code>) yields <code>AMAT = 1 + 0.10 × 10 = 2.00 cycles</code>. Pushing hit rate to <strong>95%</strong> drops AMAT to <code>1.50 cycles</code> (25% faster memory accesses!). Conversely, thrashing at 30% misses pushes AMAT to <code>4.00 cycles</code>. Under Write-Back, evicting a dirty line adds an extra write-back penalty too.</p></section>
+        <section><h2>The 3Cs model: diagnosing every cache miss</h2><p>To pick the right hardware fix, classify each miss into one of three buckets:</p>
+<ol>
+  <li><strong>Compulsory (Cold):</strong> first access to a block. Adding ways does not prevent it; larger blocks can reduce it via spatial locality.</li>
+  <li><strong>Capacity:</strong> the active working set does not fit even in a fully associative LRU cache of the same total size. Only a larger cache (or smaller working set) helps.</li>
+  <li><strong>Conflict:</strong> the block would fit elsewhere, but collided on the same set index (e.g., <code>0x000</code> and <code>0x010</code> on a 4×1 cache with 4-word blocks). Higher associativity eliminates conflict misses sharply.</li>
+</ol>
+<p>When a multi-way set is completely full and a new block arrives, the <strong>replacement policy</strong> selects the victim line: <strong>LRU</strong> (Least Recently Used) evicts the block untouched for the longest time and excels on loops like <code>02_laco_cache</code>; <strong>FIFO</strong> (First-In, First-Out) evicts the oldest loaded block regardless of recent reuse; and <strong>Random</strong> chooses a line uniformly with minimal hardware overhead. Comparing LRU vs. FIFO in the Cache Lab reveals immediately why keeping frequently reused loop variables resident matters so much.</p></section>
+      </div>
+
+      <div class="takeaway-box">
+        <h2>Key exam takeaways</h2>
+        <ul><li>L1 caches exploit temporal locality (reuse) and spatial locality (multi-word blocks).</li><li>In 12-bit addresses: bitsTag = 12 - log2(sets) - log2(words/block).</li><li>AMAT = Hit Time + Miss Rate × Miss Penalty captures the real average memory access cost.</li><li>Conflict misses fall with associativity; capacity misses require larger total cache storage.</li></ul>
+      </div>
+
+      <div class="chapter-progress-bar">
+        <div data-widget="track-progress" data-chapter-id="modulo-4-cache-3cs"></div>
+        <a class="btn btn-primary" href="../../../en/cache-lab/">Open full tool →</a>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Module navigation">
+        <a href="../../../en/tracks/mic1-microarchitecture/">← Previous: MIC-1 Microarchitecture, Datapath, and the 4 Subcycles</a>
+        <a href="../../../en/exercises/">Go to Exercises →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Independent educational project — not affiliated with Andrew S. Tanenbaum or Pearson Education.</p>
+        <p>100% client-side — your programs stay exclusively in your browser.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · MIT License</p>
+      </div>
+      <div class="footer-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="../../../en/mic1/">MIC-1 Simulator</a></li>
+          <li><a href="../../../en/cache-lab/">Cache Lab</a></li>
+          <li><a href="../../../en/converter/">16-bit Converter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Study</h3>
+        <ul>
+          <li><a href="../../../en/tracks/">Tracks</a></li>
+          <li><a href="../../../en/articles/">Articles</a></li>
+          <li><a href="../../../en/exercises/">Exercises</a></li>
+          <li><a href="../../../en/reference/">Reference</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal &amp; Info</h3>
+        <ul>
+          <li><a href="../../../en/about.html">About</a></li>
+          <li><a href="../../../en/privacy.html">Privacy</a></li>
+          <li><a href="../../../en/terms.html">Terms</a></li>
+          <li><a href="../../../trilhas/memoria-cache-3cs/" hreflang="pt-BR">Português</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Privacy and cookie preferences"></div>
+  <script type="module" src="../../../src/portal.js"></script>
+</body>
+</html>

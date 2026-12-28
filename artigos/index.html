@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>Biblioteca de Artigos — MIC-1, Cache L1 &amp; IEEE-754 | MIC-1 Web Studio</title>
+  <meta name="description" content="Artigos aprofundados sobre microarquitetura MIC-1, cálculo de AMAT e 3Cs em caches L1, Write-Back vs Write-Through e ponto flutuante IEEE-754.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/artigos/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/artigos/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/articles/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/artigos/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/artigos/">
+  <meta property="og:title" content="Biblioteca de Artigos — MIC-1, Cache L1 &amp; IEEE-754 | MIC-1 Web Studio">
+  <meta property="og:description" content="Artigos aprofundados sobre microarquitetura MIC-1, cálculo de AMAT e 3Cs em caches L1, Write-Back vs Write-Through e ponto flutuante IEEE-754.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Biblioteca de Artigos — MIC-1, Cache L1 &amp; IEEE-754 | MIC-1 Web Studio">
+  <meta name="twitter:description" content="Artigos aprofundados sobre microarquitetura MIC-1, cálculo de AMAT e 3Cs em caches L1, Write-Back vs Write-Through e ponto flutuante IEEE-754.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://damascenogn.github.io/mic1-web-studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Artigos",
+          "item": "https://damascenogn.github.io/mic1-web-studio/artigos/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="pt" data-base-path="../">
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Arquitetura de Computadores</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Navegação principal do portal">
+        <a href="../" class="portal-nav-link">Início</a>
+        <div class="portal-nav-group">
+          <a href="../mic1/" class="portal-nav-link">Ferramentas</a>
+          <div class="portal-nav-dropdown">
+            <a href="../mic1/">Simulador MIC-1</a>
+            <a href="../cache-lab/">Lab de Cache</a>
+            <a href="../converter/">Conversor 16-bit</a>
+          </div>
+        </div>
+        <a href="../trilhas/" class="portal-nav-link">Trilhas</a>
+        <a href="../artigos/" class="portal-nav-link is-active" aria-current="page">Artigos</a>
+        <a href="../exercicios/" class="portal-nav-link">Exercícios</a>
+        <a href="../referencia/" class="portal-nav-link">Referência</a>
+        <a href="../about.html" class="portal-nav-link">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../en/articles/" hreflang="en" title="Switch to English version">EN</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Alguns mini-widgets interativos e filtros exigem JavaScript habilitado. Todo o conteúdo editorial, artigos, resoluções e referência MAC-1 continua acessível sem JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell editorial-shell--wide">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Início</a><span aria-hidden="true">/</span> <span aria-current="page">Artigos</span></nav>
+    <header class="article-head" style="border-bottom:0;padding-bottom:0">
+      <h1>Biblioteca de Artigos</h1>
+      <p class="article-lead">Artigos aprofundados sobre microarquitetura MIC-1, cálculo de AMAT e 3Cs em caches L1, Write-Back vs Write-Through e ponto flutuante IEEE-754.</p>
+    </header>
+
+    <div data-widget="filter-list">
+      <div class="filter-bar">
+        <div class="filter-chips" role="group" aria-label="Filtrar por categoria">
+          <button type="button" class="filter-chip is-active" data-filter-btn data-filter-value="all" aria-pressed="true">Todos</button>
+          <button type="button" class="filter-chip" data-filter-btn data-filter-value="mic1" aria-pressed="false">MIC-1</button>
+          <button type="button" class="filter-chip" data-filter-btn data-filter-value="cache" aria-pressed="false">Cache</button>
+          <button type="button" class="filter-chip" data-filter-btn data-filter-value="binary" aria-pressed="false">Binário / IEEE-754</button>
+        </div>
+        <div class="filter-search-wrap">
+          <input type="search" data-filter-search placeholder="Buscar por título, instrução ou conceito..." aria-label="Buscar por título, instrução ou conceito...">
+          <span class="card-meta" data-filter-count></span>
+        </div>
+      </div>
+
+      <div class="portal-grid portal-grid--4" style="margin-top:1rem">
+        <a class="content-card" data-filter-item data-category="mic1" href="../artigos/como-funciona-mic1-tanenbaum/">
+          <div class="card-kicker-row">
+            <span class="badge badge-info">Microarquitetura</span>
+            <span class="card-meta">9 min de leitura</span>
+          </div>
+          <h3>Como funciona a arquitetura MIC-1 / MAC-1 de Tanenbaum (passo a passo)</h3>
+          <p>Guia definitivo da microarquitetura MIC-1: banco de registradores, barramentos A/B/C, ciclo de 4 subciclos, decodificação de opcodes na ROM e execução completa de uma soma em MAC-1.</p>
+          <span class="card-footer-link">Ler artigo →</span>
+        </a>
+        <a class="content-card" data-filter-item data-category="cache" href="../artigos/memoria-cache-amat-3cs/">
+          <div class="card-kicker-row">
+            <span class="badge badge-info">Cache L1</span>
+            <span class="card-meta">10 min de leitura</span>
+          </div>
+          <h3>Memória Cache L1, cálculo de AMAT e o modelo dos 3Cs na prática</h3>
+          <p>Domine mapeamento direto, associativo por conjuntos e totalmente associativo, calcule Tag/Índice/Offset, simule AMAT com exemplos reais e elimine misses de conflito (thrashing).</p>
+          <span class="card-footer-link">Ler artigo →</span>
+        </a>
+        <a class="content-card" data-filter-item data-category="cache" href="../artigos/write-back-vs-write-through/">
+          <div class="card-kicker-row">
+            <span class="badge badge-info">Cache L1</span>
+            <span class="card-meta">8 min de leitura</span>
+          </div>
+          <h3>Write-Back vs. Write-Through e Write-Allocate vs. No-Write-Allocate</h3>
+          <p>Entenda quando usar Write-Back com dirty bit ou Write-Through, compare tráfego de RAM em laços com contas reais e saiba escolher entre Write-Allocate e No-Write-Allocate.</p>
+          <span class="card-footer-link">Ler artigo →</span>
+        </a>
+        <a class="content-card" data-filter-item data-category="binary" href="../artigos/ieee-754-ponto-flutuante-explicado/">
+          <div class="card-kicker-row">
+            <span class="badge badge-info">Binário &amp; IEEE-754</span>
+            <span class="card-meta">9 min de leitura</span>
+          </div>
+          <h3>IEEE-754 explicado: sinal, expoente, mantissa e por que 0.1 + 0.2 ≠ 0.3</h3>
+          <p>Guia prático de ponto flutuante IEEE-754 de 32 bits: conversão passo a passo de -12.75 e 0.1, expoente com bias 127, bit implícito, subnormais, Infinity e NaN.</p>
+          <span class="card-footer-link">Ler artigo →</span>
+        </a>
+      </div>
+      <p class="muted" data-filter-empty hidden style="margin-top:1rem">Nenhum item corresponde ao filtro atual.</p>
+    </div>
+
+    <aside class="ad-slot ad-slot--hidden" id="ad-slot-articles-index" data-ad-slot-name="articles-index" data-ad-label="Publicidade" aria-label="Publicidade"></aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Projeto educacional independente — não afiliado a Andrew S. Tanenbaum ou Pearson Education.</p>
+        <p>100% client-side — seus programas ficam apenas no seu navegador.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · Licença MIT</p>
+      </div>
+      <div class="footer-col">
+        <h3>Ferramentas</h3>
+        <ul>
+          <li><a href="../mic1/">Simulador MIC-1</a></li>
+          <li><a href="../cache-lab/">Lab de Cache</a></li>
+          <li><a href="../converter/">Conversor 16-bit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Estudo</h3>
+        <ul>
+          <li><a href="../trilhas/">Trilhas</a></li>
+          <li><a href="../artigos/">Artigos</a></li>
+          <li><a href="../exercicios/">Exercícios</a></li>
+          <li><a href="../referencia/">Referência</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="../about.html">Sobre</a></li>
+          <li><a href="../privacy.html">Privacidade</a></li>
+          <li><a href="../terms.html">Termos</a></li>
+          <li><a href="../en/articles/" hreflang="en">English</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Preferências de privacidade e cookies"></div>
+  <script type="module" src="../src/portal.js"></script>
+</body>
+</html>

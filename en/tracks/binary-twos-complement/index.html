@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>Binary Representation, Two's Complement, and 16-bit Overflow | MIC-1 Web Studio</title>
+  <meta name="description" content="Learn how 16-bit words encode signed and unsigned integers, master two's complement step by step, and tell Carry apart from Overflow using worked numerical examples.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/binary-twos-complement/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/trilhas/binario-complemento-de-2/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/binary-twos-complement/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/trilhas/binario-complemento-de-2/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/en/tracks/binary-twos-complement/">
+  <meta property="og:title" content="Binary Representation, Two's Complement, and 16-bit Overflow | MIC-1 Web Studio">
+  <meta property="og:description" content="Learn how 16-bit words encode signed and unsigned integers, master two's complement step by step, and tell Carry apart from Overflow using worked numerical examples.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Binary Representation, Two's Complement, and 16-bit Overflow | MIC-1 Web Studio">
+  <meta name="twitter:description" content="Learn how 16-bit words encode signed and unsigned integers, master two's complement step by step, and tell Carry apart from Overflow using worked numerical examples.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Binary Representation, Two's Complement, and 16-bit Overflow",
+      "description": "Learn how 16-bit words encode signed and unsigned integers, master two's complement step by step, and tell Carry apart from Overflow using worked numerical examples.",
+      "url": "https://damascenogn.github.io/mic1-web-studio/en/tracks/binary-twos-complement/",
+      "inLanguage": "en",
+      "learningResourceType": "Interactive Chapter",
+      "timeRequired": "PT18M",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "MIC-1 Web Studio",
+        "url": "https://damascenogn.github.io/mic1-web-studio"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tracks",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/tracks/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Binary Representation, Two's Complement, and 16-bit Overflow",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/tracks/binary-twos-complement/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="en" data-base-path="../../../">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../../../en/" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../../../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Computer Architecture</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Main portal navigation">
+        <a href="../../../en/" class="portal-nav-link">Home</a>
+        <div class="portal-nav-group">
+          <a href="../../../en/mic1/" class="portal-nav-link">Tools</a>
+          <div class="portal-nav-dropdown">
+            <a href="../../../en/mic1/">MIC-1 Simulator</a>
+            <a href="../../../en/cache-lab/">Cache Lab</a>
+            <a href="../../../en/converter/">16-bit Converter</a>
+          </div>
+        </div>
+        <a href="../../../en/tracks/" class="portal-nav-link is-active" aria-current="page">Tracks</a>
+        <a href="../../../en/articles/" class="portal-nav-link">Articles</a>
+        <a href="../../../en/exercises/" class="portal-nav-link">Exercises</a>
+        <a href="../../../en/reference/" class="portal-nav-link">Reference</a>
+        <a href="../../../en/about.html" class="portal-nav-link">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../../../trilhas/binario-complemento-de-2/" hreflang="pt-BR" title="Mudar para versão em Português">PT</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Interactive live widgets and instant filters require JavaScript enabled. All editorial articles, walkthroughs, and the MAC-1 reference remain readable without JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../en/">Home</a><span aria-hidden="true">/</span> <a href="../../../en/tracks/">Tracks</a><span aria-hidden="true">/</span> <span aria-current="page">Binary Representation, Two's Complement, and 16-bit Overflow</span></nav>
+    <article class="article-shell">
+      <header class="article-head">
+        <div class="article-meta-row">
+          <span class="badge badge-info">Module 1</span>
+          <span>18 min</span>
+        </div>
+        <h1>Binary Representation, Two's Complement, and 16-bit Overflow</h1>
+        <p class="article-lead">Module 1 · From two-state electronics to signed arithmetic in MAC-1</p>
+      </header>
+
+      <div class="objectives-box">
+        <h2>Learning objectives</h2>
+        <ul><li>Convert values between signed decimal (S16), unsigned (U16), hexadecimal, and nibble-grouped binary.</li><li>Compute the two's complement of any 16-bit integer without memorizing brittle shortcuts.</li><li>Explain why an ALU uses a single adder circuit for both positive and negative numbers.</li><li>Spot arithmetic overflow in addition/subtraction and distinguish it from the Carry flag.</li></ul>
+      </div>
+
+      <div class="live-widget-box">
+        <div class="live-widget-head">
+          <h2>Embedded interactive lab</h2>
+          <a class="btn btn-sm" href="../../../en/converter/">Open full tool →</a>
+        </div>
+        <p>Edit the decimal value or click any of the 16 bit buttons below to watch the sign bit (bit 15), one's complement, and two's complement update in real time.</p>
+        <div data-widget="twos-complement" data-simulator-url="../../../en/converter/" data-initial="-42"></div>
+      </div>
+
+      <div class="article-body">
+        <section><h2>Why the MAC-1 architecture uses 16-bit words</h2><p>Digital computers store information as finite strings of bits (<code>0</code> and <code>1</code>). In the academic <strong>MAC-1</strong> machine running on the <strong>MIC-1</strong> microarchitecture, every main-memory cell and every register (<code>PC</code>, <code>AC</code>, <code>SP</code>, <code>IR</code>) holds exactly <strong>16 bits</strong> — two bytes.</p>
+<p>Sixteen bits provide <code>2<sup>16</sup> = 65,536</code> distinct patterns. How hardware or software interprets those patterns determines the numeric type. If every bit carries a positive weight (<code>2<sup>15</sup></code> down to <code>2<sup>0</sup></code>), we obtain unsigned integers (<code>U16</code>) from <code>0</code> to <code>65,535</code>. When we need negative values such as deltas or signed loop counters, we split the range with <strong>two's complement</strong> (<code>S16</code>), covering <code>-32,768</code> through <code>+32,767</code>.</p>
+<table class="data-table">
+  <thead>
+    <tr><th>Encoding</th><th>Minimum</th><th>Maximum</th><th>Zero patterns</th><th>Typical MIC-1 role</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Unsigned (U16)</td><td class="mono">0 (0x0000)</td><td class="mono">65535 (0xFFFF)</td><td>1 (0x0000)</td><td>Addresses, masks (AMASK/SMASK)</td></tr>
+    <tr><td>Sign-Magnitude</td><td class="mono">-32767</td><td class="mono">+32767</td><td>2 (+0 and -0)</td><td>Requires extra ALU logic (rare)</td></tr>
+    <tr><td>One's Complement</td><td class="mono">-32767</td><td class="mono">+32767</td><td>2 (0x0000 and 0xFFFF)</td><td>Intermediate teaching step</td></tr>
+    <tr><td>Two's Complement (S16)</td><td class="mono">-32768 (0x8000)</td><td class="mono">+32767 (0x7FFF)</td><td>1 (0x0000)</td><td>Accumulator AC, data, branches</td></tr>
+  </tbody>
+</table></section>
+        <section><h2>Anatomy of Two's Complement: walking through -42</h2><p>Two's complement assigns a negative weight (<code>-2<sup>15</sup> = -32,768</code>) to the most significant bit (bit 15, the <strong>MSB</strong>) and positive weights to bits 14 through 0. Because of that weighting, <code>-1</code> is encoded as <code>1111 1111 1111 1111</code> (<code>0xFFFF</code>), matching the read-only constant register <code>-1</code> inside the MIC-1 register bank.</p>
+<p>Follow three reliable steps to encode <code>-42</code> in 16 bits:</p>
+<ol>
+  <li><strong>Write the magnitude in 16-bit binary:</strong> <code>42 = 32 + 8 + 2 = 0000 0000 0010 1010<sub>2</sub></code> (<code>0x002A</code>).</li>
+  <li><strong>Invert every bit (One's Complement):</strong> <code>1111 1111 1101 0101<sub>2</sub></code> (<code>0xFFD5</code>).</li>
+  <li><strong>Add 1:</strong> <code>1111 1111 1101 0110<sub>2</sub></code> (<code>0xFFD6</code>).</li>
+</ol>
+<p>Cross-checking in modulo <code>2<sup>16</sup></code> arithmetic confirms the math: <code>0x002A + 0xFFD6 = 0x10000</code>. Dropping the 17th carry-out bit leaves exactly 16 zeros (<code>0x0000</code>). This is why real CPUs avoid separate subtraction hardware: computing <code>A - B</code> is just <code>A + (~B) + 1</code> inside the same binary adder.</p>
+<p>Because negation is its own inverse, decoding <code>0xFFD6</code> works identically: invert all bits to get <code>0x0029</code>, add <code>1</code> to get <code>0x002A</code> (<code>42</code>), and reapply the minus sign to read <code>-42</code>.</p></section>
+<aside class="ad-slot ad-slot--hidden" id="ad-slot-in-article" data-ad-slot-name="in-article" data-ad-label="Advertisement" aria-label="Advertisement"></aside>
+        <section><h2>Hexadecimal as a human-friendly shorthand</h2><p>Reading 16 raw binary digits in a row invites transcription mistakes. Because <code>16 = 2<sup>4</sup></code>, every hexadecimal digit maps cleanly to one 4-bit group (a <em>nibble</em>). MAC-1 instruction words take advantage of that alignment: <code>LODD 0x010</code> encodes to <code>0x0010</code>, while <code>LOCO 42</code> encodes to <code>0x702A</code> (top nibble <code>7</code> is opcode <code>0111<sub>2</sub></code>; the remaining 12 bits hold the operand).</p>
+<p>A fast visual check for signed 16-bit hex: if the leading digit is <code>0</code>–<code>7</code>, bit 15 is <code>0</code> (non-negative). If it is <code>8</code>–<code>F</code>, bit 15 is <code>1</code> (negative). That lets you predict <code>JNEG</code> and <code>JPOS</code> branches while stepping through <code>AC</code> instantly.</p></section>
+        <section><h2>Carry vs. Overflow: the classic 16-bit pitfall</h2><p>A frequent exam mistake is treating <strong>Carry (C)</strong> and <strong>Overflow (V)</strong> as interchangeable. Carry reports that an <em>unsigned</em> addition exceeded <code>65,535</code> (or that a subtraction borrowed). Overflow reports that a <em>signed</em> result escaped <code>[-32,768, +32,767]</code>.</p>
+<table class="data-table">
+  <thead>
+    <tr><th>16-bit operation</th><th>Result hex</th><th>Signed S16</th><th>C (Carry)</th><th>V (Overflow)</th><th>Interpretation</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="mono">(-1) + (+1)</td><td class="mono">0x0000</td><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td><td>Valid signed result (Z=1)</td></tr>
+    <tr><td class="mono">32767 + 1</td><td class="mono">0x8000</td><td class="mono">-32768</td><td class="mono">0</td><td class="mono">1</td><td>Signed overflow (+ to -)</td></tr>
+    <tr><td class="mono">-32768 + (-1)</td><td class="mono">0x7FFF</td><td class="mono">+32767</td><td class="mono">1</td><td class="mono">1</td><td>Signed overflow (- to +)</td></tr>
+    <tr><td class="mono">15 + 27</td><td class="mono">0x002A</td><td class="mono">42</td><td class="mono">0</td><td class="mono">0</td><td>Valid in both U16 and S16</td></tr>
+  </tbody>
+</table>
+<p>The signed overflow condition is clean: <strong>addition overflows only when two operands of the same sign produce a result of the opposite sign</strong>, written as <code>V = (A<sub>15</sub> = B<sub>15</sub>) ∧ (R<sub>15</sub> ≠ A<sub>15</sub>)</code>. Adding a positive and a negative number can never overflow 16 bits. Note also the edge case of negating <code>-32,768</code> (<code>0x8000</code>): inverting gives <code>0x7FFF</code> and adding <code>1</code> wraps right back to <code>0x8000</code>.</p></section>
+      </div>
+
+      <div class="takeaway-box">
+        <h2>Key exam takeaways</h2>
+        <ul><li>16-bit two's complement covers -32,768 (0x8000) to +32,767 (0x7FFF) with a single zero (0x0000).</li><li>MSB sign check: leading hex digit 0–7 means non-negative; 8–F means negative.</li><li>Negating via ~x + 1 lets the ALU reuse one adder circuit for subtraction.</li><li>Carry (C) signals unsigned wrap-around; Overflow (V) signals signed range escape.</li></ul>
+      </div>
+
+      <div class="chapter-progress-bar">
+        <div data-widget="track-progress" data-chapter-id="modulo-1-binario"></div>
+        <a class="btn btn-primary" href="../../../en/converter/">Open full tool →</a>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Module navigation">
+        <span></span>
+        <a href="../../../en/tracks/alu-ieee-754/">16-bit ALU, N/Z Flags, and IEEE-754 Floating Point Next →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Independent educational project — not affiliated with Andrew S. Tanenbaum or Pearson Education.</p>
+        <p>100% client-side — your programs stay exclusively in your browser.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · MIT License</p>
+      </div>
+      <div class="footer-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="../../../en/mic1/">MIC-1 Simulator</a></li>
+          <li><a href="../../../en/cache-lab/">Cache Lab</a></li>
+          <li><a href="../../../en/converter/">16-bit Converter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Study</h3>
+        <ul>
+          <li><a href="../../../en/tracks/">Tracks</a></li>
+          <li><a href="../../../en/articles/">Articles</a></li>
+          <li><a href="../../../en/exercises/">Exercises</a></li>
+          <li><a href="../../../en/reference/">Reference</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal &amp; Info</h3>
+        <ul>
+          <li><a href="../../../en/about.html">About</a></li>
+          <li><a href="../../../en/privacy.html">Privacy</a></li>
+          <li><a href="../../../en/terms.html">Terms</a></li>
+          <li><a href="../../../trilhas/binario-complemento-de-2/" hreflang="pt-BR">Português</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Privacy and cookie preferences"></div>
+  <script type="module" src="../../../src/portal.js"></script>
+</body>
+</html>

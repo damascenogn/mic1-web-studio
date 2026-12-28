@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>Decomposição Tag / Índice / Offset e Localidade Espacial | MIC-1 Web Studio</title>
+  <meta name="description" content="Divida endereços de 12 bits em Tag, Conjunto e Offset para uma cache de mapeamento direto 4×1 com bloco de 4 palavras.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/exercicios/mapeamento-direto-tag-indice-offset/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/mapeamento-direto-tag-indice-offset/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/direct-mapped-tag-index-offset/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/mapeamento-direto-tag-indice-offset/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/exercicios/mapeamento-direto-tag-indice-offset/">
+  <meta property="og:title" content="Decomposição Tag / Índice / Offset e Localidade Espacial | MIC-1 Web Studio">
+  <meta property="og:description" content="Divida endereços de 12 bits em Tag, Conjunto e Offset para uma cache de mapeamento direto 4×1 com bloco de 4 palavras.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Decomposição Tag / Índice / Offset e Localidade Espacial | MIC-1 Web Studio">
+  <meta name="twitter:description" content="Divida endereços de 12 bits em Tag, Conjunto e Offset para uma cache de mapeamento direto 4×1 com bloco de 4 palavras.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Decomposição Tag / Índice / Offset e Localidade Espacial",
+      "description": "Divida endereços de 12 bits em Tag, Conjunto e Offset para uma cache de mapeamento direto 4×1 com bloco de 4 palavras.",
+      "url": "https://damascenogn.github.io/mic1-web-studio/exercicios/mapeamento-direto-tag-indice-offset/",
+      "inLanguage": "pt-BR",
+      "learningResourceType": "Practice Problem",
+      "educationalLevel": "Básico"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://damascenogn.github.io/mic1-web-studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Exercícios",
+          "item": "https://damascenogn.github.io/mic1-web-studio/exercicios/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Decomposição Tag / Índice / Offset e Localidade Espacial",
+          "item": "https://damascenogn.github.io/mic1-web-studio/exercicios/mapeamento-direto-tag-indice-offset/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="pt" data-base-path="../../">
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../../" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Arquitetura de Computadores</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Navegação principal do portal">
+        <a href="../../" class="portal-nav-link">Início</a>
+        <div class="portal-nav-group">
+          <a href="../../mic1/" class="portal-nav-link">Ferramentas</a>
+          <div class="portal-nav-dropdown">
+            <a href="../../mic1/">Simulador MIC-1</a>
+            <a href="../../cache-lab/">Lab de Cache</a>
+            <a href="../../converter/">Conversor 16-bit</a>
+          </div>
+        </div>
+        <a href="../../trilhas/" class="portal-nav-link">Trilhas</a>
+        <a href="../../artigos/" class="portal-nav-link">Artigos</a>
+        <a href="../../exercicios/" class="portal-nav-link is-active" aria-current="page">Exercícios</a>
+        <a href="../../referencia/" class="portal-nav-link">Referência</a>
+        <a href="../../about.html" class="portal-nav-link">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../../en/exercises/direct-mapped-tag-index-offset/" hreflang="en" title="Switch to English version">EN</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Alguns mini-widgets interativos e filtros exigem JavaScript habilitado. Todo o conteúdo editorial, artigos, resoluções e referência MAC-1 continua acessível sem JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Início</a><span aria-hidden="true">/</span> <a href="../../exercicios/">Exercícios</a><span aria-hidden="true">/</span> <span aria-current="page">Decomposição Tag / Índice / Offset e Localidade Espacial</span></nav>
+    <article class="article-shell">
+      <header class="article-head">
+        <div class="article-meta-row">
+          <span class="badge badge-basic">Básico</span>
+          <span class="badge badge-info">Cache L1</span>
+        </div>
+        <h1>Decomposição Tag / Índice / Offset e Localidade Espacial</h1>
+        <p class="article-lead">Divida endereços de 12 bits em Tag, Conjunto e Offset para uma cache de mapeamento direto 4×1 com bloco de 4 palavras.</p>
+      </header>
+
+      <div class="article-body">
+        <section>
+          <h2>Enunciado</h2>
+          <p>Uma D-Cache MAC-1 (endereços de 12 bits) possui <strong>4 conjuntos</strong>, <strong>1 via (Mapeamento Direto)</strong> e <strong>4 palavras por bloco</strong>. Considere a leitura sequencial de <code>V0..V3</code> iniciada em <code>0x040</code>:</p>
+<pre><code>        LOCO 0
+        STOD TOTAL
+        LODD V0
+        ADDD V1
+        ADDD V2
+        ADDD V3
+        STOD TOTAL
+        HALT
+
+        ORG 0x040
+V0:     DATA 10
+V1:     DATA 20
+V2:     DATA 30
+V3:     DATA 40
+TOTAL:  DATA 0</code></pre>
+<p>Determine: (a) quantos bits vão para <code>Offset</code>, <code>Índice</code> e <code>Tag</code>; (b) a decomposição de <code>0x040</code> e <code>0x043</code>; (c) quantos hits e misses ocorrem nos 4 acessos de leitura <code>V0, V1, V2, V3</code>.</p>
+        </section>
+      </div>
+
+      <div class="exercise-cta-bar">
+        <a class="btn btn-primary" href="../../mic1/#code=ICAgICAgICBMT0NPIDAKICAgICAgICBTVE9EIFRPVEFMCiAgICAgICAgTE9ERCBWMAogICAgICAgIEFEREQgVjEKICAgICAgICBBREREIFYyCiAgICAgICAgQURERCBWMwogICAgICAgIFNUT0QgVE9UQUwKICAgICAgICBIQUxUCgogICAgICAgIE9SRyAweDA0MApWMDogICAgIERBVEEgMTAKVjE6ICAgICBEQVRBIDIwClYyOiAgICAgREFUQSAzMApWMzogICAgIERBVEEgNDAKVE9UQUw6ICBEQVRBIDA&cfg=eyJudW1TZXRzIjo0LCJ3YXlzIjoxLCJ3b3Jkc1BlckJsb2NrIjo0LCJyZXBsYWNlbWVudFBvbGljeSI6ImxydSIsIndyaXRlUG9saWN5Ijoid3JpdGVfdGhyb3VnaCIsIndyaXRlQWxsb2NQb2xpY3kiOiJ3cml0ZV9hbGxvY2F0ZSIsIm1pc3NQZW5hbHR5Ijo0fQ">Abrir e rodar no Simulador →</a>
+        <a class="btn" href="../../cache-lab/">Abrir Lab de Cache L1</a>
+      </div>
+
+      <details class="hints-details">
+          <summary>Dicas progressivas (clique para revelar)</summary>
+          <ol><li>bitsOffset = log2(palavrasPorBloco); bitsIndex = log2(numSets).</li><li>0x040 em binário de 12 bits é 0000 0100 0000.</li><li>Quando V0 sofre miss, o bloco inteiro (0x040..0x043) é trazido da RAM de uma vez.</li></ol>
+        </details>
+
+      <aside class="ad-slot ad-slot--hidden" id="ad-slot-in-exercise" data-ad-slot-name="in-exercise" data-ad-label="Publicidade" aria-label="Publicidade"></aside>
+
+      <details class="solution-details">
+        <summary>Resolução passo a passo (clique para revelar)</summary>
+        <div class="solution-body"><ol>
+<li><strong>Partição de 12 bits:</strong> <code>Offset = log2(4) = 2 bits</code>, <code>Índice = log2(4) = 2 bits</code>, <code>Tag = 12 - 2 - 2 = 8 bits</code>.</li>
+<li><strong><code>0x040</code>:</strong> <code>00000100 | 00 | 00</code> → Tag=<code>0x04</code>, Conjunto=<code>0</code>, Offset=<code>0</code>.<br>
+<strong><code>0x043</code>:</strong> <code>00000100 | 00 | 11</code> → Tag=<code>0x04</code>, Conjunto=<code>0</code>, Offset=<code>3</code>.</li>
+<li><strong>Localidade espacial:</strong> <code>V0</code> gera <strong>1 Miss Compulsório</strong> e carrega as 4 palavras do bloco <code>0x040..0x043</code>. Os acessos seguintes (<code>V1</code>, <code>V2</code>, <code>V3</code>) acertam em cheio no mesmo bloco → <strong>3 Hits e 1 Miss (75% de Hit Rate)</strong>!</li>
+</ol></div>
+      </details>
+
+      <div class="takeaway-box">
+        <h2>Lição principal</h2>
+        <p>Blocos maiores exploram localidade espacial: o primeiro miss paga a busca na RAM e entrega as palavras vizinhas de graça.</p>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Navegação entre exercícios">
+        <a href="../../exercicios/pshi-popi-swap-e-desvios-sinalizados/">← Anterior: Operações Indiretas (PSHI/POPI), SWAP e Bug Clássico da Micro 56</a>
+        <a href="../../exercicios/conflito-thrashing-amat-write-back/">Thrashing por Conflito (3Cs), Write-Back e Cálculo de AMAT Próximo →</a>
+      </nav>
+    </article>
+
+    <section class="related-section">
+    <h2>Exercícios e artigos relacionados</h2>
+    <div class="portal-grid"><a class="content-card" href="../../exercicios/mapeamento-direto-tag-indice-offset/">
+      <div class="card-kicker-row">
+        <span class="badge badge-basic">Básico</span>
+        <span class="card-meta">Exercícios</span>
+      </div>
+      <h3>Decomposição Tag / Índice / Offset e Localidade Espacial</h3>
+      <p>Divida endereços de 12 bits em Tag, Conjunto e Offset para uma cache de mapeamento direto 4×1 com bloco de 4 palavras.</p>
+      <span class="card-footer-link">Resolver exercício →</span>
+    </a>
+<a class="content-card" href="../../exercicios/conflito-thrashing-amat-write-back/">
+      <div class="card-kicker-row">
+        <span class="badge badge-exam">Nível Prova</span>
+        <span class="card-meta">Exercícios</span>
+      </div>
+      <h3>Thrashing por Conflito (3Cs), Write-Back e Cálculo de AMAT</h3>
+      <p>Diagnostique misses de conflito entre 0x040 e 0x050, calcule o AMAT com penalidade de miss e veja como 2-vias resolve o problema.</p>
+      <span class="card-footer-link">Resolver exercício →</span>
+    </a>
+<a class="content-card" href="../../artigos/memoria-cache-amat-3cs/">
+      <div class="card-kicker-row">
+        <span class="badge badge-info">Cache L1</span>
+        <span class="card-meta">10 min de leitura</span>
+      </div>
+      <h3>Memória Cache L1, cálculo de AMAT e o modelo dos 3Cs na prática</h3>
+      <p>Domine mapeamento direto, associativo por conjuntos e totalmente associativo, calcule Tag/Índice/Offset, simule AMAT com exemplos reais e elimine misses de conflito (thrashing).</p>
+      <span class="card-footer-link">Ler artigo →</span>
+    </a></div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Projeto educacional independente — não afiliado a Andrew S. Tanenbaum ou Pearson Education.</p>
+        <p>100% client-side — seus programas ficam apenas no seu navegador.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · Licença MIT</p>
+      </div>
+      <div class="footer-col">
+        <h3>Ferramentas</h3>
+        <ul>
+          <li><a href="../../mic1/">Simulador MIC-1</a></li>
+          <li><a href="../../cache-lab/">Lab de Cache</a></li>
+          <li><a href="../../converter/">Conversor 16-bit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Estudo</h3>
+        <ul>
+          <li><a href="../../trilhas/">Trilhas</a></li>
+          <li><a href="../../artigos/">Artigos</a></li>
+          <li><a href="../../exercicios/">Exercícios</a></li>
+          <li><a href="../../referencia/">Referência</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="../../about.html">Sobre</a></li>
+          <li><a href="../../privacy.html">Privacidade</a></li>
+          <li><a href="../../terms.html">Termos</a></li>
+          <li><a href="../../en/exercises/direct-mapped-tag-index-offset/" hreflang="en">English</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Preferências de privacidade e cookies"></div>
+  <script type="module" src="../../src/portal.js"></script>
+</body>
+</html>

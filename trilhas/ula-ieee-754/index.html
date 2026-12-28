@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>ULA de 16 bits, Flags (N/Z) e Ponto Flutuante IEEE-754 | MIC-1 Web Studio</title>
+  <meta name="description" content="Descubra o papel das quatro funções da ULA na MIC-1, o deslocador aritmético e lógico, e a anatomia completa de um float IEEE-754 de precisão simples.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/trilhas/ula-ieee-754/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/trilhas/ula-ieee-754/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/alu-ieee-754/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/trilhas/ula-ieee-754/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/trilhas/ula-ieee-754/">
+  <meta property="og:title" content="ULA de 16 bits, Flags (N/Z) e Ponto Flutuante IEEE-754 | MIC-1 Web Studio">
+  <meta property="og:description" content="Descubra o papel das quatro funções da ULA na MIC-1, o deslocador aritmético e lógico, e a anatomia completa de um float IEEE-754 de precisão simples.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ULA de 16 bits, Flags (N/Z) e Ponto Flutuante IEEE-754 | MIC-1 Web Studio">
+  <meta name="twitter:description" content="Descubra o papel das quatro funções da ULA na MIC-1, o deslocador aritmético e lógico, e a anatomia completa de um float IEEE-754 de precisão simples.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "ULA de 16 bits, Flags (N/Z) e Ponto Flutuante IEEE-754",
+      "description": "Descubra o papel das quatro funções da ULA na MIC-1, o deslocador aritmético e lógico, e a anatomia completa de um float IEEE-754 de precisão simples.",
+      "url": "https://damascenogn.github.io/mic1-web-studio/trilhas/ula-ieee-754/",
+      "inLanguage": "pt-BR",
+      "learningResourceType": "Interactive Chapter",
+      "timeRequired": "PT20M",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "MIC-1 Web Studio",
+        "url": "https://damascenogn.github.io/mic1-web-studio"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://damascenogn.github.io/mic1-web-studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Trilhas",
+          "item": "https://damascenogn.github.io/mic1-web-studio/trilhas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ULA de 16 bits, Flags (N/Z) e Ponto Flutuante IEEE-754",
+          "item": "https://damascenogn.github.io/mic1-web-studio/trilhas/ula-ieee-754/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="pt" data-base-path="../../">
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../../" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Arquitetura de Computadores</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Navegação principal do portal">
+        <a href="../../" class="portal-nav-link">Início</a>
+        <div class="portal-nav-group">
+          <a href="../../mic1/" class="portal-nav-link">Ferramentas</a>
+          <div class="portal-nav-dropdown">
+            <a href="../../mic1/">Simulador MIC-1</a>
+            <a href="../../cache-lab/">Lab de Cache</a>
+            <a href="../../converter/">Conversor 16-bit</a>
+          </div>
+        </div>
+        <a href="../../trilhas/" class="portal-nav-link is-active" aria-current="page">Trilhas</a>
+        <a href="../../artigos/" class="portal-nav-link">Artigos</a>
+        <a href="../../exercicios/" class="portal-nav-link">Exercícios</a>
+        <a href="../../referencia/" class="portal-nav-link">Referência</a>
+        <a href="../../about.html" class="portal-nav-link">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../../en/tracks/alu-ieee-754/" hreflang="en" title="Switch to English version">EN</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Alguns mini-widgets interativos e filtros exigem JavaScript habilitado. Todo o conteúdo editorial, artigos, resoluções e referência MAC-1 continua acessível sem JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Início</a><span aria-hidden="true">/</span> <a href="../../trilhas/">Trilhas</a><span aria-hidden="true">/</span> <span aria-current="page">ULA de 16 bits, Flags (N/Z) e Ponto Flutuante IEEE-754</span></nav>
+    <article class="article-shell">
+      <header class="article-head">
+        <div class="article-meta-row">
+          <span class="badge badge-info">Módulo 2</span>
+          <span>20 min</span>
+        </div>
+        <h1>ULA de 16 bits, Flags (N/Z) e Ponto Flutuante IEEE-754</h1>
+        <p class="article-lead">Módulo 2 · Como a ULA executa operações lógicas/aritméticas e como números reais cabem em 32 bits</p>
+      </header>
+
+      <div class="objectives-box">
+        <h2>Objetivos de aprendizagem</h2>
+        <ul><li>Relacionar os bits de controle ALU e SH do MIR às operações realizadas pela ULA e pelo deslocador.</li><li>Interpretar as flags N (negativo) e Z (zero) geradas pela ULA e usadas na lógica de desvio condicional.</li><li>Decompor um float IEEE-754 de 32 bits em sinal (1), expoente enviesado (8) e mantissa (23).</li><li>Explicar o motivo técnico pelo qual 0.1 + 0.2 não é exatamente 0.3 em binário.</li></ul>
+      </div>
+
+      <div class="live-widget-box">
+        <div class="live-widget-head">
+          <h2>Laboratório interativo embutido</h2>
+          <a class="btn btn-sm" href="../../converter/">Abrir ferramenta completa →</a>
+        </div>
+        <p>Digite valores como -12.75, 0.1, Infinity ou NaN para inspecionar instantaneamente os 32 bits coloridos por campo (sinal, expoente e mantissa) e a fórmula decodificada.</p>
+        <div data-widget="ieee754" data-simulator-url="../../converter/" data-initial="-12.75"></div>
+      </div>
+
+      <div class="article-body">
+        <section><h2>As operações da ULA da MIC-1 e o deslocador de 2 bits</h2><p>Enquanto processadores completos trazem dezenas de instruções aritméticas, a <strong>ULA da MIC-1</strong> prova que quatro funções primitivas controladas por apenas <strong>2 bits</strong> (<code>ALU</code>) bastam para executar todo o repertório MAC-1:</p>
+<table class="data-table">
+  <thead>
+    <tr><th>Campo ALU</th><th>Operação</th><th>Uso típico no microprograma</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="mono">00 (0)</td><td class="mono">A + B</td><td>Incrementar <code>PC</code>, somar operandos (<code>ADDD</code>), ajustar <code>SP</code></td></tr>
+    <tr><td class="mono">01 (1)</td><td class="mono">A AND B</td><td>Aplicar máscaras <code>AMASK</code> (0x0FFF) e <code>SMASK</code> (0x00FF)</td></tr>
+    <tr><td class="mono">10 (2)</td><td class="mono">A</td><td>Transferir registrador ou <code>MBR</code> sem alterar o valor</td></tr>
+    <tr><td class="mono">11 (3)</td><td class="mono">NOT A (~A)</td><td>Base do complemento de 2 para subtrações (<code>SUBD</code>, <code>SUBL</code>)</td></tr>
+  </tbody>
+</table>
+<p>Logo após a ULA há o <strong>deslocador (Shifter)</strong>, controlado pelo campo <code>SH</code> de 2 bits: <code>00</code> mantém o valor intacto; <code>01</code> realiza deslocamento à esquerda (<code>lshift</code>, multiplicando por 2 e útil para examinar o próximo bit do opcode em <code>TIR</code>); e <code>10</code> realiza deslocamento aritmético à direita (<code>rshift</code>, dividindo por 2 enquanto preserva o bit de sinal).</p>
+<p>Simultaneamente, a ULA produz apenas duas flags usadas pela unidade de controle da MIC-1: <strong>N = 1</strong> quando o bit 15 da saída é <code>1</code> (resultado negativo) e <strong>Z = 1</strong> quando todos os 16 bits resultam em <code>0</code>. Instruções como <code>JPOS</code>, <code>JNEG</code>, <code>JZER</code> e <code>JNZE</code> dependem exclusivamente dessas duas linhas ligadas à lógica de sequenciamento.</p></section>
+        <section><h2>Anatomia do padrão IEEE-754 de 32 bits (precisão simples)</h2><p>Inteiros de 16 bits não representam números muito grandes (como a distância entre planetas) nem frações contínuas (como <code>3.14159</code>). Para cobrir uma faixa astronômica com tamanho fixo, o padrão <strong>IEEE-754 (float32)</strong> adota notação científica binária dividida em três campos:</p>
+<ul>
+  <li><strong>Sinal (1 bit, bit 31):</strong> <code>0</code> indica positivo; <code>1</code> indica negativo.</li>
+  <li><strong>Expoente enviesado (8 bits, bits 30–23):</strong> armazena <code>E + 127</code> (bias 127), permitindo expoentes reais entre <code>-126</code> e <code>+127</code> sem usar um segundo bit de sinal.</li>
+  <li><strong>Mantissa ou fração (23 bits, bits 22–0):</strong> guarda apenas os dígitos <em>depois</em> da vírgula binária, porque todo número normalizado começa com um bit implícito <code>1.</code> — ganhando 24 bits efetivos de precisão pagando apenas 23 bits de espaço.</li>
+</ul>
+<p>A fórmula para valores normalizados (<code>1 ≤ exp ≤ 254</code>) é: <code>(-1)<sup>S</sup> × (1 + F) × 2<sup>(exp - 127)</sup></code>.</p></section>
+<aside class="ad-slot ad-slot--hidden" id="ad-slot-in-article" data-ad-slot-name="in-article" data-ad-label="Publicidade" aria-label="Publicidade"></aside>
+        <section><h2>Exemplo resolvido: codificando -12.75 em 0xC14C0000</h2><p>Vamos converter <code>-12.75</code> para IEEE-754 de precisão simples passo a passo:</p>
+<ol>
+  <li><strong>Sinal:</strong> negativo → <code>S = 1</code>.</li>
+  <li><strong>Parte inteira e fracionária em binário:</strong> <code>12 = 1100<sub>2</sub></code> e <code>0.75 = 0.5 + 0.25 = .11<sub>2</sub></code>. Juntando: <code>1100.11<sub>2</sub></code>.</li>
+  <li><strong>Normalização:</strong> movemos o ponto 3 casas à esquerda: <code>1.10011<sub>2</sub> × 2<sup>3</sup></code>. Portanto <code>E = 3</code>.</li>
+  <li><strong>Expoente enviesado:</strong> <code>exp = 3 + 127 = 130 = 10000010<sub>2</sub></code>.</li>
+  <li><strong>Mantissa (23 bits):</strong> descartando o <code>1</code> implícito à esquerda do ponto, sobram <code>10011</code> preenchidos com zeros à direita: <code>10011000000000000000000</code>.</li>
+  <li><strong>Palavra final:</strong> <code>1 10000010 10011000000000000000000</code> = <code>0xC14C0000</code>.</li>
+</ol>
+<p>Por que <code>0.1</code> falha em exatidão? Em base 2, <code>1/10</code> gera a dízima periódica infinita <code>0.0001100110011…<sub>2</sub></code>. Normalizando (<code>1.100110011… × 2<sup>-4</sup></code>), a mantissa é arredondada para 23 bits como <code>0x3DCCCCCD</code>, cujo valor real é aproximadamente <code>0.10000000149011612</code>. Esse minúsculo erro de arredondamento é o motivo pelo qual código financeiro usa inteiros (centavos) ou tipos decimais exatos.</p></section>
+        <section><h2>Valores especiais: zero, subnormais, infinito e NaN</h2><table class="data-table">
+  <thead>
+    <tr><th>Expoente (exp)</th><th>Mantissa (F)</th><th>Classificação</th><th>Significado prático</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="mono">0 (0x00)</td><td class="mono">0</td><td>±0</td><td>Zero com sinal (útil em limites numéricos)</td></tr>
+    <tr><td class="mono">0 (0x00)</td><td class="mono">≠ 0</td><td>Subnormal</td><td>Gradual underflow: <code>(-1)^S × 0.F × 2^-126</code></td></tr>
+    <tr><td class="mono">1..254</td><td>qualquer</td><td>Normal</td><td><code>(-1)^S × 1.F × 2^(exp-127)</code></td></tr>
+    <tr><td class="mono">255 (0xFF)</td><td class="mono">0</td><td>±Infinity</td><td>Overflow (ex.: <code>1.0 / 0.0</code>)</td></tr>
+    <tr><td class="mono">255 (0xFF)</td><td class="mono">≠ 0</td><td>NaN</td><td>Indeterminações como <code>0.0 / 0.0</code> ou <code>√-1</code></td></tr>
+  </tbody>
+</table></section>
+      </div>
+
+      <div class="takeaway-box">
+        <h2>Pontos-chave para levar para a prova</h2>
+        <ul><li>A ULA da MIC-1 precisa de apenas 4 operações (A+B, A AND B, A, NOT A) mais o deslocador (0=NO, 1=LSH, 2=RSH).</li><li>As flags N (negativo) e Z (zero) alimentam diretamente os desvios condicionais da unidade de controle.</li><li>IEEE-754 float32 reserva 1 bit de sinal, 8 de expoente (bias 127) e 23 de fração com bit 1 implícito.</li><li>Frações simples em base 10 como 0.1 são dízimas infinitas em base 2 e sofrem arredondamento em 23 bits.</li></ul>
+      </div>
+
+      <div class="chapter-progress-bar">
+        <div data-widget="track-progress" data-chapter-id="modulo-2-ula-ieee754"></div>
+        <a class="btn btn-primary" href="../../converter/">Abrir ferramenta completa →</a>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Navegação entre módulos">
+        <a href="../../trilhas/binario-complemento-de-2/">← Anterior: Representação Binária, Complemento de 2 e Overflow em 16 bits</a>
+        <a href="../../trilhas/microarquitetura-mic1/">Microarquitetura MIC-1, Caminho de Dados e os 4 Subciclos Próximo →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Projeto educacional independente — não afiliado a Andrew S. Tanenbaum ou Pearson Education.</p>
+        <p>100% client-side — seus programas ficam apenas no seu navegador.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · Licença MIT</p>
+      </div>
+      <div class="footer-col">
+        <h3>Ferramentas</h3>
+        <ul>
+          <li><a href="../../mic1/">Simulador MIC-1</a></li>
+          <li><a href="../../cache-lab/">Lab de Cache</a></li>
+          <li><a href="../../converter/">Conversor 16-bit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Estudo</h3>
+        <ul>
+          <li><a href="../../trilhas/">Trilhas</a></li>
+          <li><a href="../../artigos/">Artigos</a></li>
+          <li><a href="../../exercicios/">Exercícios</a></li>
+          <li><a href="../../referencia/">Referência</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="../../about.html">Sobre</a></li>
+          <li><a href="../../privacy.html">Privacidade</a></li>
+          <li><a href="../../terms.html">Termos</a></li>
+          <li><a href="../../en/tracks/alu-ieee-754/" hreflang="en">English</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Preferências de privacidade e cookies"></div>
+  <script type="module" src="../../src/portal.js"></script>
+</body>
+</html>

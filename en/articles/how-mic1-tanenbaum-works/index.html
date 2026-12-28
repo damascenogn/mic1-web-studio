@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>How Tanenbaum's MIC-1 / MAC-1 Architecture Works (Step by Step) | MIC-1 Web Studio</title>
+  <meta name="description" content="Complete guide to the MIC-1 microarchitecture: register bank, buses A/B/C, the 4-subcycle clock, opcode decoding in Control ROM, and a full trace of a MAC-1 addition.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/en/articles/how-mic1-tanenbaum-works/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/artigos/como-funciona-mic1-tanenbaum/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/articles/how-mic1-tanenbaum-works/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/artigos/como-funciona-mic1-tanenbaum/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/en/articles/how-mic1-tanenbaum-works/">
+  <meta property="og:title" content="How Tanenbaum's MIC-1 / MAC-1 Architecture Works (Step by Step) | MIC-1 Web Studio">
+  <meta property="og:description" content="Complete guide to the MIC-1 microarchitecture: register bank, buses A/B/C, the 4-subcycle clock, opcode decoding in Control ROM, and a full trace of a MAC-1 addition.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Tanenbaum's MIC-1 / MAC-1 Architecture Works (Step by Step) | MIC-1 Web Studio">
+  <meta name="twitter:description" content="Complete guide to the MIC-1 microarchitecture: register bank, buses A/B/C, the 4-subcycle clock, opcode decoding in Control ROM, and a full trace of a MAC-1 addition.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How Tanenbaum's MIC-1 / MAC-1 Architecture Works (Step by Step)",
+      "description": "Complete guide to the MIC-1 microarchitecture: register bank, buses A/B/C, the 4-subcycle clock, opcode decoding in Control ROM, and a full trace of a MAC-1 addition.",
+      "dateModified": "2026-12-27",
+      "datePublished": "2026-12-27",
+      "inLanguage": "en",
+      "image": "https://damascenogn.github.io/mic1-web-studio/assets/og-image.png",
+      "author": {
+        "@type": "Person",
+        "name": "Nicolas Damasceno de Souza"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MIC-1 Web Studio"
+      },
+      "mainEntityOfPage": "https://damascenogn.github.io/mic1-web-studio/en/articles/how-mic1-tanenbaum-works/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between MIC-1 and MAC-1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MAC-1 is the programmer-visible Instruction Set Architecture (23 sixteen-bit instructions like LODD, ADDD, and CALL). MIC-1 is the internal microarchitecture that interprets those instructions using 32-bit microcode in ROM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are 0, +1, -1, AMASK, and SMASK hardwired in the register bank?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hardwired constants avoid spending immediate bits inside the 32-bit microinstruction and let microcode increment PC, decrement SP, and mask 12-bit addresses or 8-bit stack offsets in a single ALU cycle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does HALT stop execution if original MAC-1 has no HALT opcode?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The assembler implements HALT as a teaching pseudo-instruction (self-jump / 0xFFFF sentinel), stopping the simulator cleanly while preserving every cycle and cache statistic."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Tanenbaum's MIC-1 / MAC-1 Architecture Works (Step by Step)",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/articles/how-mic1-tanenbaum-works/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="en" data-base-path="../../../">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../../../en/" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../../../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Computer Architecture</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Main portal navigation">
+        <a href="../../../en/" class="portal-nav-link">Home</a>
+        <div class="portal-nav-group">
+          <a href="../../../en/mic1/" class="portal-nav-link">Tools</a>
+          <div class="portal-nav-dropdown">
+            <a href="../../../en/mic1/">MIC-1 Simulator</a>
+            <a href="../../../en/cache-lab/">Cache Lab</a>
+            <a href="../../../en/converter/">16-bit Converter</a>
+          </div>
+        </div>
+        <a href="../../../en/tracks/" class="portal-nav-link">Tracks</a>
+        <a href="../../../en/articles/" class="portal-nav-link is-active" aria-current="page">Articles</a>
+        <a href="../../../en/exercises/" class="portal-nav-link">Exercises</a>
+        <a href="../../../en/reference/" class="portal-nav-link">Reference</a>
+        <a href="../../../en/about.html" class="portal-nav-link">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../../../artigos/como-funciona-mic1-tanenbaum/" hreflang="pt-BR" title="Mudar para versão em Português">PT</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Interactive live widgets and instant filters require JavaScript enabled. All editorial articles, walkthroughs, and the MAC-1 reference remain readable without JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../en/">Home</a><span aria-hidden="true">/</span> <a href="../../../en/articles/">Articles</a><span aria-hidden="true">/</span> <span aria-current="page">How Tanenbaum's MIC-1 / MAC-1 Architecture Works (Step by Step)</span></nav>
+    <article class="article-shell">
+      <header class="article-head">
+        <div class="article-meta-row">
+          <span class="badge badge-info">Microarchitecture</span>
+          <span>9 min read</span>
+          <span>Updated 2026-12-27</span>
+        </div>
+        <h1>How Tanenbaum's MIC-1 / MAC-1 Architecture Works (Step by Step)</h1>
+        <p class="article-lead">Introduced by Andrew S. Tanenbaum in Structured Computer Organization, the pair MIC-1 (microarchitecture level) and MAC-1 (machine instruction level) remains the clearest bridge for seeing what actually happens inside a CPU between fetching an opcode and updating a register.</p>
+      </header>
+
+      <nav class="toc-box" aria-label="In this article">
+        <h2>In this article</h2>
+        <ol><li><a href="#separating-the-visible-isa-mac-1-from-the-internal-engine-mic-1">Separating the visible ISA (MAC-1) from the internal engine (MIC-1)</a></li><li><a href="#why-mic-1-splits-every-clock-cycle-into-4-subcycles">Why MIC-1 splits every clock cycle into 4 subcycles</a></li><li><a href="#complete-trace-fetching-and-executing-lodd-val-a">Complete trace: fetching and executing LODD VAL_A</a></li><li><a href="#comparing-teaching-mic-1-to-modern-cpus">Comparing teaching MIC-1 to modern CPUs</a></li></ol>
+      </nav>
+
+      <div class="article-body">
+        <section><h2 id="separating-the-visible-isa-mac-1-from-the-internal-engine-mic-1">Separating the visible ISA (MAC-1) from the internal engine (MIC-1)</h2><p>When reading a short assembly program like <code>LODD VAL_A; ADDD VAL_B; STOD RES; HALT</code>, each command looks like an atomic step. Under the hood, <strong>MAC-1</strong> is purely an abstraction — 23 programmer-visible instructions operating on an accumulator (<code>AC</code>), program counter (<code>PC</code>), stack pointer (<code>SP</code>), and 4,096 sixteen-bit memory words.</p>
+<p>Beneath it lives <strong>MIC-1</strong>, a remarkably clean synchronous datapath: 16 sixteen-bit registers, two read buses (<code>A</code> and <code>B</code>), two holding latches (<code>Latch A</code>, <code>Latch B</code>), an <code>AMUX</code> multiplexer, a 4-function ALU, a 2-bit shifter, write bus <code>C</code>, and memory boundary registers (<code>MAR</code>, <code>MBR</code>). Everything runs under a 256 × 32-bit Control ROM.</p>
+<h3>The 16 MIC-1 registers</h3>
+<table class="data-table">
+  <thead>
+    <tr><th>Index</th><th>Name</th><th>Access</th><th>Microarchitectural role</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="mono">0–4</td><td class="mono">PC, AC, SP, IR, TIR</td><td>Read/Write</td><td>MAC-1 state and opcode decoding registers</td></tr>
+    <tr><td class="mono">5–9</td><td class="mono">0, +1, -1, AMASK, SMASK</td><td>Read-only</td><td>Hardwired constants (0x0000, 0x0001, 0xFFFF, 0x0FFF, 0x00FF)</td></tr>
+    <tr><td class="mono">10–15</td><td class="mono">A, B, C, D, E, F</td><td>Read/Write</td><td>Internal scratch registers for multi-step ops (SWAP, CALL)</td></tr>
+  </tbody>
+</table></section>
+        <section><h2 id="why-mic-1-splits-every-clock-cycle-into-4-subcycles">Why MIC-1 splits every clock cycle into 4 subcycles</h2><p>A common beginner mistake is imagining you can read <code>PC</code>, add <code>+1</code>, and overwrite <code>PC</code> instantaneously with no latch boundary. If a register changed while the ALU was still reading it, signals would race uncontrollably. MIC-1 prevents that with <strong>four ordered subcycles</strong>:</p>
+<ol>
+  <li><strong>Subcycle 1 — Fetch microinstruction:</strong> <code>MPC</code> addresses the Control ROM and loads the 32-bit word into <code>MIR</code>.</li>
+  <li><strong>Subcycle 2 — Read operands:</strong> MIR fields <code>A</code> and <code>B</code> drive two registers onto buses A and B and capture them in <code>Latch A</code> and <code>Latch B</code>.</li>
+  <li><strong>Subcycle 3 — Compute and latch address:</strong> <code>AMUX</code> selects <code>Latch A</code> (0) or <code>MBR</code> (1). The ALU runs <code>A+B</code>, <code>A AND B</code>, <code>A</code>, or <code>NOT A</code> and updates <code>N</code>/<code>Z</code> flags. The shifter executes none, left, or arithmetic right. Meanwhile, if <code>MAR=1</code>, the low 12 bits of <code>Latch B</code> load into <code>MAR</code>.</li>
+  <li><strong>Subcycle 4 — Write-back, memory, and sequencing:</strong> if <code>ENC=1</code>, Bus C writes the shifter output to register <code>C</code>; if <code>MBR=1</code>, it updates <code>MBR</code>. Signals <code>RD</code>/<code>WR</code> trigger L1 caches (2 bus cycles each). Finally, <code>MMUX</code> picks <code>MPC + 1</code> or branch address <code>ADDR</code> based on <code>COND</code> (<code>N</code>, <code>Z</code>, or unconditional).</li>
+</ol></section>
+<aside class="ad-slot ad-slot--hidden" id="ad-slot-in-article" data-ad-slot-name="in-article" data-ad-label="Advertisement" aria-label="Advertisement"></aside>
+        <section><h2 id="complete-trace-fetching-and-executing-lodd-val-a">Complete trace: fetching and executing LODD VAL_A</h2><p>Consider <code>01_soma_simples</code> with <code>VAL_A = 15</code> at address <code>0x004</code> and instruction <code>LODD 0x004</code> (<code>0x0004</code>) at <code>0x000</code>:</p>
+<ul>
+  <li><strong>MPC 0 (<code>mar := pc; rd;</code>):</strong> copies <code>PC=0x000</code> into <code>MAR</code> and starts cycle 1 of the I-Cache read.</li>
+  <li><strong>MPC 1 (<code>pc := pc + 1; rd;</code>):</strong> while cycle 2 finishes and places <code>0x0004</code> into <code>MBR</code>, the ALU advances <code>PC</code> to <code>0x001</code> in parallel.</li>
+  <li><strong>MPC 2 (<code>ir := mbr; if n then goto 28;</code>):</strong> copies the word into <code>IR</code>. Bit 15 is <code>0</code> (<code>N=0</code>), so no branch occurs.</li>
+  <li><strong>Shift-based opcode decode:</strong> microcode shifts <code>IR</code> into <code>TIR</code> leftwards to test the leading bits <code>0000</code> (LODD), masks the operand with <code>AMASK</code> (<code>0x0FFF</code>), and writes <code>MAR = 0x004</code>.</li>
+  <li><strong>Data read:</strong> two <code>rd</code> cycles fetch <code>m[0x004] = 15</code> through D-Cache into <code>MBR</code>, and the final line executes <code>ac := mbr; goto 0;</code>, leaving <code>AC = 15</code> ready for the next instruction.</li>
+</ul>
+<h3>Why do RD and WR take 2 microcycles?</h3>
+<p>In classic MIC-1, memory responds slower than internal registers. Requiring two consecutive <code>rd</code> or <code>wr</code> signals lets microcode overlap useful work (like advancing <code>PC</code> in <code>MPC = 1</code>) with bus wait time — a direct ancestor of modern CPU pipelining.</p></section>
+        <section><h2 id="comparing-teaching-mic-1-to-modern-cpus">Comparing teaching MIC-1 to modern CPUs</h2><p>Modern x86 and ARM cores contain billions of transistors, out-of-order execution, and multiple cores, yet every core concept from MIC-1 survives intact: split L1 I/D caches (Harvard interface), latched stages separating read from write, control signal decoding, and performance measured through <strong>effective CPI</strong> (base cycles plus memory stall cycles).</p></section>
+      </div>
+
+      <section class="edu-section">
+          <h3>Frequently asked questions</h3>
+          <div class="faq-list">
+            <details class="faq-item"><summary>What is the difference between MIC-1 and MAC-1?</summary><p>MAC-1 is the programmer-visible Instruction Set Architecture (23 sixteen-bit instructions like LODD, ADDD, and CALL). MIC-1 is the internal microarchitecture that interprets those instructions using 32-bit microcode in ROM.</p></details>
+            <details class="faq-item"><summary>Why are 0, +1, -1, AMASK, and SMASK hardwired in the register bank?</summary><p>Hardwired constants avoid spending immediate bits inside the 32-bit microinstruction and let microcode increment PC, decrement SP, and mask 12-bit addresses or 8-bit stack offsets in a single ALU cycle.</p></details>
+            <details class="faq-item"><summary>How does HALT stop execution if original MAC-1 has no HALT opcode?</summary><p>The assembler implements HALT as a teaching pseudo-instruction (self-jump / 0xFFFF sentinel), stopping the simulator cleanly while preserving every cycle and cache statistic.</p></details>
+          </div>
+        </section>
+
+      <section class="related-section" style="padding:1.15rem;box-shadow:none;background:var(--surface-subtle)">
+        <h2>Practice now</h2>
+        <div class="portal-grid">
+          <a class="tool-card" href="../../../en/mic1/">
+            <span class="badge badge-info">Open full tool</span>
+            <h3>MIC-1 Simulator</h3>
+            <span class="card-footer-link">Open full tool →</span>
+          </a>
+          <a class="content-card" href="../../../en/exercises/mic1-cycle-trace-add-sub/">
+              <span class="badge badge-basic">Basic</span>
+              <h3>Tracing AC, PC, MAR, and MBR Through MAC-1 Add and Subtract</h3>
+              <span class="card-footer-link">Solve exercise →</span>
+            </a>
+          <a class="content-card" href="../../../en/exercises/stack-frame-call-desp-lodl-retn/">
+              <span class="badge badge-intermediate">Intermediate</span>
+              <h3>Stack Frame Trace with CALL, DESP, LODL, STOL, and RETN</h3>
+              <span class="card-footer-link">Solve exercise →</span>
+            </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Independent educational project — not affiliated with Andrew S. Tanenbaum or Pearson Education.</p>
+        <p>100% client-side — your programs stay exclusively in your browser.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · MIT License</p>
+      </div>
+      <div class="footer-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="../../../en/mic1/">MIC-1 Simulator</a></li>
+          <li><a href="../../../en/cache-lab/">Cache Lab</a></li>
+          <li><a href="../../../en/converter/">16-bit Converter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Study</h3>
+        <ul>
+          <li><a href="../../../en/tracks/">Tracks</a></li>
+          <li><a href="../../../en/articles/">Articles</a></li>
+          <li><a href="../../../en/exercises/">Exercises</a></li>
+          <li><a href="../../../en/reference/">Reference</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal &amp; Info</h3>
+        <ul>
+          <li><a href="../../../en/about.html">About</a></li>
+          <li><a href="../../../en/privacy.html">Privacy</a></li>
+          <li><a href="../../../en/terms.html">Terms</a></li>
+          <li><a href="../../../artigos/como-funciona-mic1-tanenbaum/" hreflang="pt-BR">Português</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Privacy and cookie preferences"></div>
+  <script type="module" src="../../../src/portal.js"></script>
+</body>
+</html>

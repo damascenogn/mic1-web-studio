@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>Memória Cache L1, cálculo de AMAT e o modelo dos 3Cs na prática | MIC-1 Web Studio</title>
+  <meta name="description" content="Domine mapeamento direto, associativo por conjuntos e totalmente associativo, calcule Tag/Índice/Offset, simule AMAT com exemplos reais e elimine misses de conflito (thrashing).">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/artigos/memoria-cache-amat-3cs/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/artigos/memoria-cache-amat-3cs/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/articles/cache-memory-amat-3cs/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/artigos/memoria-cache-amat-3cs/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/artigos/memoria-cache-amat-3cs/">
+  <meta property="og:title" content="Memória Cache L1, cálculo de AMAT e o modelo dos 3Cs na prática | MIC-1 Web Studio">
+  <meta property="og:description" content="Domine mapeamento direto, associativo por conjuntos e totalmente associativo, calcule Tag/Índice/Offset, simule AMAT com exemplos reais e elimine misses de conflito (thrashing).">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Memória Cache L1, cálculo de AMAT e o modelo dos 3Cs na prática | MIC-1 Web Studio">
+  <meta name="twitter:description" content="Domine mapeamento direto, associativo por conjuntos e totalmente associativo, calcule Tag/Índice/Offset, simule AMAT com exemplos reais e elimine misses de conflito (thrashing).">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Memória Cache L1, cálculo de AMAT e o modelo dos 3Cs na prática",
+      "description": "Domine mapeamento direto, associativo por conjuntos e totalmente associativo, calcule Tag/Índice/Offset, simule AMAT com exemplos reais e elimine misses de conflito (thrashing).",
+      "dateModified": "2026-12-27",
+      "datePublished": "2026-12-27",
+      "inLanguage": "pt-BR",
+      "image": "https://damascenogn.github.io/mic1-web-studio/assets/og-image.png",
+      "author": {
+        "@type": "Person",
+        "name": "Nicolas Damasceno de Souza"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MIC-1 Web Studio"
+      },
+      "mainEntityOfPage": "https://damascenogn.github.io/mic1-web-studio/artigos/memoria-cache-amat-3cs/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Aumentar o tamanho do bloco sempre melhora o Hit Rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Blocos maiores reduzem misses compulsórios graças à localidade espacial, mas diminuem a quantidade total de linhas (para a mesma capacidade), o que pode elevar misses de conflito e o tráfego de RAM desperdiçado se o programa faz acessos aleatórios."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual a diferença entre miss de Capacidade e miss de Conflito?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Se o bloco também faltaria em uma cache totalmente associativa LRU do mesmo tamanho total, o miss é de Capacidade. Se ele ainda estaria presente na cache totalmente associativa (mas foi expulso na cache real por colisão de índice), o miss é de Conflito."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Por que a I-Cache e a D-Cache são separadas na MIC-1 Web Studio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A arquitetura Harvard L1 evita que buscas de instruções expulsem dados recém-lidos (e vice-versa), além de permitir observar separadamente a alta localidade espacial do código contra os acessos variáveis da pilha e de vetores."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://damascenogn.github.io/mic1-web-studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Artigos",
+          "item": "https://damascenogn.github.io/mic1-web-studio/artigos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Memória Cache L1, cálculo de AMAT e o modelo dos 3Cs na prática",
+          "item": "https://damascenogn.github.io/mic1-web-studio/artigos/memoria-cache-amat-3cs/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="pt" data-base-path="../../">
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../../" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Arquitetura de Computadores</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Navegação principal do portal">
+        <a href="../../" class="portal-nav-link">Início</a>
+        <div class="portal-nav-group">
+          <a href="../../mic1/" class="portal-nav-link">Ferramentas</a>
+          <div class="portal-nav-dropdown">
+            <a href="../../mic1/">Simulador MIC-1</a>
+            <a href="../../cache-lab/">Lab de Cache</a>
+            <a href="../../converter/">Conversor 16-bit</a>
+          </div>
+        </div>
+        <a href="../../trilhas/" class="portal-nav-link">Trilhas</a>
+        <a href="../../artigos/" class="portal-nav-link is-active" aria-current="page">Artigos</a>
+        <a href="../../exercicios/" class="portal-nav-link">Exercícios</a>
+        <a href="../../referencia/" class="portal-nav-link">Referência</a>
+        <a href="../../about.html" class="portal-nav-link">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../../en/articles/cache-memory-amat-3cs/" hreflang="en" title="Switch to English version">EN</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Alguns mini-widgets interativos e filtros exigem JavaScript habilitado. Todo o conteúdo editorial, artigos, resoluções e referência MAC-1 continua acessível sem JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Início</a><span aria-hidden="true">/</span> <a href="../../artigos/">Artigos</a><span aria-hidden="true">/</span> <span aria-current="page">Memória Cache L1, cálculo de AMAT e o modelo dos 3Cs na prática</span></nav>
+    <article class="article-shell">
+      <header class="article-head">
+        <div class="article-meta-row">
+          <span class="badge badge-info">Cache L1</span>
+          <span>10 min de leitura</span>
+          <span>Atualizado em 2026-12-27</span>
+        </div>
+        <h1>Memória Cache L1, cálculo de AMAT e o modelo dos 3Cs na prática</h1>
+        <p class="article-lead">A diferença de velocidade entre a CPU e a memória principal é o maior gargalo clássico da arquitetura de computadores. Entender como uma cache L1 decide HIT ou MISS, quanto custa cada penalidade no AMAT e como diagnosticar os 3Cs transforma teoria de prova em raciocínio de engenharia.</p>
+      </header>
+
+      <nav class="toc-box" aria-label="Neste artigo">
+        <h2>Neste artigo</h2>
+        <ol><li><a href="#anatomia-do-endereco-tag-indice-e-offset-em-12-bits">Anatomia do endereço: Tag, Índice e Offset em 12 bits</a></li><li><a href="#mapeamento-direto-vs-associativo-por-conjuntos-vs-totalmente-associativo">Mapeamento Direto vs. Associativo por Conjuntos vs. Totalmente Associativo</a></li><li><a href="#amat-transformando-taxas-de-acerto-em-ciclos-economizados">AMAT: transformando taxas de acerto em ciclos economizados</a></li><li><a href="#o-modelo-dos-3cs-e-a-escolha-da-politica-de-substituicao">O modelo dos 3Cs e a escolha da política de substituição</a></li></ol>
+      </nav>
+
+      <div class="article-body">
+        <section><h2 id="anatomia-do-endereco-tag-indice-e-offset-em-12-bits">Anatomia do endereço: Tag, Índice e Offset em 12 bits</h2><p>Toda vez que a MIC-1 coloca um endereço no <code>MAR</code> (0 a 4095, portanto 12 bits), o controlador de cache fatia essa sequência binária em três partes da direita para a esquerda:</p>
+<ul>
+  <li><strong>Offset (<code>log<sub>2</sub>(B)</code> bits):</strong> seleciona a palavra específica dentro de um bloco de tamanho <code>B</code>. Se <code>B = 4</code> palavras, os 2 bits menos significativos apontam para os offsets <code>0, 1, 2 ou 3</code>.</li>
+  <li><strong>Índice (<code>log<sub>2</sub>(S)</code> bits):</strong> seleciona qual dos <code>S</code> conjuntos (<em>sets</em>) pode armazenar aquele bloco.</li>
+  <li><strong>Tag (<code>12 - índice - offset</code> bits):</strong> identifica de forma única qual bloco da RAM está gravado naquela linha, diferenciando todos os blocos que disputam o mesmo índice.</li>
+</ul>
+<p>Exemplo concreto: endereço <code>0x012</code> (<code>0000 0001 0010<sub>2</sub></code>) numa cache de <strong>4 conjuntos × 1 via, bloco de 4 palavras</strong> (<code>Tag=8, Índice=2, Offset=2</code>):</p>
+<table class="data-table">
+  <thead>
+    <tr><th>Campo</th><th>Bits</th><th>Valor decimal / hex</th><th>Significado</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Tag</td><td class="mono">00000001</td><td class="mono">1 (0x01)</td><td>Bloco pertencente à região 0x01x</td></tr>
+    <tr><td>Índice</td><td class="mono">00</td><td class="mono">Conjunto 0</td><td>Procura apenas na linha 0</td></tr>
+    <tr><td>Offset</td><td class="mono">10</td><td class="mono">Palavra 2</td><td>3ª palavra do bloco base 0x010 (0x010..0x013)</td></tr>
+  </tbody>
+</table></section>
+        <section><h2 id="mapeamento-direto-vs-associativo-por-conjuntos-vs-totalmente-associativo">Mapeamento Direto vs. Associativo por Conjuntos vs. Totalmente Associativo</h2><p>Para a mesma capacidade total de <strong>16 palavras</strong> (blocos de 4 palavras, ou seja, 4 linhas ao todo), podemos organizar a cache de três formas distintas:</p>
+<table class="data-table">
+  <thead>
+    <tr><th>Organização</th><th>Sets × Vias</th><th>Política de troca</th><th>Risco de conflito</th><th>Custo de hardware</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Direto</td><td class="mono">4 × 1</td><td>Nenhuma (única posição)</td><td>Alto (thrashing)</td><td>1 comparador de tag</td></tr>
+    <tr><td>Associativo 2-way</td><td class="mono">2 × 2</td><td>LRU / FIFO / Random</td><td>Baixo/Moderado</td><td>2 comparadores em paralelo</td></tr>
+    <tr><td>Totalmente Assoc.</td><td class="mono">1 × 4</td><td>LRU / FIFO / Random</td><td>Zero conflito</td><td>4 comparadores em paralelo</td></tr>
+  </tbody>
+</table>
+<h3>Exemplo de Thrashing: 0% vs. 75% de Hit Rate</h3>
+<p>Execute o trace <code>R 0x000, R 0x010, R 0x000, R 0x010, R 0x000, R 0x010, R 0x000, R 0x010</code> em duas caches de 16 palavras (<code>B=4</code>):</p>
+<ul>
+  <li><strong>Direto (4×1):</strong> <code>0x000</code> tem índice <code>00</code> (bloco 0 mod 4 = 0) e <code>0x010</code> também tem índice <code>00</code> (bloco 4 mod 4 = 0). Cada leitura expulsa a outra: <strong>8 misses em 8 acessos (0% Hit Rate!)</strong> — 2 compulsórios e 6 de <strong>conflito</strong>.</li>
+  <li><strong>Associativo 2-way (2×2 LRU):</strong> ambos cabem nas duas vias do Conjunto 0! Resultado: <strong>2 misses compulsórios e 6 hits (75% Hit Rate)</strong> — sem aumentar um único byte de capacidade total!</li>
+</ul></section>
+<aside class="ad-slot ad-slot--hidden" id="ad-slot-in-article" data-ad-slot-name="in-article" data-ad-label="Publicidade" aria-label="Publicidade"></aside>
+        <section><h2 id="amat-transformando-taxas-de-acerto-em-ciclos-economizados">AMAT: transformando taxas de acerto em ciclos economizados</h2><p>O <strong>AMAT (Average Memory Access Time)</strong> resume a eficiência de toda a hierarquia em um único número:</p>
+<p><code>AMAT = Hit Time + Miss Rate × Miss Penalty</code></p>
+<p>Considere um programa com <strong>1.000 acessos à memória</strong>, <code>Hit Time = 1 ciclo</code> e <code>Miss Penalty = 8 ciclos</code>:</p>
+<ul>
+  <li><strong>Cache ruim (70% hits, 30% misses):</strong> <code>AMAT = 1 + 0.30 × 8 = 3.40 ciclos</code> → <strong>3.400 ciclos</strong> totais.</li>
+  <li><strong>Cache intermediária (90% hits, 10% misses):</strong> <code>AMAT = 1 + 0.10 × 8 = 1.80 ciclos</code> → <strong>1.800 ciclos</strong> totais.</li>
+  <li><strong>Cache otimizada (96% hits, 4% misses):</strong> <code>AMAT = 1 + 0.04 × 8 = 1.32 ciclos</code> → <strong>1.320 ciclos</strong> totais.</li>
+</ul>
+<p>Repare como o custo marginal pesa muito: cortar os misses pela metade (de 10% para 5%) reduz o AMAT de <code>1.80</code> para <code>1.40</code> ciclos — uma aceleração percebida de <strong>28,5%</strong> em toda operação de memória, mesmo com a RAM inalterada!</p></section>
+        <section><h2 id="o-modelo-dos-3cs-e-a-escolha-da-politica-de-substituicao">O modelo dos 3Cs e a escolha da política de substituição</h2><p>O modelo de Hill &amp; Smith separa todo miss em três categorias acionáveis:</p>
+<ul>
+  <li><strong>Compulsório (Cold):</strong> primeira vez que o bloco é requisitado. Diminui com blocos maiores (pré-busca espacial), desde que a aplicação realmente use palavras vizinhas.</li>
+  <li><strong>Capacidade:</strong> o conjunto de trabalho ativo excede o tamanho total da cache. Mede-se comparando contra uma cache totalmente associativa LRU de mesma capacidade (técnica de <em>shadow cache</em> usada pelo motor deste site!).</li>
+  <li><strong>Conflito:</strong> o bloco não estava na cache real, mas <em>estaria</em> na shadow cache totalmente associativa. Resolve-se aumentando vias ou evitando strides potências de 2 em vetores.</li>
+</ul>
+<p>Quando ocorre colisão num conjunto cheio em caches associativas, entram as políticas de substituição: <strong>LRU</strong> (expulsa a linha usada há mais tempo — ótima para laços temporais), <strong>FIFO</strong> (expulsa a mais antiga inserida — pode sofrer anomalia de Belady em padrões específicos) e <strong>Random</strong> (barata em hardware e surpreendentemente competitiva em caches maiores).</p></section>
+      </div>
+
+      <section class="edu-section">
+          <h3>Perguntas frequentes</h3>
+          <div class="faq-list">
+            <details class="faq-item"><summary>Aumentar o tamanho do bloco sempre melhora o Hit Rate?</summary><p>Não. Blocos maiores reduzem misses compulsórios graças à localidade espacial, mas diminuem a quantidade total de linhas (para a mesma capacidade), o que pode elevar misses de conflito e o tráfego de RAM desperdiçado se o programa faz acessos aleatórios.</p></details>
+            <details class="faq-item"><summary>Qual a diferença entre miss de Capacidade e miss de Conflito?</summary><p>Se o bloco também faltaria em uma cache totalmente associativa LRU do mesmo tamanho total, o miss é de Capacidade. Se ele ainda estaria presente na cache totalmente associativa (mas foi expulso na cache real por colisão de índice), o miss é de Conflito.</p></details>
+            <details class="faq-item"><summary>Por que a I-Cache e a D-Cache são separadas na MIC-1 Web Studio?</summary><p>A arquitetura Harvard L1 evita que buscas de instruções expulsem dados recém-lidos (e vice-versa), além de permitir observar separadamente a alta localidade espacial do código contra os acessos variáveis da pilha e de vetores.</p></details>
+          </div>
+        </section>
+
+      <section class="related-section" style="padding:1.15rem;box-shadow:none;background:var(--surface-subtle)">
+        <h2>Pratique agora</h2>
+        <div class="portal-grid">
+          <a class="tool-card" href="../../cache-lab/">
+            <span class="badge badge-info">Abrir ferramenta completa</span>
+            <h3>Lab de Cache</h3>
+            <span class="card-footer-link">Abrir ferramenta completa →</span>
+          </a>
+          <a class="content-card" href="../../exercicios/mapeamento-direto-tag-indice-offset/">
+              <span class="badge badge-basic">Básico</span>
+              <h3>Decomposição Tag / Índice / Offset e Localidade Espacial</h3>
+              <span class="card-footer-link">Resolver exercício →</span>
+            </a>
+          <a class="content-card" href="../../exercicios/conflito-thrashing-amat-write-back/">
+              <span class="badge badge-exam">Nível Prova</span>
+              <h3>Thrashing por Conflito (3Cs), Write-Back e Cálculo de AMAT</h3>
+              <span class="card-footer-link">Resolver exercício →</span>
+            </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Projeto educacional independente — não afiliado a Andrew S. Tanenbaum ou Pearson Education.</p>
+        <p>100% client-side — seus programas ficam apenas no seu navegador.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · Licença MIT</p>
+      </div>
+      <div class="footer-col">
+        <h3>Ferramentas</h3>
+        <ul>
+          <li><a href="../../mic1/">Simulador MIC-1</a></li>
+          <li><a href="../../cache-lab/">Lab de Cache</a></li>
+          <li><a href="../../converter/">Conversor 16-bit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Estudo</h3>
+        <ul>
+          <li><a href="../../trilhas/">Trilhas</a></li>
+          <li><a href="../../artigos/">Artigos</a></li>
+          <li><a href="../../exercicios/">Exercícios</a></li>
+          <li><a href="../../referencia/">Referência</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="../../about.html">Sobre</a></li>
+          <li><a href="../../privacy.html">Privacidade</a></li>
+          <li><a href="../../terms.html">Termos</a></li>
+          <li><a href="../../en/articles/cache-memory-amat-3cs/" hreflang="en">English</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Preferências de privacidade e cookies"></div>
+  <script type="module" src="../../src/portal.js"></script>
+</body>
+</html>

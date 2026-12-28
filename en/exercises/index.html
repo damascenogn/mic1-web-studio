@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>Solved Exercises &amp; Quick Quiz — MIC-1, Cache &amp; IEEE-754 | MIC-1 Web Studio</title>
+  <meta name="description" content="6 step-by-step solved exercises (basic, intermediate, and exam level) with one-click simulator loading, plus a 5-question quick quiz.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/en/exercises/">
+  <meta property="og:title" content="Solved Exercises &amp; Quick Quiz — MIC-1, Cache &amp; IEEE-754 | MIC-1 Web Studio">
+  <meta property="og:description" content="6 step-by-step solved exercises (basic, intermediate, and exam level) with one-click simulator loading, plus a 5-question quick quiz.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Solved Exercises &amp; Quick Quiz — MIC-1, Cache &amp; IEEE-754 | MIC-1 Web Studio">
+  <meta name="twitter:description" content="6 step-by-step solved exercises (basic, intermediate, and exam level) with one-click simulator loading, plus a 5-question quick quiz.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Exercises",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/exercises/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="en" data-base-path="../../">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../../en/" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Computer Architecture</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Main portal navigation">
+        <a href="../../en/" class="portal-nav-link">Home</a>
+        <div class="portal-nav-group">
+          <a href="../../en/mic1/" class="portal-nav-link">Tools</a>
+          <div class="portal-nav-dropdown">
+            <a href="../../en/mic1/">MIC-1 Simulator</a>
+            <a href="../../en/cache-lab/">Cache Lab</a>
+            <a href="../../en/converter/">16-bit Converter</a>
+          </div>
+        </div>
+        <a href="../../en/tracks/" class="portal-nav-link">Tracks</a>
+        <a href="../../en/articles/" class="portal-nav-link">Articles</a>
+        <a href="../../en/exercises/" class="portal-nav-link is-active" aria-current="page">Exercises</a>
+        <a href="../../en/reference/" class="portal-nav-link">Reference</a>
+        <a href="../../en/about.html" class="portal-nav-link">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../../exercicios/" hreflang="pt-BR" title="Mudar para versão em Português">PT</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Interactive live widgets and instant filters require JavaScript enabled. All editorial articles, walkthroughs, and the MAC-1 reference remain readable without JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell editorial-shell--wide">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../en/">Home</a><span aria-hidden="true">/</span> <span aria-current="page">Exercises</span></nav>
+    <header class="article-head" style="border-bottom:0;padding-bottom:0">
+      <h1>Solved Exercises & Quick Quiz</h1>
+      <p class="article-lead">6 step-by-step solved exercises (basic, intermediate, and exam level) with one-click simulator loading, plus a 5-question quick quiz.</p>
+    </header>
+
+    <div data-widget="filter-list">
+      <div class="filter-bar">
+        <div class="filter-chips" role="group" aria-label="Filter by topic">
+          <button type="button" class="filter-chip is-active" data-filter-btn data-filter-group="topic" data-filter-value="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip" data-filter-btn data-filter-group="topic" data-filter-value="mic1" aria-pressed="false">MIC-1</button>
+          <button type="button" class="filter-chip" data-filter-btn data-filter-group="topic" data-filter-value="cache" aria-pressed="false">Cache</button>
+          <button type="button" class="filter-chip" data-filter-btn data-filter-group="topic" data-filter-value="binary" aria-pressed="false">Binary / IEEE-754</button>
+        </div>
+        <div class="filter-chips" role="group" aria-label="Filter by difficulty">
+          <button type="button" class="filter-chip is-active" data-filter-btn data-filter-group="difficulty" data-filter-value="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip" data-filter-btn data-filter-group="difficulty" data-filter-value="basic" aria-pressed="false">Basic</button>
+          <button type="button" class="filter-chip" data-filter-btn data-filter-group="difficulty" data-filter-value="intermediate" aria-pressed="false">Intermediate</button>
+          <button type="button" class="filter-chip" data-filter-btn data-filter-group="difficulty" data-filter-value="exam" aria-pressed="false">Exam Level</button>
+        </div>
+        <div class="filter-search-wrap">
+          <input type="search" data-filter-search placeholder="Search by title, opcode, or concept..." aria-label="Search by title, opcode, or concept...">
+          <span class="card-meta" data-filter-count></span>
+        </div>
+      </div>
+
+      <div class="portal-grid" style="margin-top:1rem">
+        <a class="content-card" data-filter-item data-topic="mic1" data-difficulty="basic" href="../../en/exercises/mic1-cycle-trace-add-sub/">
+          <div class="card-kicker-row">
+            <span class="badge badge-basic">Basic</span>
+            <span class="card-meta">MIC-1 / MAC-1</span>
+          </div>
+          <h3>Tracing AC, PC, MAR, and MBR Through MAC-1 Add and Subtract</h3>
+          <p>Step through LODD, ADDD, SUBD, and STOD across the MIC-1 datapath and verify final register and memory values.</p>
+          <span class="card-footer-link">View problem & solution →</span>
+        </a>
+        <a class="content-card" data-filter-item data-topic="mic1" data-difficulty="intermediate" href="../../en/exercises/stack-frame-call-desp-lodl-retn/">
+          <div class="card-kicker-row">
+            <span class="badge badge-intermediate">Intermediate</span>
+            <span class="card-meta">MIC-1 / MAC-1</span>
+          </div>
+          <h3>Stack Frame Trace with CALL, DESP, LODL, STOL, and RETN</h3>
+          <p>Track SP changes and relative stack offsets (SP + x) inside a subroutine with a local variable.</p>
+          <span class="card-footer-link">View problem & solution →</span>
+        </a>
+        <a class="content-card" data-filter-item data-topic="mic1" data-difficulty="exam" href="../../en/exercises/pshi-popi-swap-signed-branches/">
+          <div class="card-kicker-row">
+            <span class="badge badge-exam">Exam Level</span>
+            <span class="card-meta">MIC-1 / MAC-1</span>
+          </div>
+          <h3>Indirect Stack Ops (PSHI/POPI), SWAP, and the Classic Micro 56 Trap</h3>
+          <p>Trace indirect stack transfers, AC↔SP swaps, and explain why POPI routes +1 on Bus A and SP on Bus B.</p>
+          <span class="card-footer-link">View problem & solution →</span>
+        </a>
+        <a class="content-card" data-filter-item data-topic="cache" data-difficulty="basic" href="../../en/exercises/direct-mapped-tag-index-offset/">
+          <div class="card-kicker-row">
+            <span class="badge badge-basic">Basic</span>
+            <span class="card-meta">L1 Cache</span>
+          </div>
+          <h3>Tag / Index / Offset Decoding and Spatial Locality</h3>
+          <p>Split 12-bit MAC-1 addresses into Tag, Set Index, and Block Offset for a 4×1 direct-mapped cache with 4-word blocks.</p>
+          <span class="card-footer-link">View problem & solution →</span>
+        </a>
+        <a class="content-card" data-filter-item data-topic="cache" data-difficulty="exam" href="../../en/exercises/conflict-thrashing-amat-write-back/">
+          <div class="card-kicker-row">
+            <span class="badge badge-exam">Exam Level</span>
+            <span class="card-meta">L1 Cache</span>
+          </div>
+          <h3>Conflict Thrashing (3Cs), Write-Back, and AMAT Calculation</h3>
+          <p>Diagnose conflict misses between 0x040 and 0x050, compute AMAT under miss penalties, and see how 2-way associativity stops thrashing.</p>
+          <span class="card-footer-link">View problem & solution →</span>
+        </a>
+        <a class="content-card" data-filter-item data-topic="binary" data-difficulty="intermediate" href="../../en/exercises/twos-complement-overflow-and-ieee754/">
+          <div class="card-kicker-row">
+            <span class="badge badge-intermediate">Intermediate</span>
+            <span class="card-meta">Binary / IEEE-754</span>
+          </div>
+          <h3>16-Bit Two's-Complement Overflow &amp; IEEE-754 Encoding of -13.625</h3>
+          <p>Check N, Z, C, V flags for 32767 + 1 and encode -13.625 step by step into IEEE-754 single-precision hex.</p>
+          <span class="card-footer-link">View problem & solution →</span>
+        </a>
+      </div>
+      <p class="muted" data-filter-empty hidden style="margin-top:1rem">No items match the current filter.</p>
+    </div>
+
+    <aside class="ad-slot ad-slot--hidden" id="ad-slot-exercises-index" data-ad-slot-name="exercises-index" data-ad-label="Advertisement" aria-label="Advertisement"></aside>
+
+    <section class="related-section" id="simulado-rapido">
+      <div>
+        <h2>Quick Quiz (5 questions)</h2>
+        <p class="card-sub">Test your knowledge of MIC-1, L1 caches, and binary arithmetic with instant feedback.</p>
+      </div>
+      <div data-widget="quick-quiz">
+        <script type="application/json" class="quiz-data">[
+  {
+    "id": "q-mic1-popi",
+    "topic": "mic1",
+    "question": "In microinstruction 56 (POPI: mar := sp; sp := sp + 1; rd;), why is SP placed on Bus B and +1 on Bus A?",
+    "options": [
+      "Because MAR can only latch Bus B, and addition (A + B) is commutative.",
+      "Because the shifter only shifts values coming from Bus B.",
+      "Because constant +1 cannot be driven onto Bus B.",
+      "Because AMUX blocks SP on Bus A."
+    ],
+    "answerIndex": 0,
+    "explanation": "MAR is hardwired to Latch B. Routing SP on B captures the old SP into MAR while (+1) + SP computes the incremented stack pointer in parallel."
+  },
+  {
+    "id": "q-cache-3cs",
+    "topic": "cache",
+    "question": "An access to a previously seen block misses in a 4×1 direct-mapped cache, yet would hit in an equally sized fully associative LRU cache. Which 3Cs miss is this?",
+    "options": [
+      "Compulsory Miss",
+      "Capacity Miss",
+      "Conflict Miss",
+      "Coherence Miss"
+    ],
+    "answerIndex": 2,
+    "explanation": "Because a fully associative cache of the same capacity would still hold the block, the miss is caused purely by set placement restrictions — a Conflict Miss."
+  },
+  {
+    "id": "q-cache-amat",
+    "topic": "cache",
+    "question": "What is the AMAT of a cache with hit time = 1 cycle, hit rate = 80%, and miss penalty = 5 cycles?",
+    "options": [
+      "1.8 cycles",
+      "2.0 cycles",
+      "4.0 cycles",
+      "5.0 cycles"
+    ],
+    "answerIndex": 1,
+    "explanation": "AMAT = hitTime + missRate × missPenalty = 1 + 0.20 × 5 = 1 + 1 = 2.0 cycles."
+  },
+  {
+    "id": "q-bin-overflow",
+    "topic": "binary",
+    "question": "In 16-bit two's-complement arithmetic, which addition sets the signed Overflow flag (V = 1)?",
+    "options": [
+      "(-1) + 1",
+      "100 + (-50)",
+      "32767 + 1",
+      "0 + 32767"
+    ],
+    "answerIndex": 2,
+    "explanation": "32767 (0x7FFF) is the largest signed 16-bit integer; adding 1 yields 0x8000 (-32768), wrapping the sign bit (V=1). (-1)+1 sets Carry (C=1) with V=0."
+  },
+  {
+    "id": "q-ieee-bias",
+    "topic": "binary",
+    "question": "In IEEE-754 32-bit single precision, what biased 8-bit exponent is stored for a normalized value with true exponent 2³?",
+    "options": [
+      "3 (00000011₂)",
+      "124 (01111100₂)",
+      "127 (01111111₂)",
+      "130 (10000010₂)"
+    ],
+    "answerIndex": 3,
+    "explanation": "IEEE-754 single precision adds a bias of 127 to the true exponent: 3 + 127 = 130 = 10000010₂."
+  }
+]</script>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Independent educational project — not affiliated with Andrew S. Tanenbaum or Pearson Education.</p>
+        <p>100% client-side — your programs stay exclusively in your browser.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · MIT License</p>
+      </div>
+      <div class="footer-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="../../en/mic1/">MIC-1 Simulator</a></li>
+          <li><a href="../../en/cache-lab/">Cache Lab</a></li>
+          <li><a href="../../en/converter/">16-bit Converter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Study</h3>
+        <ul>
+          <li><a href="../../en/tracks/">Tracks</a></li>
+          <li><a href="../../en/articles/">Articles</a></li>
+          <li><a href="../../en/exercises/">Exercises</a></li>
+          <li><a href="../../en/reference/">Reference</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal &amp; Info</h3>
+        <ul>
+          <li><a href="../../en/about.html">About</a></li>
+          <li><a href="../../en/privacy.html">Privacy</a></li>
+          <li><a href="../../en/terms.html">Terms</a></li>
+          <li><a href="../../exercicios/" hreflang="pt-BR">Português</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Privacy and cookie preferences"></div>
+  <script type="module" src="../../src/portal.js"></script>
+</body>
+</html>

@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
-  <title>MIC-1 Web Studio — Simulador MIC-1 / MAC-1 Online com Cache L1</title>
-  <meta name="description" content="Simulador MIC-1 / MAC-1 gratuito e 100% no navegador com caminho de dados SVG animado, ciclo de 4 subciclos, ROM 256×32, breakpoints, cache L1 (I-Cache/D-Cache) e exportação CSV/JSON/PDF.">
-  <meta name="keywords" content="simulador MIC-1, MAC-1 online, arquitetura de computadores, caminho de dados SVG, microarquitetura, Tanenbaum, cache L1, assembly educacional">
+  <title>MIC-1 Web Studio — Portal de Arquitetura de Computadores (Simulador, Livro Vivo &amp; Cache L1)</title>
+  <meta name="description" content="Portal educacional 100% no navegador: simulador MIC-1/MAC-1 com datapath SVG, Lab de Cache L1 (AMAT, 3Cs), Conversor 16-bit/IEEE-754, Livro Vivo em 4 módulos, artigos e exercícios resolvidos.">
+  <meta name="keywords" content="MIC-1, MAC-1, simulador arquitetura de computadores, cache L1, AMAT, 3Cs, IEEE-754, complemento de 2, exercícios resolvidos">
   <meta name="author" content="Nicolas Damasceno de Souza">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1d4ed8">
@@ -16,21 +16,19 @@
   <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/">
   <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/">
-  <meta property="og:title" content="MIC-1 Web Studio — Simulador MIC-1 / MAC-1 Online com Cache L1">
-  <meta property="og:description" content="Simulador MIC-1 / MAC-1 gratuito e 100% no navegador com caminho de dados SVG animado, ciclo de 4 subciclos, ROM 256×32, breakpoints, cache L1 (I-Cache/D-Cache) e exportação CSV/JSON/PDF.">
+  <meta property="og:title" content="MIC-1 Web Studio — Portal de Arquitetura de Computadores (Simulador, Livro Vivo &amp; Cache L1)">
+  <meta property="og:description" content="Portal educacional 100% no navegador: simulador MIC-1/MAC-1 com datapath SVG, Lab de Cache L1 (AMAT, 3Cs), Conversor 16-bit/IEEE-754, Livro Vivo em 4 módulos, artigos e exercícios resolvidos.">
   <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:locale:alternate" content="en_US">
 
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MIC-1 Web Studio — Simulador MIC-1 / MAC-1 Online com Cache L1">
-  <meta name="twitter:description" content="Simulador MIC-1 / MAC-1 gratuito e 100% no navegador com caminho de dados SVG animado, ciclo de 4 subciclos, ROM 256×32, breakpoints, cache L1 (I-Cache/D-Cache) e exportação CSV/JSON/PDF.">
+  <meta name="twitter:title" content="MIC-1 Web Studio — Portal de Arquitetura de Computadores (Simulador, Livro Vivo &amp; Cache L1)">
+  <meta name="twitter:description" content="Portal educacional 100% no navegador: simulador MIC-1/MAC-1 com datapath SVG, Lab de Cache L1 (AMAT, 3Cs), Conversor 16-bit/IEEE-754, Livro Vivo em 4 módulos, artigos e exercícios resolvidos.">
   <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -40,1626 +38,311 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles/main.css">
-
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebApplication",
-      "name": "MIC-1 Web Studio — Simulador MIC-1 / MAC-1",
+      "@type": "WebSite",
+      "name": "MIC-1 Web Studio",
       "url": "https://damascenogn.github.io/mic1-web-studio/",
-      "image": "https://damascenogn.github.io/mic1-web-studio/assets/og-image.png",
-      "applicationCategory": "EducationalApplication",
-      "operatingSystem": "Web Browser",
       "inLanguage": "pt-BR",
-      "description": "Simulador MIC-1 / MAC-1 gratuito e 100% no navegador com caminho de dados SVG animado, ciclo de 4 subciclos, ROM 256×32, breakpoints, cache L1 (I-Cache/D-Cache) e exportação CSV/JSON/PDF.",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "BRL"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Nicolas Damasceno de Souza"
-      },
-      "license": "https://opensource.org/licenses/MIT"
+      "description": "Portal educacional 100% no navegador: simulador MIC-1/MAC-1 com datapath SVG, Lab de Cache L1 (AMAT, 3Cs), Conversor 16-bit/IEEE-754, Livro Vivo em 4 módulos, artigos e exercícios resolvidos."
     },
     {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Qual é a diferença entre microinstrução e macroinstrução na arquitetura MIC-1?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Uma macroinstrução é um comando em Assembly MAC-1 (como ADDD X, SUBD Y ou CALL FN). Cada macroinstrução é executada por uma sequência de microinstruções de 32 bits armazenadas na ROM de controle, que acionam diretamente os barramentos A/B/C, o AMUX, a ULA, o deslocador e a hierarquia de memória."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Como o simulador calcula o CPI efetivo quando ocorrem misses na cache L1?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "O CPI base conta apenas as microinstruções executadas por macroinstrução. Quando uma busca na I-Cache ou acesso na D-Cache sofre miss, o simulador adiciona ciclos de stall iguais à penalidade configurada (por exemplo, 4 ou 8 ciclos) para trazer o bloco da RAM, elevando o CPI efetivo proporcionalmente à taxa de falha."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Como reduzir misses de conflito mantendo a mesma capacidade total de cache?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Aumente a associatividade do mapeamento — por exemplo, passando de mapeamento direto (4 conjuntos × 1 via) para associativo por conjuntos 2-way (2 conjuntos × 2 vias) ou totalmente associativo (1 conjunto × 4 vias). No Lab de Cache, use Comparar 6 Cenários para medir o impacto em AMAT e tráfego de RAM."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Quando a política Write-Back supera a política Write-Through?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Write-Back tende a gerar menos tráfego na RAM quando o programa escreve repetidamente nos mesmos endereços (contadores de loop, acumuladores ou variáveis locais na pilha), pois as modificações ficam retidas na linha suja (D=1) até a evicção ou um flush explícito."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Meus programas Assembly MAC-1 ou traces de cache são enviados para algum servidor?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Não. O MIC-1 Web Studio funciona 100% client-side no navegador via JavaScript ES Modules. Preferências e código permanecem no seu localStorage, e o botão Compartilhar grava o programa apenas no fragmento (#) da URL, que não é enviado em requisições HTTP."
-          }
-        }
+      "@type": "EducationalOrganization",
+      "name": "MIC-1 Web Studio",
+      "url": "https://damascenogn.github.io/mic1-web-studio",
+      "sameAs": [
+        "https://github.com/damascenogn/mic1-web-studio"
       ]
     }
   ]
 }
   </script>
 </head>
-<body data-default-tool="mic1" data-default-lang="pt" data-base-path="./">
-  <a class="skip-link" href="#main-content" data-i18n="aria.skipLink">Ir para o conteúdo principal</a>
-
-  <!-- Global Accessible Toast -->
-  <div id="global-toast" class="toast hidden" role="status" aria-live="polite"></div>
-
-  <!-- Global Header -->
-  <header class="site-header">
-    <div class="header-inner">
+<body data-default-lang="pt" data-base-path="./">
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
       <a class="brand" href="./" aria-label="MIC-1 Web Studio">
-        <img class="brand-mark" src="./favicon.svg" alt="" width="34" height="34">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="32" height="32">
         <span class="brand-text">
-          <h1 data-i18n="app.title">MIC-1 Web Studio</h1>
-          <span class="brand-sub" data-i18n="app.subtitle">Simulador interativo MIC-1 / MAC-1, Laboratório de Cache L1 e Conversor 16-bit / IEEE-754</span>
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Arquitetura de Computadores</span>
         </span>
       </a>
 
-      <nav id="nav-tools" class="tool-nav" aria-label="Ferramentas do estúdio" data-i18n-aria-label="nav.aria">
-        <button class="tool-tab active" type="button" data-tool="mic1" aria-pressed="true" data-i18n="nav.mic1">Simulador MIC-1</button>
-        <button class="tool-tab" type="button" data-tool="cache-lab" aria-pressed="false" data-i18n="nav.cacheLab">Lab de Cache</button>
-        <button class="tool-tab" type="button" data-tool="converter" aria-pressed="false" data-i18n="nav.converter">Conversor 16-bit</button>
+      <nav id="portal-nav" class="portal-nav" aria-label="Navegação principal do portal">
+        <a href="./" class="portal-nav-link is-active" aria-current="page">Início</a>
+        <div class="portal-nav-group">
+          <a href="./mic1/" class="portal-nav-link">Ferramentas</a>
+          <div class="portal-nav-dropdown">
+            <a href="./mic1/">Simulador MIC-1</a>
+            <a href="./cache-lab/">Lab de Cache</a>
+            <a href="./converter/">Conversor 16-bit</a>
+          </div>
+        </div>
+        <a href="./trilhas/" class="portal-nav-link">Trilhas</a>
+        <a href="./artigos/" class="portal-nav-link">Artigos</a>
+        <a href="./exercicios/" class="portal-nav-link">Exercícios</a>
+        <a href="./referencia/" class="portal-nav-link">Referência</a>
+        <a href="./about.html" class="portal-nav-link">Sobre</a>
       </nav>
 
       <div class="header-actions">
-        <button id="btn-lang" class="btn btn-sm btn-ghost" type="button" data-i18n="btn.lang" data-i18n-title="btn.lang.title" title="Alternar idioma (Português / English)">EN</button>
-        <button id="btn-share" class="btn btn-sm" type="button" data-i18n="btn.share" data-i18n-title="btn.share.title" title="Copiar link com o código MAC-1 atual">Compartilhar</button>
-        <button id="btn-print-report" class="btn btn-sm btn-primary" type="button" data-i18n="btn.print" data-i18n-title="btn.print.title" title="Imprimir relatório da sessão">Relatório PDF</button>
+        <a class="btn btn-sm btn-ghost" href="./en/" hreflang="en" title="Switch to English version">EN</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
       </div>
     </div>
   </header>
+  <noscript><div class="noscript-banner">Alguns mini-widgets interativos e filtros exigem JavaScript habilitado. Todo o conteúdo editorial, artigos, resoluções e referência MAC-1 continua acessível sem JavaScript.</div></noscript>
 
-  <noscript>
-    <div class="noscript-banner">O MIC-1 Web Studio requer JavaScript habilitado para executar o simulador, o laboratório de cache e o conversor no seu navegador. O guia didático abaixo continua acessível sem JavaScript.</div>
-  </noscript>
-
-  <main id="main-content" class="page-main">
-    <!-- Print-only Engineering Lab Report Header -->
-    <div class="print-report-header">
-      <div>
-        <h2>Relatório de Laboratório — MIC-1 Web Studio</h2>
-        <p>Execução 100% client-side · Microarquitetura MIC-1 / MAC-1, Cache L1 e Aritmética 16-bit</p>
-      </div>
-      <p>https://damascenogn.github.io/mic1-web-studio/</p>
-    </div>
-
-    <!-- ==================================================================
-         VIEW 1: MIC-1 / MAC-1 SIMULATOR
-         ================================================================== -->
-    <section id="view-mic1" class="tool-view active" aria-label="Simulador MIC-1 / MAC-1" data-i18n-aria-label="aria.mic1View">
-      <div class="toolbar">
-        <div class="toolbar-group" role="group" aria-label="Controles de execução" data-i18n-aria-label="aria.controls">
-          <button id="btn-subcycle" class="btn btn-subcycle" type="button" data-i18n="ctrl.subcycle" data-i18n-title="ctrl.subcycle.title" title="Avançar 1 subciclo da microinstrução (F7)">Subciclo</button>
-          <button id="btn-micro" class="btn btn-primary" type="button" data-i18n="ctrl.micro" data-i18n-title="ctrl.micro.title" title="Executar 1 microinstrução completa (F8)">Micro</button>
-          <button id="btn-macro" class="btn" type="button" data-i18n="ctrl.macro" data-i18n-title="ctrl.macro.title" title="Executar 1 instrução MAC-1 completa">Macro</button>
-          <button id="btn-run" class="btn" type="button" data-i18n="ctrl.run" data-i18n-title="ctrl.run.title" title="Executar até HALT, breakpoint ou limite (F9)">Executar</button>
-          <button id="btn-undo" class="btn btn-ghost" type="button" data-i18n="ctrl.undo" data-i18n-title="ctrl.undo.title" title="Voltar ao passo anterior (Ctrl+Z)">Desfazer</button>
-          <button id="btn-reset" class="btn btn-danger-outline" type="button" data-i18n="ctrl.reset" data-i18n-title="ctrl.reset.title" title="Reiniciar CPU mantendo o programa montado">Resetar</button>
-          <span class="toolbar-sep" aria-hidden="true"></span>
-          <button id="btn-play" class="btn btn-play" type="button" data-i18n="ctrl.play" data-i18n-title="ctrl.play.title" title="Execução animada contínua">Play</button>
-          <label class="field-inline" for="cfg-play-mode">
-            <span class="sr-only" data-i18n="ctrl.mode">Modo</span>
-            <select id="cfg-play-mode" class="select" aria-label="Modo de reprodução" data-i18n-aria-label="aria.playMode">
-              <option value="subcycle" data-i18n="ctrl.mode.subcycle">Subciclo</option>
-              <option value="micro" data-i18n="ctrl.mode.micro" selected>Micro</option>
-              <option value="macro" data-i18n="play.mode.macro">Macro</option>
-            </select>
-          </label>
-          <label class="field-inline" for="cfg-play-speed">
-            <span class="sr-only" data-i18n="ctrl.speed">Velocidade</span>
-            <select id="cfg-play-speed" class="select" aria-label="Velocidade da animação" data-i18n-aria-label="aria.playSpeed">
-              <option value="900">900 ms</option>
-              <option value="450" selected>450 ms</option>
-              <option value="220">220 ms</option>
-              <option value="90">90 ms</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="toolbar-stats" aria-live="polite">
-          <span class="stat-chip"><span data-i18n="kpi.microCycles">Micro</span> <strong id="cnt-micro">0</strong></span>
-          <span class="stat-chip"><span data-i18n="kpi.stalls">Stalls</span> <strong id="cnt-stall">0</strong></span>
-          <span class="stat-chip"><span data-i18n="kpi.macros">Macros</span> <strong id="cnt-macro">0</strong></span>
-          <span class="stat-chip">CPI <strong id="cnt-cpi">0.00</strong></span>
-          <span id="badge-status" class="badge badge-info" data-i18n="status.ready">Pronto</span>
+  <main id="main-content" class="portal-main">
+    <section class="portal-hero">
+      <div class="portal-hero-copy">
+        <span class="portal-eyebrow">Bancada aberta · 100% no navegador</span>
+        <h1>Aprenda Arquitetura de Computadores executando o hardware passo a passo</h1>
+        <p class="portal-hero-lead">
+          Simule a microarquitetura MIC-1/MAC-1, analise caches L1 com os 3Cs e AMAT, domine complemento de 2 e IEEE-754 e avance por um Livro Vivo com exercícios resolvidos — sem instalar nada e sem cadastro.
+        </p>
+        <div class="portal-cta-row">
+          <a class="btn btn-primary btn-lg" href="./mic1/">Abrir Simulador MIC-1</a>
+          <a class="btn btn-lg" href="./trilhas/">Começar Trilha Interativa</a>
         </div>
       </div>
-
-      <div class="mic1-grid">
-        <div class="mic1-col-left">
-          <div class="card svg-card">
-            <div class="svg-wrap">
-              <svg id="svg-mic1" viewBox="0 0 880 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-mic1-title">
-                <title id="svg-mic1-title" data-i18n="svg.title">Esquemático interativo do caminho de dados, hierarquia de memória cache L1 e unidade de controle da MIC-1</title>
-                <defs>
-                  <marker id="arr-gray" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 7 4 L 0 7 z" fill="#64748b"/>
-                  </marker>
-                  <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 7 4 L 0 7 z" fill="#1d4ed8"/>
-                  </marker>
-                </defs>
-
-                <!-- Engineering Zones -->
-                <rect class="zona-box" x="14" y="14" width="424" height="436" rx="10"/>
-                <text class="zona-txt" x="26" y="30" data-i18n="svg.zone.datapath">Caminho de Dados (Datapath · 16 bits)</text>
-
-                <rect class="zona-box" x="454" y="14" width="412" height="202" rx="10"/>
-                <text class="zona-txt" x="466" y="30" data-i18n="svg.zone.memory">Hierarquia de Memória (L1 &amp; RAM 4K×16)</text>
-
-                <rect class="zona-box" x="454" y="232" width="412" height="314" rx="10"/>
-                <text class="zona-txt" x="466" y="248" data-i18n="svg.zone.control">Unidade de Controle (Microprograma 256×32)</text>
-
-                <!-- Legend Zone -->
-                <rect class="zona-box" x="14" y="466" width="424" height="80" rx="10"/>
-                <text class="zona-txt" x="26" y="484" data-i18n="svg.zone.legend">Legenda do Esquemático</text>
-                <rect x="26" y="497" width="14" height="10" rx="2" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
-                <text class="legend-txt" x="46" y="506" data-i18n="svg.legend.active">Ativo no subciclo</text>
-                <rect x="150" y="497" width="14" height="10" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
-                <text class="legend-txt" x="170" y="506" data-i18n="svg.legend.hit">Cache HIT</text>
-                <rect x="248" y="497" width="14" height="10" rx="2" fill="#fee2e2" stroke="#991b1b" stroke-width="1.6"/>
-                <text class="legend-txt" x="268" y="506" data-i18n="svg.legend.miss">Cache MISS</text>
-                <line x1="350" y1="502" x2="376" y2="502" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
-                <text class="legend-txt" x="382" y="506" data-i18n="svg.legend.control">Controle</text>
-                <text class="legend-txt" x="26" y="530" data-i18n="svg.legend.shortcuts">Atalhos: Ctrl+Enter Montar · F7 Subciclo · F8 Micro · F9 Executar · Ctrl+Z Desfazer</text>
-
-                <!-- WIRES & BUSES -->
-                <g id="comp-BUS_A" class="comp-fio">
-                  <path class="fio-bus" d="M 58 112 L 40 112 L 40 226 L 58 226" marker-end="url(#arr-gray)"/>
-                  <text class="bus-lbl" x="34" y="172" text-anchor="end" transform="rotate(-90 34 172)" data-i18n="svg.bus.a">BUS A</text>
-                </g>
-
-                <g id="comp-BUS_B" class="comp-fio">
-                  <path class="fio-bus" d="M 226 112 L 244 112 L 244 192 L 216 192 L 216 204" marker-end="url(#arr-gray)"/>
-                  <text class="bus-lbl" x="248" y="152">B</text>
-                </g>
-
-                <g id="comp-FIO_LATCHB_MAR" class="comp-fio">
-                  <path d="M 262 222 L 274 222 L 274 68 L 296 68" marker-end="url(#arr-gray)"/>
-                </g>
-
-                <g id="comp-FIO_LATCHA_AMUX" class="comp-fio">
-                  <path d="M 102 248 L 102 270" marker-end="url(#arr-gray)"/>
-                </g>
-
-                <g id="comp-FIO_MBR_AMUX" class="comp-fio">
-                  <path d="M 358 168 L 358 259 L 138 259 L 138 270" marker-end="url(#arr-gray)"/>
-                </g>
-
-                <g id="comp-FIO_AMUX_ULA" class="comp-fio">
-                  <path d="M 122 308 L 122 326" marker-end="url(#arr-gray)"/>
-                </g>
-
-                <g id="comp-FIO_LATCHB_ULA" class="comp-fio">
-                  <path d="M 216 248 L 216 326" marker-end="url(#arr-gray)"/>
-                </g>
-
-                <g id="comp-FIO_ULA_SH" class="comp-fio">
-                  <path d="M 170 374 L 170 388" marker-end="url(#arr-gray)"/>
-                </g>
-
-                <g id="comp-BUS_C" class="comp-fio">
-                  <path class="fio-bus" d="M 170 426 L 170 438 L 24 438 L 24 58 L 58 58" marker-end="url(#arr-gray)"/>
-                  <path class="fio-bus" d="M 170 438 L 284 438 L 284 150 L 296 150" marker-end="url(#arr-gray)"/>
-                  <text class="bus-lbl" x="92" y="440" data-i18n="svg.bus.c">BUS C (escrita)</text>
-                </g>
-
-                <g id="comp-FIO_FLAGS_SEQ" class="comp-fio">
-                  <path class="fio-controle" d="M 244 350 L 444 350 L 444 300 L 472 300" marker-end="url(#arr-gray)"/>
-                  <text class="bus-lbl" x="342" y="345" text-anchor="middle">N, Z</text>
-                </g>
-
-                <g id="comp-ADDR" class="comp-fio">
-                  <path class="fio-bus" d="M 420 68 L 446 68 L 446 72 L 472 72" marker-end="url(#arr-gray)"/>
-                  <path class="fio-bus" d="M 446 68 L 446 152 L 472 152" marker-end="url(#arr-gray)"/>
-                  <text class="bus-lbl" x="444" y="61" text-anchor="middle" data-i18n="svg.bus.addr">ADDR</text>
-                </g>
-
-                <path class="fio" d="M 420 144 L 462 144 L 462 174 L 472 174" marker-end="url(#arr-gray)" marker-start="url(#arr-gray)"/>
-                <path class="fio" d="M 654 78 L 694 78" marker-end="url(#arr-gray)" marker-start="url(#arr-gray)"/>
-                <path class="fio" d="M 654 164 L 694 164" marker-end="url(#arr-gray)" marker-start="url(#arr-gray)"/>
-
-                <g id="comp-FIO_SEQ_MMUX" class="comp-fio">
-                  <path d="M 594 294 L 626 294" marker-end="url(#arr-gray)"/>
-                </g>
-
-                <g id="comp-FIO_INC_MMUX" class="comp-fio">
-                  <path d="M 800 268 L 800 256 L 678 256 L 678 268" marker-end="url(#arr-gray)"/>
-                </g>
-
-                <g id="comp-FIO_MMUX_MPC" class="comp-fio">
-                  <path d="M 678 318 L 678 338" marker-end="url(#arr-gray)"/>
-                </g>
-
-                <g id="comp-FIO_MPC_INC" class="comp-fio">
-                  <path d="M 730 362 L 800 362 L 800 318" marker-end="url(#arr-gray)"/>
-                </g>
-
-                <g id="comp-FIO_MPC_ROM" class="comp-fio">
-                  <path d="M 678 386 L 678 408" marker-end="url(#arr-gray)"/>
-                </g>
-
-                <g id="comp-FIO_ROM_MIR" class="comp-fio">
-                  <path d="M 662 468 L 662 486" marker-end="url(#arr-gray)"/>
-                </g>
-
-                <!-- DATAPATH BLOCKS -->
-                <g id="comp-BANCO_REGS" class="comp-bloco">
-                  <rect class="bloco-rect" x="58" y="42" width="168" height="142" rx="7"/>
-                  <text class="bloco-titulo" x="142" y="59" text-anchor="middle" data-i18n="svg.block.regbank">Banco de Registradores</text>
-                  <line x1="66" y1="65" x2="218" y2="65" stroke="#e2e8f0" stroke-width="1"/>
-                  <text class="reg-lbl" x="72" y="82">PC</text>
-                  <text id="svg-pc" class="reg-val" x="212" y="82" text-anchor="end">0x0000</text>
-                  <text class="reg-lbl" x="72" y="99">AC</text>
-                  <text id="svg-ac" class="reg-val" x="212" y="99" text-anchor="end">0x0000</text>
-                  <text class="reg-lbl" x="72" y="116">SP</text>
-                  <text id="svg-sp" class="reg-val" x="212" y="116" text-anchor="end">0x1000</text>
-                  <text class="reg-lbl" x="72" y="133">IR</text>
-                  <text id="svg-ir" class="reg-val" x="212" y="133" text-anchor="end">0x0000</text>
-                  <text class="reg-lbl" x="72" y="150">TIR</text>
-                  <text id="svg-tir" class="reg-val" x="212" y="150" text-anchor="end">0x0000</text>
-                  <text class="reg-lbl" x="72" y="167">A</text>
-                  <text id="svg-regA" class="reg-val" x="212" y="167" text-anchor="end">0x0000</text>
-                </g>
-
-                <g id="comp-MAR" class="comp-bloco">
-                  <rect class="bloco-rect" x="296" y="42" width="124" height="50" rx="7"/>
-                  <text class="bloco-titulo" x="358" y="61" text-anchor="middle">MAR</text>
-                  <text id="svg-mar" class="svg-mono" x="358" y="80" text-anchor="middle">0x000</text>
-                </g>
-
-                <g id="comp-MBR" class="comp-bloco">
-                  <rect class="bloco-rect" x="296" y="116" width="124" height="52" rx="7"/>
-                  <text class="bloco-titulo" x="358" y="135" text-anchor="middle">MBR</text>
-                  <text id="svg-mbr" class="svg-mono" x="358" y="155" text-anchor="middle">0x0000</text>
-                </g>
-
-                <g id="comp-LATCH_A" class="comp-bloco">
-                  <rect class="bloco-rect" x="58" y="204" width="96" height="44" rx="6"/>
-                  <text class="bloco-titulo" x="106" y="221" text-anchor="middle">Latch A</text>
-                  <text id="svg-latch-a" class="svg-mono" x="106" y="238" text-anchor="middle">0x0000</text>
-                </g>
-
-                <g id="comp-LATCH_B" class="comp-bloco">
-                  <rect class="bloco-rect" x="166" y="204" width="96" height="44" rx="6"/>
-                  <text class="bloco-titulo" x="214" y="221" text-anchor="middle">Latch B</text>
-                  <text id="svg-latch-b" class="svg-mono" x="214" y="238" text-anchor="middle">0x0000</text>
-                </g>
-
-                <g id="comp-AMUX" class="comp-bloco">
-                  <rect class="bloco-rect" x="62" y="270" width="120" height="38" rx="6"/>
-                  <text class="bloco-titulo" x="122" y="286" text-anchor="middle">AMUX</text>
-                  <text id="svg-amux" class="svg-mono-sm" x="122" y="301" text-anchor="middle">A:0x0000</text>
-                </g>
-
-                <g id="comp-ULA" class="comp-bloco">
-                  <rect class="bloco-rect" x="96" y="326" width="148" height="48" rx="7"/>
-                  <text class="bloco-titulo" x="170" y="342" text-anchor="middle" data-i18n="svg.block.alu">ULA (16 bits)</text>
-                  <text id="svg-ula-op" class="svg-mono-sm" x="170" y="356" text-anchor="middle">+ → 0x0000</text>
-                  <text id="svg-ula-flags" class="svg-mono-sm" x="170" y="368" text-anchor="middle">N=0 Z=1</text>
-                </g>
-
-                <g id="comp-DESLOCADOR" class="comp-bloco">
-                  <rect class="bloco-rect" x="96" y="388" width="148" height="38" rx="6"/>
-                  <text class="bloco-titulo" x="170" y="403" text-anchor="middle" data-i18n="svg.block.shifter">Deslocador</text>
-                  <text id="svg-sh" class="svg-mono-sm" x="170" y="418" text-anchor="middle">NO → 0x0000</text>
-                </g>
-
-                <!-- MEMORY HIERARCHY -->
-                <g id="comp-ICACHE" class="comp-bloco comp-mem">
-                  <rect class="bloco-rect" x="472" y="44" width="182" height="68" rx="7"/>
-                  <text class="bloco-titulo" x="563" y="66" text-anchor="middle" data-i18n="svg.block.icache">I-Cache (L1 Instruções)</text>
-                  <text id="svg-icache" class="svg-mono" x="563" y="90" text-anchor="middle">0.0% (0H/0M)</text>
-                </g>
-
-                <g id="comp-DCACHE" class="comp-bloco comp-mem">
-                  <rect class="bloco-rect" x="472" y="130" width="182" height="68" rx="7"/>
-                  <text class="bloco-titulo" x="563" y="152" text-anchor="middle" data-i18n="svg.block.dcache">D-Cache (L1 Dados)</text>
-                  <text id="svg-dcache" class="svg-mono" x="563" y="176" text-anchor="middle">0.0% (0H/0M)</text>
-                </g>
-
-                <g id="comp-RAM" class="comp-bloco comp-mem">
-                  <rect class="bloco-rect" x="694" y="44" width="154" height="154" rx="8"/>
-                  <text class="bloco-titulo" x="771" y="98" text-anchor="middle" data-i18n="svg.block.ram">RAM Principal</text>
-                  <text class="bloco-sub" x="771" y="116" text-anchor="middle" data-i18n="svg.block.ramSub">4096 × 16 bits</text>
-                  <text id="svg-ram" class="svg-mono" x="771" y="142" text-anchor="middle">RAM: 0 pal.</text>
-                </g>
-
-                <!-- CONTROL UNIT -->
-                <g id="comp-LOGICA_SEQ" class="comp-bloco comp-ctrl">
-                  <rect class="bloco-rect" x="472" y="268" width="122" height="58" rx="7"/>
-                  <text class="bloco-titulo" x="533" y="289" text-anchor="middle" data-i18n="svg.block.seq">Lógica Seq.</text>
-                  <text id="svg-seq" class="svg-mono-sm" x="533" y="310" text-anchor="middle">Próx.: S1</text>
-                </g>
-
-                <g id="comp-MMUX" class="comp-bloco comp-ctrl">
-                  <rect class="bloco-rect" x="626" y="268" width="104" height="50" rx="7"/>
-                  <text class="bloco-titulo" x="678" y="287" text-anchor="middle">MMUX</text>
-                  <text id="svg-mmux" class="svg-mono-sm" x="678" y="306" text-anchor="middle">SEQ → 1</text>
-                </g>
-
-                <g id="comp-INCREMENTADOR" class="comp-bloco comp-ctrl">
-                  <rect class="bloco-rect" x="752" y="268" width="96" height="50" rx="7"/>
-                  <text class="bloco-titulo" x="800" y="287" text-anchor="middle" data-i18n="svg.block.inc">Inc (+1)</text>
-                  <text id="svg-inc" class="svg-mono-sm" x="800" y="306" text-anchor="middle">1 (0x01)</text>
-                </g>
-
-                <g id="comp-MPC" class="comp-bloco comp-ctrl">
-                  <rect class="bloco-rect" x="626" y="338" width="104" height="48" rx="7"/>
-                  <text class="bloco-titulo" x="678" y="357" text-anchor="middle">MPC</text>
-                  <text id="svg-mpc" class="svg-mono" x="678" y="376" text-anchor="middle">0 (0x00)</text>
-                </g>
-
-                <g id="comp-ROM_CONTROLE" class="comp-bloco comp-ctrl">
-                  <rect class="bloco-rect" x="472" y="408" width="376" height="60" rx="7"/>
-                  <text class="bloco-titulo" x="660" y="424" text-anchor="middle" data-i18n="svg.block.rom">ROM de Controle (256 × 32 bits)</text>
-                  <text id="svg-micro-txt" class="svg-mono-sm" x="660" y="441" text-anchor="middle">mar := pc; rd;</text>
-                  <text id="svg-micro-prox" class="svg-mono-sm" x="660" y="456" text-anchor="middle">pc := pc + 1; rd;</text>
-                </g>
-
-                <g id="comp-MIR" class="comp-bloco comp-ctrl">
-                  <rect class="bloco-rect" x="472" y="486" width="376" height="48" rx="7"/>
-                  <text class="bloco-titulo" x="488" y="504">MIR</text>
-                  <text id="svg-mir-hex" class="svg-mono" x="832" y="504" text-anchor="end">0x00000000</text>
-                  <text id="svg-mir-sinais" class="svg-mono-sm" x="488" y="522">MAR RD</text>
-                </g>
-              </svg>
-            </div>
-          </div>
-
-          <!-- 4-Subcycle Clock & Trace Box -->
-          <div class="ciclo-box">
-            <div id="fases-relogio" class="fases-relogio" aria-label="Fases do relógio de 4 subciclos" data-i18n-aria-label="aria.clockPhases">
-              <div class="fase-item" data-fase="1">
-                <span class="fase-num" data-i18n="phase.1.num">Subciclo 1</span>
-                <span class="fase-nome" data-i18n="phase.1.name">Carga MIR</span>
-              </div>
-              <div class="fase-item" data-fase="2">
-                <span class="fase-num" data-i18n="phase.2.num">Subciclo 2</span>
-                <span class="fase-nome" data-i18n="phase.2.name">Leitura A/B → Latch</span>
-              </div>
-              <div class="fase-item" data-fase="3">
-                <span class="fase-num" data-i18n="phase.3.num">Subciclo 3</span>
-                <span class="fase-nome" data-i18n="phase.3.name">ULA / Shift / Mem</span>
-              </div>
-              <div class="fase-item" data-fase="4">
-                <span class="fase-num" data-i18n="phase.4.num">Subciclo 4</span>
-                <span class="fase-nome" data-i18n="phase.4.name">Bus C &amp; Próx. MPC</span>
-              </div>
-            </div>
-
-            <div class="rastro-header">
-              <div id="rastro-titulo" data-i18n="rastro.initial.title">Pronto para iniciar</div>
-              <div id="rastro-desc" data-i18n="rastro.initial.desc">Clique em Subciclo (F7), Micro (F8) ou Play para acompanhar cada fase do ciclo de clock.</div>
-            </div>
-            <ol id="lista-subciclos" class="lista-subciclos"></ol>
-          </div>
-        </div>
-
-        <div class="mic1-col-right">
-          <div class="inspector-card">
-            <nav class="abas" role="tablist" aria-label="Painéis de inspeção" data-i18n-aria-label="aria.inspectorTabs">
-              <button class="aba ativa" type="button" role="tab" aria-selected="true" aria-controls="aba-montador" data-aba="aba-montador" data-i18n="tab.assembler">Montador</button>
-              <button class="aba" type="button" role="tab" aria-selected="false" aria-controls="aba-regs" data-aba="aba-regs" data-i18n="regs.title">Registradores</button>
-              <button class="aba" type="button" role="tab" aria-selected="false" aria-controls="aba-caches" data-aba="aba-caches" data-i18n="tab.cache">Caches L1</button>
-              <button class="aba" type="button" role="tab" aria-selected="false" aria-controls="aba-mem" data-aba="aba-mem" data-i18n="tab.memory">Memória</button>
-              <button class="aba" type="button" role="tab" aria-selected="false" aria-controls="aba-rom" data-aba="aba-rom" data-i18n="tab.rom">ROM</button>
-              <button class="aba" type="button" role="tab" aria-selected="false" aria-controls="aba-hist" data-aba="aba-hist" data-i18n="tab.history">Histórico</button>
-            </nav>
-
-            <!-- Tab 1: Assembler & Listing -->
-            <div id="aba-montador" class="aba-painel ativa" role="tabpanel">
-              <div class="panel-toolbar">
-                <div class="panel-toolbar-left">
-                  <label class="field-inline" for="select-example">
-                    <span data-i18n="editor.example">Exemplo</span>
-                    <select id="select-example" class="select"></select>
-                  </label>
-                </div>
-                <div class="panel-toolbar-right">
-                  <button id="btn-assemble" class="btn btn-primary btn-sm" type="button" data-i18n="editor.assemble" data-i18n-title="editor.assemble.title" title="Montar código MAC-1 e carregar na memória (Ctrl+Enter)">Montar</button>
-                </div>
-              </div>
-
-              <div class="editor-shell">
-                <div id="editor-gutter" aria-hidden="true">1</div>
-                <textarea id="editor-asm" aria-label="Código Assembly MAC-1" data-i18n-aria-label="aria.editorAsm" spellcheck="false" data-i18n-placeholder="editor.placeholder" placeholder="Digite código Assembly MAC-1 aqui..."></textarea>
-              </div>
-
-              <div id="msg-assembler" class="msg-assembler" aria-live="polite" data-i18n="editor.waitingAssemble">Aguardando montagem.</div>
-
-              <div class="panel-toolbar">
-                <span class="card-sub" data-i18n="listing.title">Listagem Montada</span>
-                <div class="panel-toolbar-right">
-                  <span id="bp-count-asm" class="badge">0 BP(s)</span>
-                  <button id="btn-clear-bps-asm" class="btn btn-sm btn-ghost" type="button" data-i18n="editor.clearBps">Limpar BPs</button>
-                </div>
-              </div>
-
-              <div class="tabela-wrap tabela-wrap--compact">
-                <table>
-                  <thead>
-                    <tr>
-                      <th data-i18n="listing.col.addr">End.</th>
-                      <th data-i18n="listing.col.hex">Hex</th>
-                      <th>Bin</th>
-                      <th data-i18n="listing.col.source">Assembly</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody-listing"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Tab 2: Registers & MIR Decoder -->
-            <div id="aba-regs" class="aba-painel" role="tabpanel">
-              <div class="mir-box">
-                <div class="mir-top">
-                  <span class="mir-label" data-i18n="mir.title">Decodificador MIR (32 bits)</span>
-                  <span id="mir-hex">0x00000000</span>
-                </div>
-                <div id="mir-bin">0000 0000 0000 0000 0000 0000 0000 0000</div>
-                <div id="mir-fields" class="mir-fields"></div>
-              </div>
-
-              <div class="tabela-wrap tabela-wrap--tall">
-                <table>
-                  <thead>
-                    <tr>
-                      <th data-i18n="regs.col.reg">Reg</th>
-                      <th data-i18n="regs.col.dec">S16</th>
-                      <th data-i18n="regs.col.u16">U16</th>
-                      <th data-i18n="regs.col.hex">Hex</th>
-                      <th data-i18n="regs.col.bin">Binário</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody-regs"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Tab 3: L1 Caches -->
-            <div id="aba-caches" class="aba-painel" role="tabpanel">
-              <div class="cache-config-grid">
-                <label class="field" for="cfg-mode">
-                  <span class="field-label" data-i18n="cache.mode">Mapeamento</span>
-                  <select id="cfg-mode" class="select">
-                    <option value="direto" data-i18n="cache.mode.direto">Direto (1-way)</option>
-                    <option value="assoc2" data-i18n="cache.mode.assoc2">Assoc. 2-way</option>
-                    <option value="assoc4" data-i18n="cache.mode.assoc4">Assoc. 4-way</option>
-                    <option value="fa4" data-i18n="cache.mode.fa4">Total Assoc. (4)</option>
-                    <option value="fa8" data-i18n="cache.mode.fa8">Total Assoc. (8)</option>
-                  </select>
-                </label>
-
-                <label class="field" for="cfg-sets">
-                  <span class="field-label" data-i18n="cache.sets">Conjuntos</span>
-                  <select id="cfg-sets" class="select">
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="4" selected>4</option>
-                    <option value="8">8</option>
-                  </select>
-                </label>
-
-                <label class="field" for="cfg-block">
-                  <span class="field-label" data-i18n="cache.block">Bloco (pal.)</span>
-                  <select id="cfg-block" class="select">
-                    <option value="1" selected>1</option>
-                    <option value="2">2</option>
-                    <option value="4">4</option>
-                    <option value="8">8</option>
-                  </select>
-                </label>
-
-                <label class="field" for="cfg-repl">
-                  <span class="field-label" data-i18n="cache.repl">Substituição</span>
-                  <select id="cfg-repl" class="select">
-                    <option value="lru" selected>LRU</option>
-                    <option value="fifo">FIFO</option>
-                    <option value="random">Random</option>
-                  </select>
-                </label>
-
-                <label class="field" for="cfg-write">
-                  <span class="field-label" data-i18n="cache.write">Escrita</span>
-                  <select id="cfg-write" class="select">
-                    <option value="write_through" data-i18n="cache.write.wt">Write-Through</option>
-                    <option value="write_back" data-i18n="cache.write.wb">Write-Back</option>
-                  </select>
-                </label>
-
-                <label class="field" for="cfg-alloc">
-                  <span class="field-label" data-i18n="cache.alloc">Alocação</span>
-                  <select id="cfg-alloc" class="select">
-                    <option value="write_allocate" data-i18n="cache.alloc.wa">Write-Allocate</option>
-                    <option value="no_write_allocate" data-i18n="cache.alloc.nwa">No-Write-Allocate</option>
-                  </select>
-                </label>
-
-                <label class="field" for="cfg-penalty">
-                  <span class="field-label" data-i18n="cache.penalty">Penalidade</span>
-                  <select id="cfg-penalty" class="select">
-                    <option value="0" data-i18n="opt.cycles.0">0 ciclos</option>
-                    <option value="2" data-i18n="opt.cycles.2">2 ciclos</option>
-                    <option value="4" data-i18n="opt.cycles.4" selected>4 ciclos</option>
-                    <option value="8" data-i18n="opt.cycles.8">8 ciclos</option>
-                    <option value="12" data-i18n="opt.cycles.12">12 ciclos</option>
-                  </select>
-                </label>
-              </div>
-
-              <div class="panel-toolbar">
-                <div class="panel-toolbar-left">
-                  <button id="btn-apply-cache" class="btn btn-primary btn-sm" type="button" data-i18n="cache.apply">Aplicar Cache</button>
-                  <button id="btn-flush-cache" class="btn btn-sm" type="button" data-i18n="cache.flush">Flush D-Cache</button>
-                </div>
-                <span class="stat-chip"><span data-i18n="kpi.dirty">Sujas</span> <strong id="cnt-dirty">0</strong></span>
-              </div>
-
-              <div class="cache-kpis">
-                <div class="kpi-card">
-                  <span class="kpi-label" data-i18n="kpi.amat">AMAT</span>
-                  <span id="kpi-amat" class="kpi-value">1.00</span>
-                </div>
-                <div class="kpi-card">
-                  <span class="kpi-label" data-i18n="kpi.stalls">Stalls</span>
-                  <span id="kpi-stalls" class="kpi-value">0</span>
-                </div>
-                <div class="kpi-card">
-                  <span class="kpi-label" data-i18n="kpi.ramTraffic">RAM</span>
-                  <span id="kpi-ram" class="kpi-value">0</span>
-                </div>
-                <div class="kpi-card">
-                  <span class="kpi-label" data-i18n="kpi.3cs">3Cs</span>
-                  <span id="kpi-3cs" class="kpi-value kpi-value--sm">0/0/0</span>
-                </div>
-              </div>
-
-              <div class="access-box">
-                <div class="access-head">
-                  <span id="access-title" data-i18n="cache.waitingAccess">Aguardando primeiro acesso à cache</span>
-                  <span id="access-badge" class="badge badge-muted" data-i18n="cache.noAccess">Sem acesso</span>
-                </div>
-                <div id="access-bits"></div>
-              </div>
-
-              <div class="cache-section-head">
-                <span class="cache-section-title">
-                  <span data-i18n="cache.icache">I-Cache (Instruções)</span>
-                  <span id="icache-badge" class="badge">0.0% (0H / 0M)</span>
-                </span>
-                <span id="icache-info" class="cache-meta"></span>
-              </div>
-              <div class="tabela-wrap tabela-wrap--compact">
-                <table>
-                  <thead>
-                    <tr>
-                      <th data-i18n="cache.col.set">Conj.</th>
-                      <th data-i18n="cache.col.way">Via</th>
-                      <th data-i18n="cache.col.v">V</th>
-                      <th data-i18n="cache.col.tag">Tag</th>
-                      <th data-i18n="cache.col.base">Base</th>
-                      <th data-i18n="cache.col.words">Palavras</th>
-                      <th data-i18n="cache.col.meta">Meta</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody-icache"></tbody>
-                </table>
-              </div>
-
-              <div class="cache-section-head">
-                <span class="cache-section-title">
-                  <span data-i18n="cache.dcache">D-Cache (Dados)</span>
-                  <span id="dcache-badge" class="badge">0.0% (0H / 0M)</span>
-                </span>
-                <span id="dcache-info" class="cache-meta"></span>
-              </div>
-              <div class="tabela-wrap tabela-wrap--compact">
-                <table>
-                  <thead>
-                    <tr>
-                      <th data-i18n="cache.col.set">Conj.</th>
-                      <th data-i18n="cache.col.way">Via</th>
-                      <th data-i18n="cache.col.v">V</th>
-                      <th data-i18n="cache.col.d">D</th>
-                      <th data-i18n="cache.col.tag">Tag</th>
-                      <th data-i18n="cache.col.base">Base</th>
-                      <th data-i18n="cache.col.words">Palavras</th>
-                      <th data-i18n="cache.col.meta">Meta</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody-dcache"></tbody>
-                </table>
-              </div>
-
-              <div class="panel-toolbar">
-                <span class="card-sub" data-i18n="cache.compareTitle">Comparativo de Arquiteturas de Cache</span>
-                <button id="btn-compare" class="btn btn-sm" type="button" data-i18n="cache.compare">Comparar 6 Cenários</button>
-              </div>
-              <div id="wrap-compare" class="hidden">
-                <div class="tabela-wrap tabela-wrap--compact">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th data-i18n="cache.cmp.config">Cenário</th>
-                        <th data-i18n="cache.cmp.hitRate">Hit Rate</th>
-                        <th data-i18n="cache.cmp.misses">Misses</th>
-                        <th data-i18n="cache.cmp.amat">AMAT</th>
-                        <th data-i18n="cache.cmp.stalls">Stalls</th>
-                        <th data-i18n="cache.cmp.cycles">Ciclos</th>
-                        <th data-i18n="cache.cmp.ram">RAM</th>
-                      </tr>
-                    </thead>
-                    <tbody id="tbody-compare"></tbody>
-                  </table>
-                </div>
-                <div id="compare-bars" class="compare-bars"></div>
-              </div>
-            </div>
-
-            <!-- Tab 4: Main Memory -->
-            <div id="aba-mem" class="aba-painel" role="tabpanel">
-              <div class="panel-toolbar">
-                <span class="card-sub" data-i18n="mem.title">Memória Principal (4096 × 16 bits)</span>
-                <input id="mem-filter" type="search" data-i18n-placeholder="mem.filter" placeholder="Filtrar endereço, rótulo ou instrução..." aria-label="Filtrar memória principal" data-i18n-aria-label="aria.memFilter">
-              </div>
-              <div class="tabela-wrap tabela-wrap--tall">
-                <table>
-                  <thead>
-                    <tr>
-                      <th data-i18n="mem.col.addr">End.</th>
-                      <th data-i18n="mem.col.label">Rótulo</th>
-                      <th data-i18n="mem.col.hex">Hex</th>
-                      <th data-i18n="mem.col.s16">S16</th>
-                      <th data-i18n="mem.col.u16">U16</th>
-                      <th data-i18n="mem.col.disasm">Desmontado</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody-mem"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Tab 5: Control Store ROM -->
-            <div id="aba-rom" class="aba-painel" role="tabpanel">
-              <div class="panel-toolbar">
-                <span class="card-sub" data-i18n="rom.title">Memória de Controle (ROM 256 × 32 bits)</span>
-                <div class="panel-toolbar-right">
-                  <span id="bp-count-rom" class="badge">0 BP(s)</span>
-                  <button id="btn-clear-bps-rom" class="btn btn-sm btn-ghost" type="button" data-i18n="editor.clearBps">Limpar BPs</button>
-                </div>
-              </div>
-              <div class="tabela-wrap tabela-wrap--tall">
-                <table>
-                  <thead>
-                    <tr>
-                      <th data-i18n="rom.col.bp">BP</th>
-                      <th data-i18n="rom.col.mpc">MPC</th>
-                      <th data-i18n="rom.col.hex">Hex</th>
-                      <th data-i18n="rom.col.micro">Microinstrução</th>
-                      <th data-i18n="rom.col.comment">Comentário</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody-rom"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Tab 6: Execution History -->
-            <div id="aba-hist" class="aba-painel" role="tabpanel">
-              <div class="panel-toolbar">
-                <input id="filter-hist" type="search" data-i18n-placeholder="hist.filter" placeholder="Filtrar ciclo, PC, microinstrução ou cache..." aria-label="Filtrar histórico" data-i18n-aria-label="aria.histFilter">
-                <div class="panel-toolbar-right">
-                  <span id="hist-count" class="badge">0</span>
-                  <button id="btn-export-csv" class="btn btn-sm" type="button" data-i18n="hist.exportCsv">Exportar CSV</button>
-                  <button id="btn-export-json" class="btn btn-sm" type="button" data-i18n="hist.exportJson">Exportar JSON</button>
-                </div>
-              </div>
-              <div class="tabela-wrap tabela-wrap--tall">
-                <table>
-                  <thead>
-                    <tr>
-                      <th data-i18n="hist.col.cycle">Ciclo</th>
-                      <th data-i18n="hist.col.mpc">MPC</th>
-                      <th data-i18n="hist.col.pc">PC</th>
-                      <th data-i18n="hist.col.ac">AC</th>
-                      <th data-i18n="hist.col.micro">Microinstrução</th>
-                      <th data-i18n="hist.col.cache">Cache</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody-hist"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="portal-hero-stats" aria-label="Resumo do portal">
+        <div class="hero-stat"><strong>3</strong><span>Ferramentas interativas isoladas</span></div>
+        <div class="hero-stat"><strong>4</strong><span>Módulos no Livro Vivo</span></div>
+        <div class="hero-stat"><strong>6 + 5</strong><span>Exercícios resolvidos e simulado</span></div>
+        <div class="hero-stat"><strong>25 + 18</strong><span>Opcodes MAC-1 e SVGs visuais</span></div>
       </div>
     </section>
 
-    <!-- ==================================================================
-         VIEW 2: STANDALONE CACHE LAB
-         ================================================================== -->
-    <section id="view-cache-lab" class="tool-view" aria-label="Laboratório de Cache L1" data-i18n-aria-label="aria.cacheLabView">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title" data-i18n="lab.title">Laboratório Independente de Cache</h2>
-            <p class="card-sub" data-i18n="lab.subtitle">Teste traces manuais de endereços (R/W) em diferentes geometrias e políticas.</p>
-          </div>
-          <div class="panel-toolbar-right">
-            <button id="btn-run-trace" class="btn btn-primary" type="button" data-i18n="lab.run">Simular Trace</button>
-            <button id="btn-flush-lab" class="btn" type="button" data-i18n="lab.flush">Limpar / Resetar</button>
-            <button id="btn-lab-compare" class="btn btn-subcycle" type="button" data-i18n="lab.compare">Comparar 6 Cenários</button>
-          </div>
+    <section class="portal-section">
+      <div class="portal-section-head">
+        <div>
+          <h2>Ferramentas interativas</h2>
+          <p>Cada bancada roda isolada, rápida e 100% client-side com exportação e links compartilháveis.</p>
         </div>
-
-        <div class="lab-grid">
-          <div class="lab-stack">
-            <label class="field" for="trace-preset">
-              <span class="field-label" data-i18n="lab.preset">Trace de exemplo</span>
-              <select id="trace-preset" class="select"></select>
-            </label>
-
-            <label class="field" for="trace-input">
-              <span class="field-label" data-i18n="lab.traceLabel">Trace de endereços (ex.: R 0x010 ou W 24)</span>
-              <textarea id="trace-input" spellcheck="false" placeholder="R 0x000&#10;R 0x001&#10;W 0x010&#10;R 0x000"></textarea>
-            </label>
-
-            <div class="cache-config-grid">
-              <label class="field" for="lab-mode">
-                <span class="field-label" data-i18n="cache.mode">Mapeamento</span>
-                <select id="lab-mode" class="select">
-                  <option value="direto" data-i18n="cache.mode.direto">Direto (1-way)</option>
-                  <option value="assoc2" data-i18n="cache.mode.assoc2">Assoc. 2-way</option>
-                  <option value="assoc4" data-i18n="cache.mode.assoc4">Assoc. 4-way</option>
-                  <option value="fa4" data-i18n="cache.mode.fa4">Total Assoc. (4)</option>
-                  <option value="fa8" data-i18n="cache.mode.fa8">Total Assoc. (8)</option>
-                </select>
-              </label>
-
-              <label class="field" for="lab-sets">
-                <span class="field-label" data-i18n="cache.sets">Conjuntos</span>
-                <select id="lab-sets" class="select">
-                  <option value="1">1</option>
-                  <option value="2">2</option>
-                  <option value="4" selected>4</option>
-                  <option value="8">8</option>
-                </select>
-              </label>
-
-              <label class="field" for="lab-block">
-                <span class="field-label" data-i18n="cache.block">Palavras / Bloco</span>
-                <select id="lab-block" class="select">
-                  <option value="1" selected>1</option>
-                  <option value="2">2</option>
-                  <option value="4">4</option>
-                  <option value="8">8</option>
-                </select>
-              </label>
-
-              <label class="field" for="lab-repl">
-                <span class="field-label" data-i18n="cache.repl">Substituição</span>
-                <select id="lab-repl" class="select">
-                  <option value="lru" selected>LRU</option>
-                  <option value="fifo">FIFO</option>
-                  <option value="random">Random</option>
-                </select>
-              </label>
-
-              <label class="field" for="lab-write">
-                <span class="field-label" data-i18n="cache.write">Escrita</span>
-                <select id="lab-write" class="select">
-                  <option value="write_through" data-i18n="cache.write.wt">Write-Through</option>
-                  <option value="write_back" data-i18n="cache.write.wb">Write-Back</option>
-                </select>
-              </label>
-
-              <label class="field" for="lab-alloc">
-                <span class="field-label" data-i18n="cache.alloc">Alocação</span>
-                <select id="lab-alloc" class="select">
-                  <option value="write_allocate" data-i18n="cache.alloc.wa">Write-Allocate</option>
-                  <option value="no_write_allocate" data-i18n="cache.alloc.nwa">No-Write-Allocate</option>
-                </select>
-              </label>
-
-              <label class="field" for="lab-penalty">
-                <span class="field-label" data-i18n="cache.penalty">Penalidade</span>
-                <select id="lab-penalty" class="select">
-                  <option value="0" data-i18n="opt.cycles.0">0 ciclos</option>
-                  <option value="2" data-i18n="opt.cycles.2">2 ciclos</option>
-                  <option value="4" data-i18n="opt.cycles.4" selected>4 ciclos</option>
-                  <option value="8" data-i18n="opt.cycles.8">8 ciclos</option>
-                  <option value="12" data-i18n="opt.cycles.12">12 ciclos</option>
-                </select>
-              </label>
-            </div>
+      </div>
+      <div class="portal-grid">
+        <a class="tool-card" href="./mic1/">
+          <div class="card-kicker-row">
+            <span class="badge badge-info">Simulador</span>
+            <span class="card-meta">23 instruções + ROM 256×32</span>
           </div>
-
-          <div class="lab-stack">
-            <div class="cache-kpis">
-              <div class="kpi-card">
-                <span class="kpi-label">Hit Rate</span>
-                <span id="lab-kpi-hit" class="kpi-value">0.0%</span>
-              </div>
-              <div class="kpi-card">
-                <span class="kpi-label" data-i18n="kpi.amat">AMAT</span>
-                <span id="lab-kpi-amat" class="kpi-value">1.00</span>
-              </div>
-              <div class="kpi-card">
-                <span class="kpi-label" data-i18n="kpi.3cs">3Cs</span>
-                <span id="lab-kpi-3cs" class="kpi-value kpi-value--sm">0/0/0</span>
-              </div>
-              <div class="kpi-card">
-                <span class="kpi-label" data-i18n="kpi.ramTraffic">RAM</span>
-                <span id="lab-kpi-ram" class="kpi-value">0</span>
-              </div>
-            </div>
-
-            <div class="cache-section-head">
-              <span class="cache-section-title">
-                <span data-i18n="lab.tableTitle">Estado Final da Cache</span>
-                <span id="lab-badge" class="badge">0.0% (0H / 0M)</span>
-              </span>
-              <span id="lab-info" class="cache-meta"></span>
-            </div>
-            <div class="tabela-wrap tabela-wrap--compact">
-              <table>
-                <thead>
-                  <tr>
-                    <th data-i18n="cache.col.set">Conj.</th>
-                    <th data-i18n="cache.col.way">Via</th>
-                    <th data-i18n="cache.col.v">V</th>
-                    <th data-i18n="cache.col.d">D</th>
-                    <th data-i18n="cache.col.tag">Tag</th>
-                    <th data-i18n="cache.col.base">Base</th>
-                    <th data-i18n="cache.col.words">Palavras</th>
-                    <th data-i18n="cache.col.meta">Meta</th>
-                  </tr>
-                </thead>
-                <tbody id="lab-tbody-lines"></tbody>
-              </table>
-            </div>
-
-            <div class="cache-section-head">
-              <span class="cache-section-title" data-i18n="lab.eventsTitle">Eventos de Acesso</span>
-            </div>
-            <div class="tabela-wrap tabela-wrap--compact">
-              <table>
-                <thead>
-                  <tr>
-                    <th data-i18n="lab.events.col.step">#</th>
-                    <th data-i18n="lab.events.col.op">Op</th>
-                    <th data-i18n="lab.events.col.addr">End.</th>
-                    <th data-i18n="lab.events.col.result">Resultado</th>
-                    <th data-i18n="lab.events.col.3c">Tipo 3C</th>
-                    <th data-i18n="lab.events.col.detail">Detalhes</th>
-                  </tr>
-                </thead>
-                <tbody id="lab-tbody-events"></tbody>
-              </table>
-            </div>
-
-            <div id="lab-compare-wrap" class="hidden">
-              <div class="cache-section-head">
-                <span class="cache-section-title" data-i18n="cache.compareTitle">Comparativo de Arquiteturas de Cache</span>
-              </div>
-              <div class="tabela-wrap tabela-wrap--compact">
-                <table>
-                  <thead>
-                    <tr>
-                      <th data-i18n="cache.cmp.config">Cenário</th>
-                      <th data-i18n="cache.cmp.hitRate">Hit Rate</th>
-                      <th data-i18n="cache.cmp.misses">Misses</th>
-                      <th data-i18n="cache.cmp.amat">AMAT</th>
-                      <th data-i18n="cache.cmp.stalls">Stalls</th>
-                      <th data-i18n="cache.cmp.cycles">Ciclos</th>
-                      <th data-i18n="cache.cmp.ram">RAM</th>
-                    </tr>
-                  </thead>
-                  <tbody id="lab-compare-tbody"></tbody>
-                </table>
-              </div>
-              <div id="lab-compare-bars" class="compare-bars"></div>
-            </div>
+          <h3>Simulador MIC-1 / MAC-1</h3>
+          <p>Execute Assembly MAC-1 com caminho de dados SVG animado, 4 subciclos do clock, breakpoints, Undo e relatório PDF.</p>
+          <span class="card-footer-link">Abrir simulador →</span>
+        </a>
+        <a class="tool-card" href="./cache-lab/">
+          <div class="card-kicker-row">
+            <span class="badge badge-info">Memória</span>
+            <span class="card-meta">AMAT · 3Cs · 6 cenários</span>
           </div>
-        </div>
+          <h3>Laboratório de Cache L1</h3>
+          <p>Teste traces R/W em mapeamento direto, 2/4 vias e totalmente associativo com LRU/FIFO/Random e WT vs. WB.</p>
+          <span class="card-footer-link">Abrir Cache Lab →</span>
+        </a>
+        <a class="tool-card" href="./converter/">
+          <div class="card-kicker-row">
+            <span class="badge badge-info">Aritmética</span>
+            <span class="card-meta">S16 / U16 · ULA · Float32</span>
+          </div>
+          <h3>Conversor 16-bit &amp; IEEE-754</h3>
+          <p>Manipule bits clicáveis, acompanhe complemento de 2 passo a passo, teste flags N/Z/C/V e decodifique IEEE-754.</p>
+          <span class="card-footer-link">Abrir conversor →</span>
+        </a>
       </div>
     </section>
 
-    <!-- ==================================================================
-         VIEW 3: 16-BIT, ALU & IEEE-754 CONVERTER
-         ================================================================== -->
-    <section id="view-converter" class="tool-view" aria-label="Conversor 16-bit e IEEE-754" data-i18n-aria-label="aria.converterView">
-      <div class="converter-grid">
-        <div class="card card-full">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title" data-i18n="conv.title">Conversor 16-bit &amp; Complemento de 2</h2>
-              <p class="card-sub" data-i18n="conv.subtitle">Representação em complemento de 2, manipulação direta de bits e operações de ULA.</p>
-            </div>
-          </div>
-
-          <div class="form-grid-4">
-            <label class="field" for="conv-dec">
-              <span class="field-label" data-i18n="conv.dec">Decimal (S16: -32768 a 32767)</span>
-              <input id="conv-dec" class="mono" type="text" value="42">
-            </label>
-            <label class="field" for="conv-u16">
-              <span class="field-label" data-i18n="conv.u16">Sem sinal (U16: 0 a 65535)</span>
-              <input id="conv-u16" class="mono" type="text" value="42">
-            </label>
-            <label class="field" for="conv-hex">
-              <span class="field-label" data-i18n="conv.hex">Hexadecimal</span>
-              <input id="conv-hex" class="mono" type="text" value="0x002A">
-            </label>
-            <label class="field" for="conv-oct">
-              <span class="field-label" data-i18n="conv.oct">Octal</span>
-              <input id="conv-oct" class="mono" type="text" value="52">
-            </label>
-          </div>
-
-          <div style="margin-top: 0.9rem;">
-            <span class="field-label" data-i18n="conv.bitsTitle" style="display:block;margin-bottom:0.35rem;">Bits (15 → 0) — clique para inverter</span>
-            <div id="conv-bits-strip" class="bits-strip"></div>
-          </div>
-
-          <div class="readout-list" style="margin-top: 0.9rem;">
-            <div class="readout-box">
-              <span data-i18n="conv.ones">Complemento de 1</span>
-              <strong id="conv-ones">1111 1111 1101 0101</strong>
-            </div>
-            <div class="readout-box">
-              <span data-i18n="conv.twos">Complemento de 2 (-x)</span>
-              <strong id="conv-twos">1111 1111 1101 0110 (-42)</strong>
-            </div>
-          </div>
-
-          <div style="margin-top: 0.75rem;">
-            <span class="field-label" data-i18n="conv.twosSteps" style="display:block;margin-bottom:0.3rem;">Passo a passo do Complemento de 2</span>
-            <div id="conv-twos-steps" class="steps-box"></div>
-          </div>
+    <section class="portal-section">
+      <div class="portal-section-head">
+        <div>
+          <h2>Livro Vivo — Trilhas Interativas</h2>
+          <p>Do bit ao sistema de cache em 4 módulos práticos com widgets reais embutidos no texto.</p>
         </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title" data-i18n="alu.title">Simulador de ULA 16-bit</h2>
+        <a class="btn btn-sm" href="./trilhas/">Ver todas as trilhas</a>
+      </div>
+      <div class="portal-grid portal-grid--4">
+        <a class="track-card" href="./trilhas/binario-complemento-de-2/">
+          <div class="card-kicker-row">
+            <span class="badge badge-info">Módulo 1</span>
+            <span class="card-meta">18 min</span>
           </div>
-
-          <div class="form-grid-3">
-            <label class="field" for="alu-a">
-              <span class="field-label" data-i18n="alu.a">Operando A (S16)</span>
-              <input id="alu-a" class="mono" type="number" value="15" min="-32768" max="65535">
-            </label>
-            <label class="field" for="alu-b">
-              <span class="field-label" data-i18n="alu.b">Operando B (S16)</span>
-              <input id="alu-b" class="mono" type="number" value="27" min="-32768" max="65535">
-            </label>
-            <label class="field" for="alu-op">
-              <span class="field-label" data-i18n="alu.op">Operação</span>
-              <select id="alu-op" class="select">
-                <option value="add">ADD (A + B)</option>
-                <option value="sub">SUB (A − B)</option>
-                <option value="and">AND (A &amp; B)</option>
-                <option value="or">OR (A | B)</option>
-                <option value="xor">XOR (A ^ B)</option>
-                <option value="not_a">NOT (~A)</option>
-                <option value="shl">SHL (A &lt;&lt; 1)</option>
-                <option value="shr_arith" data-i18n="alu.op.shrArith">SAR (A &gt;&gt; 1 aritm.)</option>
-                <option value="shr_logic" data-i18n="alu.op.shrLogic">SHR (A &gt;&gt;&gt; 1 lógico)</option>
-              </select>
-            </label>
+          <h3>Representação Binária, Complemento de 2 e Overflow em 16 bits</h3>
+          <p>Entenda como palavras de 16 bits representam inteiros com e sem sinal, domine o passo a passo do complemento de 2 e saiba diferenciar Carry de Overflow com exemplos resolvidos.</p>
+          <span class="card-footer-link">Estudar módulo →</span>
+        </a>
+        <a class="track-card" href="./trilhas/ula-ieee-754/">
+          <div class="card-kicker-row">
+            <span class="badge badge-info">Módulo 2</span>
+            <span class="card-meta">20 min</span>
           </div>
-
-          <div class="readout-list" style="margin-top: 0.9rem;">
-            <div class="readout-box">
-              <span data-i18n="alu.result">Resultado (S16 / U16)</span>
-              <strong id="alu-res-s16">42 (U16: 42)</strong>
-            </div>
-            <div class="readout-box">
-              <span data-i18n="alu.hex">Hexadecimal</span>
-              <strong id="alu-res-hex">0x002A</strong>
-            </div>
-            <div class="readout-box">
-              <span data-i18n="alu.bin">Binário</span>
-              <strong id="alu-res-bin">0000 0000 0010 1010</strong>
-            </div>
+          <h3>ULA de 16 bits, Flags (N/Z) e Ponto Flutuante IEEE-754</h3>
+          <p>Descubra o papel das quatro funções da ULA na MIC-1, o deslocador aritmético e lógico, e a anatomia completa de um float IEEE-754 de precisão simples.</p>
+          <span class="card-footer-link">Estudar módulo →</span>
+        </a>
+        <a class="track-card" href="./trilhas/microarquitetura-mic1/">
+          <div class="card-kicker-row">
+            <span class="badge badge-info">Módulo 3</span>
+            <span class="card-meta">22 min</span>
           </div>
-
-          <div style="margin-top: 0.85rem;">
-            <span class="field-label" data-i18n="alu.flags" style="display:block;margin-bottom:0.35rem;">Flags (N / Z / C / V)</span>
-            <div id="alu-flags"></div>
+          <h3>Microarquitetura MIC-1, Caminho de Dados e os 4 Subciclos</h3>
+          <p>Acompanhe o ciclo de busca-decodificação-execução na MIC-1 de Tanenbaum, entenda os 13 campos do registrador MIR e veja o programa 15 + 27 = 42 passo a passo.</p>
+          <span class="card-footer-link">Estudar módulo →</span>
+        </a>
+        <a class="track-card" href="./trilhas/memoria-cache-3cs/">
+          <div class="card-kicker-row">
+            <span class="badge badge-info">Módulo 4</span>
+            <span class="card-meta">22 min</span>
           </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title" data-i18n="ieee.title">Inspetor IEEE-754 (32-bit)</h2>
-          </div>
-
-          <div class="form-grid-2">
-            <label class="field" for="ieee-input">
-              <span class="field-label" data-i18n="ieee.value">Valor decimal</span>
-              <input id="ieee-input" class="mono" type="text" value="-12.75" placeholder="-12.75, 0.1, Infinity, NaN">
-            </label>
-            <label class="field" for="ieee-bits-input">
-              <span class="field-label" data-i18n="ieee.bits">32 bits (binário ou hex)</span>
-              <input id="ieee-bits-input" class="mono" type="text" placeholder="0xC14C0000">
-            </label>
-          </div>
-
-          <div style="margin-top: 0.85rem;">
-            <div id="ieee-bits-visual" class="bits-strip" aria-label="Visualização de sinal, expoente e mantissa IEEE-754" data-i18n-aria-label="aria.ieeeVisual"></div>
-          </div>
-
-          <div class="readout-list" style="margin-top: 0.85rem;">
-            <div class="readout-box">
-              <span data-i18n="ieee.sign">Sinal (1 bit)</span>
-              <strong id="ieee-sign">1 (-)</strong>
-            </div>
-            <div class="readout-box">
-              <span data-i18n="ieee.exp">Expoente (8 bits)</span>
-              <strong id="ieee-exp">10000010 (raw 130, E=3)</strong>
-            </div>
-            <div class="readout-box">
-              <span data-i18n="ieee.mantissa">Mantissa (23 bits)</span>
-              <strong id="ieee-mantissa">10011000000000000000000</strong>
-            </div>
-            <div class="readout-box">
-              <span data-i18n="ieee.hex">Hexadecimal</span>
-              <strong id="ieee-hex">0xC14C0000</strong>
-            </div>
-            <div class="readout-box">
-              <span data-i18n="ieee.class">Classificação</span>
-              <strong id="ieee-class">Normal</strong>
-            </div>
-          </div>
-
-          <div style="margin-top: 0.75rem;">
-            <span class="field-label" data-i18n="ieee.formula" style="display:block;margin-bottom:0.3rem;">Fórmula decodificada</span>
-            <div id="ieee-formula" class="steps-box"></div>
-          </div>
-        </div>
+          <h3>Hierarquia de Memória, Cache L1, AMAT e Modelo dos 3Cs</h3>
+          <p>Entenda localidade temporal e espacial, aprenda a dividir endereços de 12 bits em Tag/Índice/Offset, calcule o AMAT e elimine thrashing comparando mapeamento direto vs. 2-way.</p>
+          <span class="card-footer-link">Estudar módulo →</span>
+        </a>
       </div>
     </section>
 
-    <!-- Discreet Reserved Ad Slot (hidden when ads disabled via src/config.js) -->
-    <aside class="ad-slot ad-slot--hidden" id="ad-slot-mid" data-ad-label="Publicidade" aria-label="Publicidade" data-i18n-aria-label="aria.adSlot"></aside>
+    <aside class="ad-slot ad-slot--hidden" id="ad-slot-hub-mid" data-ad-slot-name="hub-mid" data-ad-label="Publicidade" aria-label="Publicidade"></aside>
 
-    <!-- SEO Educational Guide (PT + EN; active language rendered visibly) -->
-    <article class="edu-guide" id="guia-didatico">
-      <div class="edu-lang is-active" data-lang="pt">
-<div class="edu-lang__inner">
-  <header class="edu-header">
-    <h2>Guia Completo de Arquitetura MIC-1, Hierarquia de Cache L1 e Aritmética Binária</h2>
-    <p>
-      Este material de estudo reúne os fundamentos teóricos e práticos necessários para acompanhar disciplinas de
-      Organização e Arquitetura de Computadores usando o <strong>MIC-1 Web Studio</strong>. Todos os exemplos
-      abaixo podem ser reproduzidos diretamente no Simulador MIC-1, no Laboratório de Cache L1 e no Conversor
-      16-bit / IEEE-754, sem instalar programas e com execução integral no navegador.
-    </p>
-  </header>
+    <section class="portal-section">
+      <div class="portal-section-head">
+        <div>
+          <h2>Biblioteca de Artigos</h2>
+          <p>Explicações aprofundadas sobre microarquitetura, AMAT, Write-Back e IEEE-754.</p>
+        </div>
+        <a class="btn btn-sm" href="./artigos/">Explorar artigos</a>
+      </div>
+      <div class="portal-grid portal-grid--4">
+        <a class="content-card" href="./artigos/como-funciona-mic1-tanenbaum/">
+          <div class="card-kicker-row">
+            <span class="badge">Microarquitetura</span>
+            <span class="card-meta">9 min de leitura</span>
+          </div>
+          <h3>Como funciona a arquitetura MIC-1 / MAC-1 de Tanenbaum (passo a passo)</h3>
+          <p>Guia definitivo da microarquitetura MIC-1: banco de registradores, barramentos A/B/C, ciclo de 4 subciclos, decodificação de opcodes na ROM e execução completa de uma soma em MAC-1.</p>
+          <span class="card-footer-link">Ler artigo →</span>
+        </a>
+        <a class="content-card" href="./artigos/memoria-cache-amat-3cs/">
+          <div class="card-kicker-row">
+            <span class="badge">Cache L1</span>
+            <span class="card-meta">10 min de leitura</span>
+          </div>
+          <h3>Memória Cache L1, cálculo de AMAT e o modelo dos 3Cs na prática</h3>
+          <p>Domine mapeamento direto, associativo por conjuntos e totalmente associativo, calcule Tag/Índice/Offset, simule AMAT com exemplos reais e elimine misses de conflito (thrashing).</p>
+          <span class="card-footer-link">Ler artigo →</span>
+        </a>
+        <a class="content-card" href="./artigos/write-back-vs-write-through/">
+          <div class="card-kicker-row">
+            <span class="badge">Cache L1</span>
+            <span class="card-meta">8 min de leitura</span>
+          </div>
+          <h3>Write-Back vs. Write-Through e Write-Allocate vs. No-Write-Allocate</h3>
+          <p>Entenda quando usar Write-Back com dirty bit ou Write-Through, compare tráfego de RAM em laços com contas reais e saiba escolher entre Write-Allocate e No-Write-Allocate.</p>
+          <span class="card-footer-link">Ler artigo →</span>
+        </a>
+        <a class="content-card" href="./artigos/ieee-754-ponto-flutuante-explicado/">
+          <div class="card-kicker-row">
+            <span class="badge">Binário &amp; IEEE-754</span>
+            <span class="card-meta">9 min de leitura</span>
+          </div>
+          <h3>IEEE-754 explicado: sinal, expoente, mantissa e por que 0.1 + 0.2 ≠ 0.3</h3>
+          <p>Guia prático de ponto flutuante IEEE-754 de 32 bits: conversão passo a passo de -12.75 e 0.1, expoente com bias 127, bit implícito, subnormais, Infinity e NaN.</p>
+          <span class="card-footer-link">Ler artigo →</span>
+        </a>
+      </div>
+    </section>
 
-  <section class="edu-section">
-    <h3>1. A microarquitetura MIC-1 e o ciclo de 4 subciclos</h3>
-    <p>
-      A <strong>MIC-1</strong> é uma máquina didática microprogramada projetada para tornar visível a ponte entre
-      o hardware (registradores, barramentos, unidade lógica e aritmética e memória) e a linguagem de máquina
-      <strong>MAC-1</strong>. Em vez de implementar cada instrução diretamente em circuitos combinacionais fixos,
-      a unidade de controle armazena um pequeno programa interno — o <em>microprograma</em> — em uma memória ROM
-      de 256 palavras por 32 bits. Cada linha dessa ROM é uma <strong>microinstrução</strong> que especifica,
-      no mesmo ciclo de clock, quais registradores serão lidos, qual operação a ULA executará, se haverá
-      deslocamento de bits, se a memória principal será acessada e qual será o próximo endereço de controle
-      carregado no <code>MPC</code>.
-    </p>
-    <p>
-      No nível físico, um ciclo completo de microinstrução divide-se em <strong>quatro subciclos</strong> bem
-      demarcados. Ativar o botão <strong>Subciclo (F7)</strong> no simulador permite inspecionar cada transferência
-      no esquemático SVG em tempo real e consolidar a noção de temporização síncrona:
-    </p>
-    <div class="edu-cycles-grid">
-      <div class="edu-cycle-item">
-        <span class="step-tag">SUBCICLO 1</span>
-        <h4>Busca e Carga da MIR</h4>
-        <p>O endereço presente no <code>MPC</code> (Microprogram Counter) seleciona uma palavra de 32 bits na ROM de Controle e a grava no registrador <code>MIR</code> (Microinstruction Register), estabilizando os sinais de controle da instrução.</p>
+    <section class="portal-section">
+      <div class="portal-section-head">
+        <div>
+          <h2>Exercícios Resolvidos & Simulado</h2>
+          <p>Questões clássicas de prova com dicas, resolução comentada e execução direta no simulador.</p>
+        </div>
+        <a class="btn btn-sm" href="./exercicios/">Ver banco completo</a>
       </div>
-      <div class="edu-cycle-item">
-        <span class="step-tag">SUBCICLO 2</span>
-        <h4>Leitura A/B para Latches</h4>
-        <p>Os campos de 4 bits <code>A</code> e <code>B</code> da <code>MIR</code> escolhem dois registradores do banco (incluindo constantes de hardware como <code>0</code>, <code>+1</code>, <code>-1</code>, <code>AMASK</code> e <code>SMASK</code>) e retêm seus valores em <code>Latch A</code> e <code>Latch B</code>.</p>
+      <div class="portal-grid">
+        <a class="content-card" href="./exercicios/rastreio-ciclo-mic1-soma-subtracao/">
+          <div class="card-kicker-row">
+            <span class="badge badge-basic">Básico</span>
+            <span class="card-meta">MIC-1 / MAC-1</span>
+          </div>
+          <h3>Rastreio de AC, PC, MAR e MBR em Soma e Subtração MAC-1</h3>
+          <p>Acompanhe passo a passo a execução das macroinstruções LODD, ADDD, SUBD e STOD no caminho de dados MIC-1.</p>
+          <span class="card-footer-link">Ver resolução →</span>
+        </a>
+        <a class="content-card" href="./exercicios/frame-pilha-call-desp-lodl-retn/">
+          <div class="card-kicker-row">
+            <span class="badge badge-intermediate">Intermediário</span>
+            <span class="card-meta">MIC-1 / MAC-1</span>
+          </div>
+          <h3>Frame de Pilha com CALL, DESP, LODL, STOL e RETN</h3>
+          <p>Calcule a evolução de SP e os deslocamentos relativos (SP + offset) em uma sub-rotina com variável local.</p>
+          <span class="card-footer-link">Ver resolução →</span>
+        </a>
+        <a class="content-card" href="./exercicios/pshi-popi-swap-e-desvios-sinalizados/">
+          <div class="card-kicker-row">
+            <span class="badge badge-exam">Nível Prova</span>
+            <span class="card-meta">MIC-1 / MAC-1</span>
+          </div>
+          <h3>Operações Indiretas (PSHI/POPI), SWAP e Bug Clássico da Micro 56</h3>
+          <p>Analise transferência indireta via pilha, troca AC↔SP e por que POPI coloca +1 no Barramento A e SP no Barramento B.</p>
+          <span class="card-footer-link">Ver resolução →</span>
+        </a>
       </div>
-      <div class="edu-cycle-item">
-        <span class="step-tag">SUBCICLO 3</span>
-        <h4>ULA, Shifter e Memória</h4>
-        <p>O multiplexador <code>AMUX</code> escolhe entre <code>Latch A</code> e <code>MBR</code>. A <code>ULA</code> executa soma, AND, passagem de A ou inversão (<code>~A</code>), gerando as flags <code>N</code> e <code>Z</code>; o deslocador aplica shift à esquerda ou direita; acessos <code>RD</code>/<code>WR</code> consultam a I-Cache ou D-Cache.</p>
-      </div>
-      <div class="edu-cycle-item">
-        <span class="step-tag">SUBCICLO 4</span>
-        <h4>Bus C e Próximo MPC</h4>
-        <p>O resultado do deslocador retorna pelo barramento <code>BUS C</code> para gravar o registrador destino (e/ou <code>MBR</code>). Em paralelo, a lógica sequencial avalia o campo <code>COND</code> junto com as flags <code>N</code> e <code>Z</code> para comandar o <code>MMUX</code>: seguir para <code>MPC + 1</code> ou saltar para <code>ADDR</code>.</p>
-      </div>
-    </div>
-    <p>
-      Repare no papel crucial dos <strong>latches</strong> no subciclo 2: como a mesma palavra de 16 bits pode ser
-      lida no início do ciclo e reescrita no final pelo barramento C (por exemplo, em <code>pc := pc + 1;</code>),
-      os latches fotografam os valores de entrada antes que a saída da ULA altere o banco de registradores. Isso
-      evita condições de corrida e permite que uma operação completa aconteça em um único ciclo de clock principal.
-    </p>
-  </section>
+    </section>
 
-  <section class="edu-section">
-    <h3>2. Conjunto de instruções MAC-1, pseudo-instrução HALT e diretivas</h3>
-    <p>
-      Acima da microarquitetura vive a ISA <strong>MAC-1</strong>, com espaço de endereçamento de 12 bits
-      (<code>0x000</code> a <code>0xFFF</code>, isto é, 4.096 palavras de 16 bits) e pilha descendente controlada
-      pelo registrador <code>SP</code> (inicializado em <code>4096</code>). As instruções de 0x0 a 0xE reservam
-      os 4 bits mais significativos para o opcode e os 12 bits inferiores para o endereço ou constante. Já o
-      prefixo <code>1111</code> (<code>0xF</code>) expande o formato para instruções de pilha, retorno de
-      sub-rotina, troca de registradores e ajuste relativo de <code>SP</code>.
-    </p>
-    <p>
-      O montador embutido reconhece rótulos seguidos de dois-pontos (<code>LOOP:</code>), comentários iniciados
-      por ponto e vírgula (<code>;</code>), literais decimais negativos ou positivos e valores hexadecimais com
-      prefixo <code>0x</code>. Além das 23 macroinstruções clássicas, ele oferece a pseudo-instrução
-      <code>HALT</code> (codificada como <code>0xFFFF</code> para encerrar laços com segurança no simulador) e
-      quatro diretivas úteis: <code>ORG</code>, <code>EQU</code>, <code>DATA</code> e <code>.BLOCK</code>.
-    </p>
-    <div class="tabela-wrap tabela-wrap--tall">
-      <table>
-        <thead>
-          <tr>
-            <th>Mnemônico</th>
-            <th>Opcode (Binário / Hex)</th>
-            <th>Operação (RTL)</th>
-            <th>Descrição didática</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td class="mono">LODD x</td><td class="mono">0000 / 0x0xxx</td><td class="mono">AC := m[x]</td><td>Carrega em AC o valor armazenado no endereço direto x</td></tr>
-          <tr><td class="mono">STOD x</td><td class="mono">0001 / 0x1xxx</td><td class="mono">m[x] := AC</td><td>Grava o conteúdo de AC na palavra m[x]</td></tr>
-          <tr><td class="mono">ADDD x</td><td class="mono">0010 / 0x2xxx</td><td class="mono">AC := AC + m[x]</td><td>Soma o valor de m[x] ao acumulador AC</td></tr>
-          <tr><td class="mono">SUBD x</td><td class="mono">0011 / 0x3xxx</td><td class="mono">AC := AC - m[x]</td><td>Subtrai o valor de m[x] de AC (em complemento de 2)</td></tr>
-          <tr><td class="mono">JPOS x</td><td class="mono">0100 / 0x4xxx</td><td class="mono">if AC ≥ 0 then PC := x</td><td>Desvia para x quando o bit de sinal N=0</td></tr>
-          <tr><td class="mono">JZER x</td><td class="mono">0101 / 0x5xxx</td><td class="mono">if AC = 0 then PC := x</td><td>Desvia para x quando a flag Z=1</td></tr>
-          <tr><td class="mono">JUMP x</td><td class="mono">0110 / 0x6xxx</td><td class="mono">PC := x</td><td>Salto incondicional para o endereço x</td></tr>
-          <tr><td class="mono">LOCO c</td><td class="mono">0111 / 0x7xxx</td><td class="mono">AC := c</td><td>Carrega imediato não negativo c (0..4095) em AC</td></tr>
-          <tr><td class="mono">LODL x</td><td class="mono">1000 / 0x8xxx</td><td class="mono">AC := m[SP + x]</td><td>Lê variável local ou parâmetro relativo a SP</td></tr>
-          <tr><td class="mono">STOL x</td><td class="mono">1001 / 0x9xxx</td><td class="mono">m[SP + x] := AC</td><td>Escreve AC em slot relativo ao topo da pilha</td></tr>
-          <tr><td class="mono">ADDL x</td><td class="mono">1010 / 0xAxxx</td><td class="mono">AC := AC + m[SP + x]</td><td>Soma variável local m[SP + x] a AC</td></tr>
-          <tr><td class="mono">SUBL x</td><td class="mono">1011 / 0xBxxx</td><td class="mono">AC := AC - m[SP + x]</td><td>Subtrai variável local m[SP + x] de AC</td></tr>
-          <tr><td class="mono">JNEG x</td><td class="mono">1100 / 0xCxxx</td><td class="mono">if AC &lt; 0 then PC := x</td><td>Desvia para x quando AC é negativo (N=1)</td></tr>
-          <tr><td class="mono">JNZE x</td><td class="mono">1101 / 0xDxxx</td><td class="mono">if AC ≠ 0 then PC := x</td><td>Desvia para x quando AC é diferente de zero (Z=0)</td></tr>
-          <tr><td class="mono">CALL x</td><td class="mono">1110 / 0xExxx</td><td class="mono">SP := SP - 1; m[SP] := PC; PC := x</td><td>Salva endereço de retorno na pilha e chama função</td></tr>
-          <tr><td class="mono">PSHI</td><td class="mono">1111 0000 / 0xF000</td><td class="mono">SP := SP - 1; m[SP] := m[AC]</td><td>Empilha indiretamente o conteúdo apontado por AC</td></tr>
-          <tr><td class="mono">POPI</td><td class="mono">1111 0010 / 0xF200</td><td class="mono">m[AC] := m[SP]; SP := SP + 1</td><td>Desempilha indiretamente para o endereço em AC</td></tr>
-          <tr><td class="mono">PUSH</td><td class="mono">1111 0100 / 0xF400</td><td class="mono">SP := SP - 1; m[SP] := AC</td><td>Empilha diretamente o valor de AC</td></tr>
-          <tr><td class="mono">POP</td><td class="mono">1111 0110 / 0xF600</td><td class="mono">AC := m[SP]; SP := SP + 1</td><td>Remove topo da pilha e carrega em AC</td></tr>
-          <tr><td class="mono">RETN</td><td class="mono">1111 1000 / 0xF800</td><td class="mono">PC := m[SP]; SP := SP + 1</td><td>Retorna de sub-rotina restaurando PC</td></tr>
-          <tr><td class="mono">SWAP</td><td class="mono">1111 1010 / 0xFA00</td><td class="mono">AC ↔ SP</td><td>Permuta os registradores AC e SP via registrador A</td></tr>
-          <tr><td class="mono">INSP y</td><td class="mono">1111 1100 / 0xFCyy</td><td class="mono">SP := SP + y</td><td>Libera y palavras no quadro da pilha (0..255)</td></tr>
-          <tr><td class="mono">DESP y</td><td class="mono">1111 1110 / 0xFEyy</td><td class="mono">SP := SP - y</td><td>Reserva y palavras no quadro da pilha (0..255)</td></tr>
-          <tr><td class="mono">HALT</td><td class="mono">Pseudo / 0xFFFF</td><td class="mono">stop</td><td>Para o relógio no simulador educacional</td></tr>
-          <tr><td class="mono">ORG addr</td><td class="mono">Diretiva</td><td class="mono">—</td><td>Posiciona o contador de montagem no endereço addr</td></tr>
-          <tr><td class="mono">NOME EQU val</td><td class="mono">Diretiva</td><td class="mono">—</td><td>Define constante simbólica para legibilidade</td></tr>
-          <tr><td class="mono">DATA val</td><td class="mono">Diretiva</td><td class="mono">—</td><td>Inicializa uma palavra de 16 bits com o valor val</td></tr>
-          <tr><td class="mono">.BLOCK n</td><td class="mono">Diretiva</td><td class="mono">—</td><td>Aloca n palavras consecutivas preenchidas com zero</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      Uma dica prática ao depurar sub-rotinas recursivas na MAC-1 é observar o par <code>SP</code> e
-      <code>AC</code> na aba <strong>Registradores</strong> e posicionar breakpoints clicando nos endereços da
-      Listagem Montada ou da ROM. Cada chamada <code>CALL</code> decrementa <code>SP</code> e armazena o retorno;
-      se o programa esquecer um <code>INSP</code> após <code>DESP</code>, o endereço lido por <code>RETN</code>
-      apontará para um dado incorreto e desviará o fluxo de execução.
-    </p>
-  </section>
-
-  <section class="edu-section">
-    <h3>3. Hierarquia de memória, políticas de cache L1 e classificação dos 3Cs</h3>
-    <p>
-      Processadores modernos e o modelo estendido deste estúdio separam o acesso em cache de instruções
-      (<strong>I-Cache</strong>) e cache de dados (<strong>D-Cache</strong>) — arquitetura Harvard no nível L1 —
-      antes de recorrer à RAM principal. Essa divisão elimina conflitos estruturais quando a CPU busca a próxima
-      instrução ao mesmo tempo em que lê ou escreve variáveis.
-    </p>
-    <p>
-      A métrica central para avaliar o desempenho é o <strong>AMAT</strong> (<em>Average Memory Access Time</em>):
-      <code>AMAT = Hit Time + Miss Rate × Miss Penalty</code>. Se o acerto leva 1 ciclo, a penalidade de falha é
-      de 4 ciclos e a taxa de miss é 25%, o tempo médio cai de 5 para 2 ciclos por acesso em relação à RAM sem
-      cache. O ganho real nasce de dois princípios: <strong>localidade temporal</strong> (um endereço lido agora
-      tende a ser lido novamente em breve, como instruções em loops) e <strong>localidade espacial</strong>
-      (endereços contíguos tendem a ser acessados em sequência, como vetores e blocos de código — motivo pelo qual
-      blocos de 2, 4 ou 8 palavras frequentemente elevam a taxa de hit).
-    </p>
-    <div class="edu-two-col">
+    <section class="ref-banner">
       <div>
-        <h4>Mapeamento e substituição</h4>
-        <ul>
-          <li><strong>Mapeamento Direto (1-way):</strong> cada endereço pertence a um único conjunto determinado por <code>(endereço / tamanho_bloco) mod num_conjuntos</code>. Comparação rápida e hardware mínimo, mas vulnerável a <em>thrashing</em> quando dois endereços frequentes colidem no mesmo índice.</li>
-          <li><strong>Associativo por Conjuntos (2-way / 4-way):</strong> divide a cache em conjuntos com múltiplas vias. Ao encher um conjunto, a vítima é escolhida por <strong>LRU</strong> (menos recentemente usada), <strong>FIFO</strong> (mais antiga carregada) ou <strong>Random</strong>.</li>
-          <li><strong>Totalmente Associativo (4 ou 8 linhas):</strong> um único conjunto comporta qualquer bloco da RAM. Não existem misses de conflito, apenas compulsórios e de capacidade, embora exija comparar todas as tags em paralelo.</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Escrita e diagnóstico dos 3Cs</h4>
-        <ul>
-          <li><strong>Write-Through vs. Write-Back:</strong> em <em>Write-Through</em>, toda gravação também atualiza a RAM imediatamente, mantendo coerência simples ao custo de mais tráfego de escrita. Em <em>Write-Back</em>, a linha é marcada com o bit sujo (<code>D=1</code>) e só é descarregada na RAM na evicção ou em um <em>Flush</em>.</li>
-          <li><strong>Write-Allocate vs. No-Write-Allocate:</strong> controla se uma falha de escrita carrega o bloco inteiro na cache antes de atualizar a palavra (comum com Write-Back) ou escreve diretamente na RAM sem alocar linha (comum com Write-Through).</li>
-          <li><strong>Modelo dos 3Cs:</strong> todo miss pertence a uma categoria: <em>Compulsório</em> (primeiro acesso histórico ao bloco), <em>Capacidade</em> (o conjunto ativo de blocos excede a capacidade total da cache) ou <em>Conflito</em> (o bloco foi expulso por colisão de índice mesmo havendo espaço em outros conjuntos).</li>
-        </ul>
-      </div>
-    </div>
-    <p>
-      Experimente abrir o <a href="./cache-lab/">Laboratório de Cache L1</a>, selecionar um trace com acesso
-      alternado a múltiplos blocos do mesmo índice e clicar em <strong>Comparar 6 Cenários</strong>. Em poucos
-      segundos você visualiza lado a lado a queda de misses, a redução de AMAT e a economia de palavras trafegadas
-      na RAM quando se troca mapeamento direto por 2-way ou Write-Through por Write-Back.
-    </p>
-  </section>
-
-  <section class="edu-section">
-    <h3>4. Complemento de 2 (16 bits), flags da ULA e ponto flutuante IEEE-754</h3>
-    <div class="edu-two-col">
-      <div>
-        <h4>Aritmética inteira em 16 bits</h4>
+        <h2>Referência Técnica MAC-1 & Glossário Visual</h2>
         <p>
-          Uma palavra de 16 bits armazena 65.536 padrões distintos: de <code>0</code> a <code>65535</code> sem sinal
-          (<code>U16</code>), ou de <code>-32768</code> a <code>+32767</code> em <strong>complemento de 2</strong>
-          (<code>S16</code>). O bit 15 funciona como sinal negativo de peso <code>-32768</code>. Para obter o oposto
-          <code>-x</code>, inverte-se cada bit (complemento de 1) e soma-se <code>1</code>. Como resultado, a soma
-          binária produz automaticamente o resultado correto para positivos e negativos e existe apenas uma
-          codificação para o zero (<code>0x0000</code>).
-        </p>
-        <p>
-          Na mini-ULA do <a href="./converter/">Conversor 16-bit</a>, quatro flags acompanham cada operação:
-          <code>N</code> (negativo, bit 15 = 1), <code>Z</code> (zero), <code>C</code> (<em>carry out</em> sem sinal)
-          e <code>V</code> (<em>overflow</em> com sinal, quando somar dois números de mesmo sinal gera resultado de
-          sinal oposto — como <code>32767 + 1 = -32768</code>).
+          Pesquise rapidamente as 23 instruções MAC-1 e diretivas com botão de teste no simulador, além de 18 conceitos ilustrados com diagramas SVG.
         </p>
       </div>
-      <div>
-        <h4>IEEE-754 Precisão Simples (32 bits)</h4>
-        <p>
-          Para números reais com grande faixa dinâmica, o padrão <strong>IEEE-754</strong> de 32 bits separa o valor
-          em <strong>1 bit de sinal</strong> (<code>S</code>), <strong>8 bits de expoente com viés 127</strong>
-          (<code>exp</code>) e <strong>23 bits de fração/mantissa</strong> (<code>F</code>). Para números
-          normalizados (<code>0 &lt; exp &lt; 255</code>), existe um bit <code>1</code> implícito à esquerda da
-          vírgula binária: <code>(-1)^S × (1 + F) × 2^(exp - 127)</code>.
-        </p>
-        <p>
-          Por exemplo, <code>-12.75</code> escreve-se como <code>-1100.11₂ = -1.10011₂ × 2³</code>: logo
-          <code>S = 1</code>, <code>exp = 127 + 3 = 130 (10000010₂)</code> e <code>F = 10011000...0₂</code>,
-          resultando em <code>0xC14C0000</code>. Valores especiais cobrem zero com sinal (<code>±0</code>),
-          subnormais (<code>exp = 0, F ≠ 0</code>), infinitos (<code>exp = 255, F = 0</code>) e <code>NaN</code>
-          (<code>exp = 255, F ≠ 0</code>).
-        </p>
-      </div>
-    </div>
-    <div class="edu-callout">
-      <strong>Experimento rápido:</strong> digite <code>0.1</code> no Inspetor IEEE-754 e observe a mantissa
-      periódica truncada em 23 bits. Esse é o motivo exato pelo qual frações decimais simples como <code>0.1 + 0.2</code>
-      apresentam pequenos desvios de arredondamento em linguagens que usam ponto flutuante binário.
-    </div>
-  </section>
-
-  <section class="edu-section">
-    <h3>5. Perguntas frequentes</h3>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary>Qual é a diferença entre microinstrução e macroinstrução na arquitetura MIC-1?</summary>
-        <p>Uma macroinstrução é um comando em Assembly MAC-1 (como ADDD X, SUBD Y ou CALL FN). Cada macroinstrução é executada por uma sequência de microinstruções de 32 bits armazenadas na ROM de controle, que acionam diretamente os barramentos A/B/C, o AMUX, a ULA, o deslocador e a hierarquia de memória.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Como o simulador calcula o CPI efetivo quando ocorrem misses na cache L1?</summary>
-        <p>O CPI base conta apenas as microinstruções executadas por macroinstrução. Quando uma busca na I-Cache ou acesso na D-Cache sofre miss, o simulador adiciona ciclos de stall iguais à penalidade configurada (por exemplo, 4 ou 8 ciclos) para trazer o bloco da RAM, elevando o CPI efetivo proporcionalmente à taxa de falha.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Como reduzir misses de conflito mantendo a mesma capacidade total de cache?</summary>
-        <p>Aumente a associatividade do mapeamento — por exemplo, passando de mapeamento direto (4 conjuntos × 1 via) para associativo por conjuntos 2-way (2 conjuntos × 2 vias) ou totalmente associativo (1 conjunto × 4 vias). No Lab de Cache, use Comparar 6 Cenários para medir o impacto em AMAT e tráfego de RAM.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Quando a política Write-Back supera a política Write-Through?</summary>
-        <p>Write-Back tende a gerar menos tráfego na RAM quando o programa escreve repetidamente nos mesmos endereços (contadores de loop, acumuladores ou variáveis locais na pilha), pois as modificações ficam retidas na linha suja (D=1) até a evicção ou um flush explícito.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Meus programas Assembly MAC-1 ou traces de cache são enviados para algum servidor?</summary>
-        <p>Não. O MIC-1 Web Studio funciona 100% client-side no navegador via JavaScript ES Modules. Preferências e código permanecem no seu localStorage, e o botão Compartilhar grava o programa apenas no fragmento (#) da URL, que não é enviado em requisições HTTP.</p>
-      </details>
-    </div>
-  </section>
-</div>
-</div>
-      <div class="edu-lang" data-lang="en">
-<div class="edu-lang__inner">
-  <header class="edu-header">
-    <h2>Complete Study Guide: MIC-1 Architecture, L1 Cache Hierarchy &amp; Binary Arithmetic</h2>
-    <p>
-      A practical reference companion for Computer Organization and Architecture courses using
-      <strong>MIC-1 Web Studio</strong>. Every concept below maps directly to interactive controls inside the
-      MIC-1 Simulator, the standalone L1 Cache Lab, and the 16-bit / IEEE-754 Converter—running entirely inside
-      your browser with zero installation.
-    </p>
-  </header>
-
-  <section class="edu-section">
-    <h3>1. The MIC-1 microarchitecture and the 4-subcycle clock</h3>
-    <p>
-      <strong>MIC-1</strong> is a classic educational microprogrammed CPU designed to bridge physical hardware
-      (registers, buses, ALU, shifter, and memory) with the <strong>MAC-1</strong> instruction set architecture.
-      Instead of hardwiring every macroinstruction into fixed combinational logic, the control unit stores an
-      internal <em>microprogram</em> inside a 256×32-bit ROM. Each 32-bit word is a
-      <strong>microinstruction</strong> that coordinates bus selection, ALU computation, shifting, memory reads
-      or writes, and next-address sequencing in a single master clock cycle.
-    </p>
-    <p>
-      Physically, every microinstruction executes across <strong>four distinct subcycles</strong>. Use the
-      <strong>Subcycle (F7)</strong> button to step through each phase on the SVG schematic and observe how
-      synchronous register transfers prevent data races:
-    </p>
-    <div class="edu-cycles-grid">
-      <div class="edu-cycle-item">
-        <span class="step-tag">SUBCYCLE 1</span>
-        <h4>Fetch &amp; Load MIR</h4>
-        <p>The control store address in <code>MPC</code> (Microprogram Counter) indexes the 256×32 ROM and latches the active 32-bit microinstruction into <code>MIR</code>, asserting all control lines for the cycle.</p>
-      </div>
-      <div class="edu-cycle-item">
-        <span class="step-tag">SUBCYCLE 2</span>
-        <h4>Read A/B into Latches</h4>
-        <p>The 4-bit <code>A</code> and <code>B</code> fields of <code>MIR</code> drive two registers—including hardwired constants <code>0</code>, <code>+1</code>, <code>-1</code>, <code>AMASK</code>, and <code>SMASK</code>—onto Buses A and B, capturing them inside <code>Latch A</code> and <code>Latch B</code>.</p>
-      </div>
-      <div class="edu-cycle-item">
-        <span class="step-tag">SUBCYCLE 3</span>
-        <h4>ALU, Shifter &amp; Memory</h4>
-        <p><code>AMUX</code> selects either <code>Latch A</code> or <code>MBR</code>. The <code>ALU</code> computes addition, bitwise AND, pass A, or bitwise NOT (<code>~A</code>) and updates <code>N</code>/<code>Z</code> flags; the shifter performs optional shifts while <code>RD</code>/<code>WR</code> access I-Cache or D-Cache.</p>
-      </div>
-      <div class="edu-cycle-item">
-        <span class="step-tag">SUBCYCLE 4</span>
-        <h4>Bus C Write &amp; Next MPC</h4>
-        <p>The shifter result travels back over <code>BUS C</code> to update the destination register (and/or <code>MBR</code>). Meanwhile, sequencing logic tests <code>COND</code> against <code>N</code> and <code>Z</code> so <code>MMUX</code> selects either <code>MPC + 1</code> or the branch target <code>ADDR</code>.</p>
-      </div>
-    </div>
-    <p>
-      Input latches are essential whenever a register is both read and updated in the same cycle (such as
-      <code>pc := pc + 1;</code>). Because <code>Latch A</code> and <code>Latch B</code> freeze the operand values
-      during subcycle 2, the new result arriving on Bus C during subcycle 4 cannot corrupt the current ALU inputs.
-    </p>
-  </section>
-
-  <section class="edu-section">
-    <h3>2. MAC-1 instruction set reference, HALT pseudo-instruction, and directives</h3>
-    <p>
-      Sitting atop MIC-1 is the <strong>MAC-1</strong> macroarchitecture, offering a 12-bit word-addressed space
-      (<code>0x000</code> to <code>0xFFF</code>, or 4,096 words of 16 bits) and a downward-growing stack pointed
-      to by <code>SP</code> (initialized to <code>4096</code>). Opcodes <code>0x0</code> through <code>0xE</code>
-      use the upper 4 bits for the operation and the lower 12 bits for an address or constant; prefix
-      <code>1111</code> (<code>0xF</code>) expands into stack, subroutine return, register swap, and SP adjustment
-      instructions.
-    </p>
-    <p>
-      The built-in assembler accepts colon-terminated labels (<code>LOOP:</code>), semicolon comments
-      (<code>;</code>), signed decimal or hexadecimal literals (<code>0x</code>), all 23 standard MAC-1
-      instructions, the educational <code>HALT</code> pseudo-instruction (<code>0xFFFF</code>), and directives
-      <code>ORG</code>, <code>EQU</code>, <code>DATA</code>, and <code>.BLOCK</code>.
-    </p>
-    <div class="tabela-wrap tabela-wrap--tall">
-      <table>
-        <thead>
-          <tr>
-            <th>Mnemonic</th>
-            <th>Opcode (Binary / Hex)</th>
-            <th>Operation (RTL)</th>
-            <th>Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td class="mono">LODD x</td><td class="mono">0000 / 0x0xxx</td><td class="mono">AC := m[x]</td><td>Load word at direct memory address x into AC</td></tr>
-          <tr><td class="mono">STOD x</td><td class="mono">0001 / 0x1xxx</td><td class="mono">m[x] := AC</td><td>Store AC into direct memory address x</td></tr>
-          <tr><td class="mono">ADDD x</td><td class="mono">0010 / 0x2xxx</td><td class="mono">AC := AC + m[x]</td><td>Add memory word m[x] to accumulator AC</td></tr>
-          <tr><td class="mono">SUBD x</td><td class="mono">0011 / 0x3xxx</td><td class="mono">AC := AC - m[x]</td><td>Subtract memory word m[x] from AC</td></tr>
-          <tr><td class="mono">JPOS x</td><td class="mono">0100 / 0x4xxx</td><td class="mono">if AC ≥ 0 then PC := x</td><td>Jump to x if AC is zero or positive (N=0)</td></tr>
-          <tr><td class="mono">JZER x</td><td class="mono">0101 / 0x5xxx</td><td class="mono">if AC = 0 then PC := x</td><td>Jump to x if AC equals zero (Z=1)</td></tr>
-          <tr><td class="mono">JUMP x</td><td class="mono">0110 / 0x6xxx</td><td class="mono">PC := x</td><td>Unconditional branch to address x</td></tr>
-          <tr><td class="mono">LOCO c</td><td class="mono">0111 / 0x7xxx</td><td class="mono">AC := c</td><td>Load 12-bit unsigned constant c (0..4095) into AC</td></tr>
-          <tr><td class="mono">LODL x</td><td class="mono">1000 / 0x8xxx</td><td class="mono">AC := m[SP + x]</td><td>Load local variable relative to stack pointer SP</td></tr>
-          <tr><td class="mono">STOL x</td><td class="mono">1001 / 0x9xxx</td><td class="mono">m[SP + x] := AC</td><td>Store AC into stack frame slot at SP + x</td></tr>
-          <tr><td class="mono">ADDL x</td><td class="mono">1010 / 0xAxxx</td><td class="mono">AC := AC + m[SP + x]</td><td>Add local stack slot m[SP + x] to AC</td></tr>
-          <tr><td class="mono">SUBL x</td><td class="mono">1011 / 0xBxxx</td><td class="mono">AC := AC - m[SP + x]</td><td>Subtract local stack slot m[SP + x] from AC</td></tr>
-          <tr><td class="mono">JNEG x</td><td class="mono">1100 / 0xCxxx</td><td class="mono">if AC &lt; 0 then PC := x</td><td>Jump to x if AC is negative (N=1)</td></tr>
-          <tr><td class="mono">JNZE x</td><td class="mono">1101 / 0xDxxx</td><td class="mono">if AC ≠ 0 then PC := x</td><td>Jump to x if AC is non-zero (Z=0)</td></tr>
-          <tr><td class="mono">CALL x</td><td class="mono">1110 / 0xExxx</td><td class="mono">SP := SP - 1; m[SP] := PC; PC := x</td><td>Push return PC onto stack and call subroutine x</td></tr>
-          <tr><td class="mono">PSHI</td><td class="mono">1111 0000 / 0xF000</td><td class="mono">SP := SP - 1; m[SP] := m[AC]</td><td>Indirectly push memory word pointed to by AC</td></tr>
-          <tr><td class="mono">POPI</td><td class="mono">1111 0010 / 0xF200</td><td class="mono">m[AC] := m[SP]; SP := SP + 1</td><td>Indirectly pop top of stack into m[AC]</td></tr>
-          <tr><td class="mono">PUSH</td><td class="mono">1111 0100 / 0xF400</td><td class="mono">SP := SP - 1; m[SP] := AC</td><td>Push accumulator AC onto the stack</td></tr>
-          <tr><td class="mono">POP</td><td class="mono">1111 0110 / 0xF600</td><td class="mono">AC := m[SP]; SP := SP + 1</td><td>Pop top of stack into accumulator AC</td></tr>
-          <tr><td class="mono">RETN</td><td class="mono">1111 1000 / 0xF800</td><td class="mono">PC := m[SP]; SP := SP + 1</td><td>Return from subroutine by popping PC</td></tr>
-          <tr><td class="mono">SWAP</td><td class="mono">1111 1010 / 0xFA00</td><td class="mono">AC ↔ SP</td><td>Exchange contents of AC and SP via scratch register A</td></tr>
-          <tr><td class="mono">INSP y</td><td class="mono">1111 1100 / 0xFCyy</td><td class="mono">SP := SP + y</td><td>Increment SP by 8-bit constant y (0..255)</td></tr>
-          <tr><td class="mono">DESP y</td><td class="mono">1111 1110 / 0xFEyy</td><td class="mono">SP := SP - y</td><td>Decrement SP by 8-bit constant y (0..255)</td></tr>
-          <tr><td class="mono">HALT</td><td class="mono">Pseudo / 0xFFFF</td><td class="mono">stop</td><td>Halt execution cleanly in the simulator</td></tr>
-          <tr><td class="mono">ORG addr</td><td class="mono">Directive</td><td class="mono">—</td><td>Set current assembly origin address</td></tr>
-          <tr><td class="mono">NAME EQU val</td><td class="mono">Directive</td><td class="mono">—</td><td>Declare a symbolic constant</td></tr>
-          <tr><td class="mono">DATA val</td><td class="mono">Directive</td><td class="mono">—</td><td>Emit an initialized 16-bit word</td></tr>
-          <tr><td class="mono">.BLOCK n</td><td class="mono">Directive</td><td class="mono">—</td><td>Reserve n consecutive zero-initialized words</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="edu-section">
-    <h3>3. Memory hierarchy, L1 cache policies, and the 3C miss model</h3>
-    <p>
-      MIC-1 Web Studio models split Level-1 caches—an instruction cache (<strong>I-Cache</strong>) and a data
-      cache (<strong>D-Cache</strong>)—sitting between the CPU and main RAM. This Harvard L1 organization avoids
-      structural hazards during simultaneous instruction fetches and data accesses.
-    </p>
-    <p>
-      Performance is summarized by <strong>AMAT</strong> (<em>Average Memory Access Time</em>):
-      <code>AMAT = Hit Time + Miss Rate × Miss Penalty</code>. Caches pay off by exploiting
-      <strong>temporal locality</strong> (reusing recently touched addresses such as loop bodies) and
-      <strong>spatial locality</strong> (loading neighboring words inside the same block—2, 4, or 8 words per
-      line—so sequential array scans turn misses into fast hits).
-    </p>
-    <div class="edu-two-col">
-      <div>
-        <h4>Mapping &amp; replacement</h4>
-        <ul>
-          <li><strong>Direct-Mapped (1-way):</strong> every block maps to one fixed index given by <code>(address / block_size) mod num_sets</code>. Simple and fast, but prone to conflict thrashing when active addresses share the same index.</li>
-          <li><strong>Set-Associative (2-way / 4-way):</strong> groups lines into sets with multiple ways. Victims are selected using <strong>LRU</strong> (least recently used), <strong>FIFO</strong> (oldest loaded), or <strong>Random</strong>.</li>
-          <li><strong>Fully Associative (4 or 8 lines):</strong> places any memory block in any line, eliminating conflict misses entirely while requiring parallel tag comparison.</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Write policies &amp; 3C classification</h4>
-        <ul>
-          <li><strong>Write-Through vs. Write-Back:</strong> <em>Write-Through</em> mirrors every write to RAM immediately for simple consistency; <em>Write-Back</em> sets a dirty bit (<code>D=1</code>) and defers RAM writes until eviction or flush, cutting write bandwidth.</li>
-          <li><strong>Write-Allocate vs. No-Write-Allocate:</strong> decides whether a write miss loads the block into the cache first (commonly paired with Write-Back) or writes straight to RAM without caching it.</li>
-          <li><strong>3C Misses:</strong> every miss is classified as <em>Compulsory</em> (cold first access), <em>Capacity</em> (working set exceeds total cache size), or <em>Conflict</em> (evicted by index collision despite spare capacity elsewhere).</li>
-        </ul>
-      </div>
-    </div>
-    <p>
-      Try opening the <a href="./en/cache-lab/">Standalone Cache Lab</a>, picking a conflicting address trace,
-      and clicking <strong>Compare 6 Scenarios</strong> to contrast direct-mapped vs. associative geometries and
-      Write-Through vs. Write-Back RAM traffic side by side.
-    </p>
-  </section>
-
-  <section class="edu-section">
-    <h3>4. Two's complement (16-bit), ALU flags, and IEEE-754 floats (32-bit)</h3>
-    <div class="edu-two-col">
-      <div>
-        <h4>16-bit integer representation</h4>
-        <p>
-          A 16-bit word spans 65,536 bit patterns: <code>0..65535</code> unsigned (<code>U16</code>) or
-          <code>-32768..+32767</code> signed using <strong>two's complement</strong> (<code>S16</code>). Bit 15
-          carries weight <code>-32768</code>. Negating any value <code>x</code> flips every bit (one's complement)
-          and adds <code>1</code>, giving a unique zero (<code>0x0000</code>) and letting one adder handle signed
-          and unsigned arithmetic uniformly.
-        </p>
-        <p>
-          Inside the <a href="./en/converter/">16-bit Converter</a>, the mini-ALU reports four flags:
-          <code>N</code> (negative), <code>Z</code> (zero), <code>C</code> (unsigned carry out), and <code>V</code>
-          (signed overflow, such as <code>32767 + 1 = -32768</code>).
-        </p>
-      </div>
-      <div>
-        <h4>IEEE-754 Single Precision (32-bit)</h4>
-        <p>
-          Floating-point values split 32 bits into <strong>1 sign bit</strong> (<code>S</code>),
-          <strong>8 biased exponent bits</strong> (<code>bias = 127</code>), and <strong>23 fraction bits</strong>
-          (<code>F</code>). Normalized numbers (<code>0 &lt; exp &lt; 255</code>) carry an implicit leading
-          <code>1</code>: <code>(-1)^S × (1 + F) × 2^(exp - 127)</code>.
-        </p>
-        <p>
-          For instance, <code>-12.75 = -1.10011₂ × 2³</code> encodes as <code>S = 1</code>,
-          <code>exp = 130 (10000010₂)</code>, and <code>F = 10011000...0₂</code>, giving <code>0xC14C0000</code>.
-          Special bit patterns encode signed zero (<code>±0</code>), subnormals (<code>exp = 0</code>), infinities
-          (<code>exp = 255, F = 0</code>), and <code>NaN</code> (<code>exp = 255, F ≠ 0</code>).
-        </p>
-      </div>
-    </div>
-    <div class="edu-callout">
-      <strong>Try this:</strong> enter <code>0.1</code> in the IEEE-754 Inspector to observe the repeating binary
-      mantissa rounded to 23 bits—that explains why <code>0.1 + 0.2</code> shows slight rounding error in binary
-      floating-point arithmetic.
-    </div>
-  </section>
-
-  <section class="edu-section">
-    <h3>5. Frequently asked questions</h3>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary>What is the difference between a microinstruction and a macroinstruction in MIC-1?</summary>
-        <p>A macroinstruction is a MAC-1 Assembly command (such as ADDD X, SUBD Y, or CALL FN). Each macroinstruction is implemented by a sequence of 32-bit microinstructions stored in the control store ROM, which directly drive the A/B/C buses, AMUX, ALU, shifter, and memory hierarchy.</p>
-      </details>
-      <details class="faq-item">
-        <summary>How does cache miss penalty affect effective CPI in the simulator?</summary>
-        <p>Base CPI measures only microinstructions executed per completed macroinstruction. Whenever an I-Cache fetch or D-Cache access misses, the simulator adds stall cycles equal to the configured miss penalty (for example, 4 or 8 cycles) to transfer the block from RAM, increasing effective CPI accordingly.</p>
-      </details>
-      <details class="faq-item">
-        <summary>How can conflict misses be eliminated without enlarging the L1 cache?</summary>
-        <p>By increasing set associativity—for instance, moving from direct-mapped (4 sets × 1 way) to 2-way set-associative (2 sets × 2 ways) or fully associative (1 set × 4 ways). In Cache Lab, run Compare 6 Scenarios on an alternating trace to inspect the drop in conflict misses and AMAT.</p>
-      </details>
-      <details class="faq-item">
-        <summary>When does Write-Back outperform Write-Through?</summary>
-        <p>Write-Back cuts RAM traffic whenever code repeatedly updates the same addresses—such as loop counters, accumulators, or local stack variables—because writes accumulate in the dirty cache line (D=1) and reach RAM only on eviction or an explicit flush.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Are my MAC-1 Assembly programs or cache traces uploaded to a server?</summary>
-        <p>No. MIC-1 Web Studio runs 100% client-side in your browser using vanilla JavaScript ES Modules. Preferences and code stay in localStorage, and the Share button encodes code strictly in the URL hash fragment (#), which is never transmitted to HTTP servers.</p>
-      </details>
-    </div>
-  </section>
-</div>
-</div>
-    </article>
+      <a class="btn btn-primary btn-lg" href="./referencia/">Abrir Referência →</a>
+    </section>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
-    <div class="footer-inner">
+    <div class="footer-grid">
       <div class="footer-notes">
-        <p data-i18n="footer.independent">Projeto educacional independente — não afiliado a Andrew S. Tanenbaum ou Pearson Education.</p>
-        <p data-i18n="footer.clientSide">100% client-side — seus programas ficam apenas no seu navegador.</p>
-        <nav class="footer-tools-links" aria-label="Páginas das ferramentas">
-          <a href="./">MIC-1 (PT)</a>
-          <a href="./cache-lab/">Cache Lab (PT)</a>
-          <a href="./converter/">Conversor (PT)</a>
-          <a href="./en/">MIC-1 (EN)</a>
-          <a href="./en/cache-lab/">Cache Lab (EN)</a>
-          <a href="./en/converter/">Converter (EN)</a>
-        </nav>
+        <strong>MIC-1 Web Studio</strong>
+        <p>Projeto educacional independente — não afiliado a Andrew S. Tanenbaum ou Pearson Education.</p>
+        <p>100% client-side — seus programas ficam apenas no seu navegador.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · Licença MIT</p>
       </div>
-      <nav class="footer-links" aria-label="Links institucionais" data-i18n-aria-label="aria.footerLinks">
-        <a href="./about.html" data-i18n="footer.about">Sobre</a>
-        <a href="./privacy.html" data-i18n="footer.privacy">Privacidade</a>
-        <a href="./terms.html" data-i18n="footer.terms">Termos</a>
-        <a href="./en/" hreflang="en">English</a>
-        <a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a>
-      </nav>
+      <div class="footer-col">
+        <h3>Ferramentas</h3>
+        <ul>
+          <li><a href="./mic1/">Simulador MIC-1</a></li>
+          <li><a href="./cache-lab/">Lab de Cache</a></li>
+          <li><a href="./converter/">Conversor 16-bit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Estudo</h3>
+        <ul>
+          <li><a href="./trilhas/">Trilhas</a></li>
+          <li><a href="./artigos/">Artigos</a></li>
+          <li><a href="./exercicios/">Exercícios</a></li>
+          <li><a href="./referencia/">Referência</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="./about.html">Sobre</a></li>
+          <li><a href="./privacy.html">Privacidade</a></li>
+          <li><a href="./terms.html">Termos</a></li>
+          <li><a href="./en/" hreflang="en">English</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
     </div>
   </footer>
-
-  <!-- Empty hidden consent banner container (populated by initConsentBanner() when ads require consent) -->
-  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Preferências de cookies" data-i18n-aria-label="consent.aria"></div>
-
-  <script type="module" src="./src/main.js"></script>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Preferências de privacidade e cookies"></div>
+  <script type="module" src="./src/portal.js"></script>
 </body>
 </html>

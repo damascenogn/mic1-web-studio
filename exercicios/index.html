@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>Banco de Exercícios Resolvidos &amp; Simulado Rápido | MIC-1 Web Studio</title>
+  <meta name="description" content="6 exercícios resolvidos passo a passo (básico, intermediário e nível prova) com botão para abrir no simulador MIC-1, mais simulado rápido de 5 questões.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/exercicios/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/exercicios/">
+  <meta property="og:title" content="Banco de Exercícios Resolvidos &amp; Simulado Rápido | MIC-1 Web Studio">
+  <meta property="og:description" content="6 exercícios resolvidos passo a passo (básico, intermediário e nível prova) com botão para abrir no simulador MIC-1, mais simulado rápido de 5 questões.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Banco de Exercícios Resolvidos &amp; Simulado Rápido | MIC-1 Web Studio">
+  <meta name="twitter:description" content="6 exercícios resolvidos passo a passo (básico, intermediário e nível prova) com botão para abrir no simulador MIC-1, mais simulado rápido de 5 questões.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://damascenogn.github.io/mic1-web-studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Exercícios",
+          "item": "https://damascenogn.github.io/mic1-web-studio/exercicios/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="pt" data-base-path="../">
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Arquitetura de Computadores</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Navegação principal do portal">
+        <a href="../" class="portal-nav-link">Início</a>
+        <div class="portal-nav-group">
+          <a href="../mic1/" class="portal-nav-link">Ferramentas</a>
+          <div class="portal-nav-dropdown">
+            <a href="../mic1/">Simulador MIC-1</a>
+            <a href="../cache-lab/">Lab de Cache</a>
+            <a href="../converter/">Conversor 16-bit</a>
+          </div>
+        </div>
+        <a href="../trilhas/" class="portal-nav-link">Trilhas</a>
+        <a href="../artigos/" class="portal-nav-link">Artigos</a>
+        <a href="../exercicios/" class="portal-nav-link is-active" aria-current="page">Exercícios</a>
+        <a href="../referencia/" class="portal-nav-link">Referência</a>
+        <a href="../about.html" class="portal-nav-link">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../en/exercises/" hreflang="en" title="Switch to English version">EN</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Alguns mini-widgets interativos e filtros exigem JavaScript habilitado. Todo o conteúdo editorial, artigos, resoluções e referência MAC-1 continua acessível sem JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell editorial-shell--wide">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Início</a><span aria-hidden="true">/</span> <span aria-current="page">Exercícios</span></nav>
+    <header class="article-head" style="border-bottom:0;padding-bottom:0">
+      <h1>Banco de Exercícios Resolvidos & Simulado</h1>
+      <p class="article-lead">6 exercícios resolvidos passo a passo (básico, intermediário e nível prova) com botão para abrir no simulador MIC-1, mais simulado rápido de 5 questões.</p>
+    </header>
+
+    <div data-widget="filter-list">
+      <div class="filter-bar">
+        <div class="filter-chips" role="group" aria-label="Filtrar por tópico">
+          <button type="button" class="filter-chip is-active" data-filter-btn data-filter-group="topic" data-filter-value="all" aria-pressed="true">Todos</button>
+          <button type="button" class="filter-chip" data-filter-btn data-filter-group="topic" data-filter-value="mic1" aria-pressed="false">MIC-1</button>
+          <button type="button" class="filter-chip" data-filter-btn data-filter-group="topic" data-filter-value="cache" aria-pressed="false">Cache</button>
+          <button type="button" class="filter-chip" data-filter-btn data-filter-group="topic" data-filter-value="binary" aria-pressed="false">Binário / IEEE-754</button>
+        </div>
+        <div class="filter-chips" role="group" aria-label="Filtrar por dificuldade">
+          <button type="button" class="filter-chip is-active" data-filter-btn data-filter-group="difficulty" data-filter-value="all" aria-pressed="true">Todos</button>
+          <button type="button" class="filter-chip" data-filter-btn data-filter-group="difficulty" data-filter-value="basic" aria-pressed="false">Básico</button>
+          <button type="button" class="filter-chip" data-filter-btn data-filter-group="difficulty" data-filter-value="intermediate" aria-pressed="false">Intermediário</button>
+          <button type="button" class="filter-chip" data-filter-btn data-filter-group="difficulty" data-filter-value="exam" aria-pressed="false">Nível Prova</button>
+        </div>
+        <div class="filter-search-wrap">
+          <input type="search" data-filter-search placeholder="Buscar por título, instrução ou conceito..." aria-label="Buscar por título, instrução ou conceito...">
+          <span class="card-meta" data-filter-count></span>
+        </div>
+      </div>
+
+      <div class="portal-grid" style="margin-top:1rem">
+        <a class="content-card" data-filter-item data-topic="mic1" data-difficulty="basic" href="../exercicios/rastreio-ciclo-mic1-soma-subtracao/">
+          <div class="card-kicker-row">
+            <span class="badge badge-basic">Básico</span>
+            <span class="card-meta">MIC-1 / MAC-1</span>
+          </div>
+          <h3>Rastreio de AC, PC, MAR e MBR em Soma e Subtração MAC-1</h3>
+          <p>Acompanhe passo a passo a execução das macroinstruções LODD, ADDD, SUBD e STOD no caminho de dados MIC-1.</p>
+          <span class="card-footer-link">Ver enunciado e solução →</span>
+        </a>
+        <a class="content-card" data-filter-item data-topic="mic1" data-difficulty="intermediate" href="../exercicios/frame-pilha-call-desp-lodl-retn/">
+          <div class="card-kicker-row">
+            <span class="badge badge-intermediate">Intermediário</span>
+            <span class="card-meta">MIC-1 / MAC-1</span>
+          </div>
+          <h3>Frame de Pilha com CALL, DESP, LODL, STOL e RETN</h3>
+          <p>Calcule a evolução de SP e os deslocamentos relativos (SP + offset) em uma sub-rotina com variável local.</p>
+          <span class="card-footer-link">Ver enunciado e solução →</span>
+        </a>
+        <a class="content-card" data-filter-item data-topic="mic1" data-difficulty="exam" href="../exercicios/pshi-popi-swap-e-desvios-sinalizados/">
+          <div class="card-kicker-row">
+            <span class="badge badge-exam">Nível Prova</span>
+            <span class="card-meta">MIC-1 / MAC-1</span>
+          </div>
+          <h3>Operações Indiretas (PSHI/POPI), SWAP e Bug Clássico da Micro 56</h3>
+          <p>Analise transferência indireta via pilha, troca AC↔SP e por que POPI coloca +1 no Barramento A e SP no Barramento B.</p>
+          <span class="card-footer-link">Ver enunciado e solução →</span>
+        </a>
+        <a class="content-card" data-filter-item data-topic="cache" data-difficulty="basic" href="../exercicios/mapeamento-direto-tag-indice-offset/">
+          <div class="card-kicker-row">
+            <span class="badge badge-basic">Básico</span>
+            <span class="card-meta">Cache L1</span>
+          </div>
+          <h3>Decomposição Tag / Índice / Offset e Localidade Espacial</h3>
+          <p>Divida endereços de 12 bits em Tag, Conjunto e Offset para uma cache de mapeamento direto 4×1 com bloco de 4 palavras.</p>
+          <span class="card-footer-link">Ver enunciado e solução →</span>
+        </a>
+        <a class="content-card" data-filter-item data-topic="cache" data-difficulty="exam" href="../exercicios/conflito-thrashing-amat-write-back/">
+          <div class="card-kicker-row">
+            <span class="badge badge-exam">Nível Prova</span>
+            <span class="card-meta">Cache L1</span>
+          </div>
+          <h3>Thrashing por Conflito (3Cs), Write-Back e Cálculo de AMAT</h3>
+          <p>Diagnostique misses de conflito entre 0x040 e 0x050, calcule o AMAT com penalidade de miss e veja como 2-vias resolve o problema.</p>
+          <span class="card-footer-link">Ver enunciado e solução →</span>
+        </a>
+        <a class="content-card" data-filter-item data-topic="binary" data-difficulty="intermediate" href="../exercicios/overflow-complemento-de-2-e-ieee754/">
+          <div class="card-kicker-row">
+            <span class="badge badge-intermediate">Intermediário</span>
+            <span class="card-meta">Binário / IEEE-754</span>
+          </div>
+          <h3>Overflow em 16 Bits (Complemento de 2) e Codificação IEEE-754 de -13,625</h3>
+          <p>Verifique as flags N, Z, C e V em 32767 + 1 e codifique passo a passo o float32 -13,625 em hexadecimal.</p>
+          <span class="card-footer-link">Ver enunciado e solução →</span>
+        </a>
+      </div>
+      <p class="muted" data-filter-empty hidden style="margin-top:1rem">Nenhum item corresponde ao filtro atual.</p>
+    </div>
+
+    <aside class="ad-slot ad-slot--hidden" id="ad-slot-exercises-index" data-ad-slot-name="exercises-index" data-ad-label="Publicidade" aria-label="Publicidade"></aside>
+
+    <section class="related-section" id="simulado-rapido">
+      <div>
+        <h2>Simulado Rápido (5 questões)</h2>
+        <p class="card-sub">Teste seus conhecimentos em MIC-1, cache L1 e aritmética binária com feedback imediato.</p>
+      </div>
+      <div data-widget="quick-quiz">
+        <script type="application/json" class="quiz-data">[
+  {
+    "id": "q-mic1-popi",
+    "topic": "mic1",
+    "question": "Na microinstrução 56 (POPI: mar := sp; sp := sp + 1; rd;), por que SP vai no Barramento B e +1 no Barramento A?",
+    "options": [
+      "Porque o registrador MAR só lê o Latch B, e A + B é comutativa.",
+      "Porque o deslocador só desloca valores vindos do Barramento B.",
+      "Porque a constante +1 não pode trafegar no Barramento B.",
+      "Porque o AMUX bloqueia o registrador SP no Barramento A."
+    ],
+    "answerIndex": 0,
+    "explanation": "No datapath MIC-1, MAR está conectado exclusivamente ao Latch B. Colocar SP em B garante MAR := SP antigo enquanto A + B = (+1) + SP atualiza SP."
+  },
+  {
+    "id": "q-cache-3cs",
+    "topic": "cache",
+    "question": "Um acesso a um bloco já visto antes falha em uma cache 4×1 direta, mas teria acertado em uma cache totalmente associativa LRU de mesma capacidade. Qual é o tipo desse miss (3Cs)?",
+    "options": [
+      "Miss Compulsório",
+      "Miss de Capacidade",
+      "Miss de Conflito",
+      "Miss de Coerência"
+    ],
+    "answerIndex": 2,
+    "explanation": "Se uma cache totalmente associativa de mesmo tamanho manteria o bloco residente, o miss ocorreu apenas pela restrição de mapeamento — logo, é um Miss de Conflito."
+  },
+  {
+    "id": "q-cache-amat",
+    "topic": "cache",
+    "question": "Qual é o AMAT de uma cache com tempo de hit = 1 ciclo, taxa de hit = 80% e penalidade de miss = 5 ciclos?",
+    "options": [
+      "1,8 ciclo",
+      "2,0 ciclos",
+      "4,0 ciclos",
+      "5,0 ciclos"
+    ],
+    "answerIndex": 1,
+    "explanation": "AMAT = hitTime + missRate × missPenalty = 1 + 0,20 × 5 = 1 + 1 = 2,0 ciclos."
+  },
+  {
+    "id": "q-bin-overflow",
+    "topic": "binary",
+    "question": "Em aritmética de 16 bits em complemento de 2, qual soma ativa obrigatoriamente a flag de Overflow (V = 1)?",
+    "options": [
+      "(-1) + 1",
+      "100 + (-50)",
+      "32767 + 1",
+      "0 + 32767"
+    ],
+    "answerIndex": 2,
+    "explanation": "32767 (0x7FFF) é o maior inteiro com sinal em 16 bits; somar +1 produz 0x8000 (-32768), invertendo o sinal indevidamente (V=1). Já (-1)+1 gera apenas Carry (C=1, V=0)."
+  },
+  {
+    "id": "q-ieee-bias",
+    "topic": "binary",
+    "question": "No formato IEEE-754 de 32 bits (precisão simples), qual é o expoente armazenado (8 bits) para um número normalizado com expoente real 2³?",
+    "options": [
+      "3 (00000011₂)",
+      "124 (01111100₂)",
+      "127 (01111111₂)",
+      "130 (10000010₂)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Em IEEE-754 single-precision, o expoente armazenado soma o viés 127: 3 + 127 = 130 = 10000010₂."
+  }
+]</script>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Projeto educacional independente — não afiliado a Andrew S. Tanenbaum ou Pearson Education.</p>
+        <p>100% client-side — seus programas ficam apenas no seu navegador.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · Licença MIT</p>
+      </div>
+      <div class="footer-col">
+        <h3>Ferramentas</h3>
+        <ul>
+          <li><a href="../mic1/">Simulador MIC-1</a></li>
+          <li><a href="../cache-lab/">Lab de Cache</a></li>
+          <li><a href="../converter/">Conversor 16-bit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Estudo</h3>
+        <ul>
+          <li><a href="../trilhas/">Trilhas</a></li>
+          <li><a href="../artigos/">Artigos</a></li>
+          <li><a href="../exercicios/">Exercícios</a></li>
+          <li><a href="../referencia/">Referência</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="../about.html">Sobre</a></li>
+          <li><a href="../privacy.html">Privacidade</a></li>
+          <li><a href="../terms.html">Termos</a></li>
+          <li><a href="../en/exercises/" hreflang="en">English</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Preferências de privacidade e cookies"></div>
+  <script type="module" src="../src/portal.js"></script>
+</body>
+</html>

@@ -11,24 +11,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/"/>
   </url>
   <url>
-    <loc>https://damascenogn.github.io/mic1-web-studio/cache-lab/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/cache-lab/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/cache-lab/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/cache-lab/"/>
-  </url>
-  <url>
-    <loc>https://damascenogn.github.io/mic1-web-studio/converter/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/converter/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/converter/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/converter/"/>
-  </url>
-  <url>
     <loc>https://damascenogn.github.io/mic1-web-studio/en/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -38,27 +20,387 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/"/>
   </url>
   <url>
-    <loc>https://damascenogn.github.io/mic1-web-studio/en/cache-lab/</loc>
+    <loc>https://damascenogn.github.io/mic1-web-studio/mic1/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/mic1/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/mic1/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/mic1/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/mic1/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/mic1/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/mic1/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/mic1/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/cache-lab/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/cache-lab/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/cache-lab/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/cache-lab/"/>
   </url>
   <url>
-    <loc>https://damascenogn.github.io/mic1-web-studio/en/converter/</loc>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/cache-lab/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/cache-lab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/cache-lab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/cache-lab/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/converter/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/converter/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/converter/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/converter/"/>
   </url>
   <url>
-    <loc>https://damascenogn.github.io/mic1-web-studio/about.html</loc>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/converter/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/converter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/converter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/converter/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/trilhas/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/trilhas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/trilhas/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/trilhas/binario-complemento-de-2/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/trilhas/binario-complemento-de-2/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/binary-twos-complement/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/trilhas/binario-complemento-de-2/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/trilhas/ula-ieee-754/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/trilhas/ula-ieee-754/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/alu-ieee-754/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/trilhas/ula-ieee-754/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/trilhas/microarquitetura-mic1/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/trilhas/microarquitetura-mic1/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/mic1-microarchitecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/trilhas/microarquitetura-mic1/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/trilhas/memoria-cache-3cs/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/trilhas/memoria-cache-3cs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/cache-memory-3cs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/trilhas/memoria-cache-3cs/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/tracks/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/trilhas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/trilhas/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/tracks/binary-twos-complement/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/trilhas/binario-complemento-de-2/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/binary-twos-complement/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/trilhas/binario-complemento-de-2/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/tracks/alu-ieee-754/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/trilhas/ula-ieee-754/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/alu-ieee-754/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/trilhas/ula-ieee-754/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/tracks/mic1-microarchitecture/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/trilhas/microarquitetura-mic1/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/mic1-microarchitecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/trilhas/microarquitetura-mic1/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/tracks/cache-memory-3cs/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/trilhas/memoria-cache-3cs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/cache-memory-3cs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/trilhas/memoria-cache-3cs/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/artigos/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/artigos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/articles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/artigos/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/artigos/como-funciona-mic1-tanenbaum/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/artigos/como-funciona-mic1-tanenbaum/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/articles/how-mic1-tanenbaum-works/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/artigos/como-funciona-mic1-tanenbaum/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/artigos/memoria-cache-amat-3cs/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/artigos/memoria-cache-amat-3cs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/articles/cache-memory-amat-3cs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/artigos/memoria-cache-amat-3cs/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/artigos/write-back-vs-write-through/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/artigos/write-back-vs-write-through/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/articles/write-back-vs-write-through/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/artigos/write-back-vs-write-through/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/artigos/ieee-754-ponto-flutuante-explicado/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/artigos/ieee-754-ponto-flutuante-explicado/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/articles/ieee-754-floating-point-explained/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/artigos/ieee-754-ponto-flutuante-explicado/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/articles/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/artigos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/articles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/artigos/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/articles/how-mic1-tanenbaum-works/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/artigos/como-funciona-mic1-tanenbaum/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/articles/how-mic1-tanenbaum-works/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/artigos/como-funciona-mic1-tanenbaum/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/articles/cache-memory-amat-3cs/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/artigos/memoria-cache-amat-3cs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/articles/cache-memory-amat-3cs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/artigos/memoria-cache-amat-3cs/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/articles/write-back-vs-write-through/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/artigos/write-back-vs-write-through/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/articles/write-back-vs-write-through/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/artigos/write-back-vs-write-through/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/articles/ieee-754-floating-point-explained/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/artigos/ieee-754-ponto-flutuante-explicado/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/articles/ieee-754-floating-point-explained/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/artigos/ieee-754-ponto-flutuante-explicado/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/exercicios/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/exercicios/rastreio-ciclo-mic1-soma-subtracao/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/rastreio-ciclo-mic1-soma-subtracao/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/mic1-cycle-trace-add-sub/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/rastreio-ciclo-mic1-soma-subtracao/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/exercicios/frame-pilha-call-desp-lodl-retn/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/frame-pilha-call-desp-lodl-retn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/stack-frame-call-desp-lodl-retn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/frame-pilha-call-desp-lodl-retn/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/exercicios/pshi-popi-swap-e-desvios-sinalizados/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/pshi-popi-swap-e-desvios-sinalizados/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/pshi-popi-swap-signed-branches/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/pshi-popi-swap-e-desvios-sinalizados/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/exercicios/mapeamento-direto-tag-indice-offset/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/mapeamento-direto-tag-indice-offset/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/direct-mapped-tag-index-offset/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/mapeamento-direto-tag-indice-offset/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/exercicios/conflito-thrashing-amat-write-back/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/conflito-thrashing-amat-write-back/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/conflict-thrashing-amat-write-back/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/conflito-thrashing-amat-write-back/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/exercicios/overflow-complemento-de-2-e-ieee754/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/overflow-complemento-de-2-e-ieee754/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/twos-complement-overflow-and-ieee754/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/overflow-complemento-de-2-e-ieee754/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/exercises/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/exercises/mic1-cycle-trace-add-sub/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/rastreio-ciclo-mic1-soma-subtracao/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/mic1-cycle-trace-add-sub/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/rastreio-ciclo-mic1-soma-subtracao/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/exercises/stack-frame-call-desp-lodl-retn/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/frame-pilha-call-desp-lodl-retn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/stack-frame-call-desp-lodl-retn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/frame-pilha-call-desp-lodl-retn/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/exercises/pshi-popi-swap-signed-branches/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/pshi-popi-swap-e-desvios-sinalizados/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/pshi-popi-swap-signed-branches/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/pshi-popi-swap-e-desvios-sinalizados/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/exercises/direct-mapped-tag-index-offset/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/mapeamento-direto-tag-indice-offset/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/direct-mapped-tag-index-offset/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/mapeamento-direto-tag-indice-offset/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/exercises/conflict-thrashing-amat-write-back/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/conflito-thrashing-amat-write-back/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/conflict-thrashing-amat-write-back/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/conflito-thrashing-amat-write-back/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/exercises/twos-complement-overflow-and-ieee754/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/overflow-complemento-de-2-e-ieee754/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/twos-complement-overflow-and-ieee754/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/overflow-complemento-de-2-e-ieee754/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/referencia/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/referencia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/reference/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/referencia/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/en/reference/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/referencia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/reference/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/referencia/"/>
+  </url>
+  <url>
+    <loc>https://damascenogn.github.io/mic1-web-studio/about.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/about.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/about.html"/>
@@ -85,7 +427,7 @@
   <url>
     <loc>https://damascenogn.github.io/mic1-web-studio/en/about.html</loc>
     <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>yearly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/about.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/about.html"/>

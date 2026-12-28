@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>Referência MAC-1 (25 itens) &amp; Glossário Visual (18 SVGs) | MIC-1 Web Studio</title>
+  <meta name="description" content="Tabela completa pesquisável das 23 instruções MAC-1 + 2 diretivas com opcodes, RTL e botão para testar no simulador, mais glossário visual com 18 diagramas SVG.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/referencia/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/referencia/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/referencia/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/referencia/">
+  <meta property="og:title" content="Referência MAC-1 (25 itens) &amp; Glossário Visual (18 SVGs) | MIC-1 Web Studio">
+  <meta property="og:description" content="Tabela completa pesquisável das 23 instruções MAC-1 + 2 diretivas com opcodes, RTL e botão para testar no simulador, mais glossário visual com 18 diagramas SVG.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Referência MAC-1 (25 itens) &amp; Glossário Visual (18 SVGs) | MIC-1 Web Studio">
+  <meta name="twitter:description" content="Tabela completa pesquisável das 23 instruções MAC-1 + 2 diretivas com opcodes, RTL e botão para testar no simulador, mais glossário visual com 18 diagramas SVG.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Referência MAC-1 (25 itens) & Glossário Visual (18 SVGs) | MIC-1 Web Studio",
+      "description": "Tabela completa pesquisável das 23 instruções MAC-1 + 2 diretivas com opcodes, RTL e botão para testar no simulador, mais glossário visual com 18 diagramas SVG.",
+      "url": "https://damascenogn.github.io/mic1-web-studio/referencia/",
+      "inLanguage": "pt-BR",
+      "author": {
+        "@type": "Person",
+        "name": "Nicolas Damasceno de Souza"
+      }
+    },
+    {
+      "@type": "DefinedTermSet",
+      "name": "Glossário Visual MIC-1 / Cache / Binário",
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "name": "MIR (Microinstruction Register)",
+          "description": "Registrador de 32 bits que guarda a microinstrução ativa."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "MPC (Microprogram Counter)",
+          "description": "Ponteiro de 8 bits da próxima microinstrução na ROM de Controle."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "MAR / MBR",
+          "description": "Interface de endereço (12 bits) e dados (16 bits) com a memória."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Barramentos A, B e C",
+          "description": "Dois barramentos de leitura (A/B) e um de escrita (C) no datapath."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Ciclo de 4 Subciclos",
+          "description": "Divisão temporal de cada microinstrução em 4 fases."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "AMAT",
+          "description": "Average Memory Access Time — tempo médio de acesso à memória."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Compulsory Miss (Cold Miss)",
+          "description": "Primeiro acesso absoluto a um bloco de memória."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Capacity Miss",
+          "description": "Ocorre quando o conjunto de trabalho excede o tamanho total da cache."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Conflict Miss",
+          "description": "Colisão de blocos diferentes no mesmo conjunto de cache."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Write-Back vs Write-Through",
+          "description": "Estratégias de propagação de escrita da cache para a RAM."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Write-Allocate",
+          "description": "Define se um write miss carrega o bloco para dentro da cache."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "LRU vs FIFO",
+          "description": "Políticas de substituição de vítima em conjuntos cheios."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Localidade Temporal e Espacial",
+          "description": "Padrões estatísticos que tornam a cache extremamente eficaz."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Complemento de 2",
+          "description": "Representação padrão de inteiros com sinal sem zero negativo."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Overflow (Flag V)",
+          "description": "Estouro de faixa em operações aritméticas com sinal."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "IEEE-754 Viés 127",
+          "description": "Deslocamento que armazena expoentes negativos e positivos como unsigned."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Número Subnormal",
+          "description": "Valores minúsculos com expoente 0 e mantissa ≠ 0."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Pilha (SP / CALL / RETN)",
+          "description": "Região LIFO que cresce do endereço 4096 para baixo."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://damascenogn.github.io/mic1-web-studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Referência",
+          "item": "https://damascenogn.github.io/mic1-web-studio/referencia/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="pt" data-base-path="../">
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Arquitetura de Computadores</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Navegação principal do portal">
+        <a href="../" class="portal-nav-link">Início</a>
+        <div class="portal-nav-group">
+          <a href="../mic1/" class="portal-nav-link">Ferramentas</a>
+          <div class="portal-nav-dropdown">
+            <a href="../mic1/">Simulador MIC-1</a>
+            <a href="../cache-lab/">Lab de Cache</a>
+            <a href="../converter/">Conversor 16-bit</a>
+          </div>
+        </div>
+        <a href="../trilhas/" class="portal-nav-link">Trilhas</a>
+        <a href="../artigos/" class="portal-nav-link">Artigos</a>
+        <a href="../exercicios/" class="portal-nav-link">Exercícios</a>
+        <a href="../referencia/" class="portal-nav-link is-active" aria-current="page">Referência</a>
+        <a href="../about.html" class="portal-nav-link">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../en/reference/" hreflang="en" title="Switch to English version">EN</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Alguns mini-widgets interativos e filtros exigem JavaScript habilitado. Todo o conteúdo editorial, artigos, resoluções e referência MAC-1 continua acessível sem JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell editorial-shell--wide">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Início</a><span aria-hidden="true">/</span> <span aria-current="page">Referência</span></nav>
+    <header class="article-head" style="border-bottom:0;padding-bottom:0">
+      <h1>Referência Técnica MAC-1 & Glossário Visual</h1>
+      <p class="article-lead">Tabela completa pesquisável das 23 instruções MAC-1 + 2 diretivas com opcodes, RTL e botão para testar no simulador, mais glossário visual com 18 diagramas SVG.</p>
+    </header>
+
+    <section class="related-section" id="isa-mac1">
+      <h2>Conjunto de Instruções MAC-1 & Diretivas (25 entradas)</h2>
+      <div data-widget="filter-list">
+        <div class="filter-bar">
+          <div class="filter-chips" role="group" aria-label="Filtrar instruções">
+            <button type="button" class="filter-chip is-active" data-filter-btn data-filter-value="all" aria-pressed="true">Todos</button>
+            <button type="button" class="filter-chip" data-filter-btn data-filter-value="memory" aria-pressed="false">Memória</button><button type="button" class="filter-chip" data-filter-btn data-filter-value="alu" aria-pressed="false">ULA / Constantes</button><button type="button" class="filter-chip" data-filter-btn data-filter-value="branch" aria-pressed="false">Desvios</button><button type="button" class="filter-chip" data-filter-btn data-filter-value="stack" aria-pressed="false">Pilha / Sub-rotinas</button><button type="button" class="filter-chip" data-filter-btn data-filter-value="directive" aria-pressed="false">Diretivas</button>
+          </div>
+          <div class="filter-search-wrap">
+            <input type="search" data-filter-search placeholder="Buscar opcode, mnemônico ou RTL..." aria-label="Buscar instrução MAC-1">
+            <span class="card-meta" data-filter-count></span>
+          </div>
+        </div>
+
+        <div class="tabela-wrap" style="max-height:none;margin-top:0.9rem">
+          <table>
+            <thead>
+              <tr>
+                <th>Mnemônico</th>
+                <th>Opcode Hex / Bin</th>
+                <th>RTL</th>
+                <th>ROM</th>
+                <th>Descrição e notas</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-filter-item data-category="memory">
+                <td class="mono"><strong>LODD</strong><br><span class="badge" style="margin-top:0.2rem">Memória</span></td>
+                <td class="mono">0x0xxx<br><span class="card-meta">0000 xxxx xxxx xxxx</span></td>
+                <td class="mono">AC := m[x]</td>
+                <td class="mono">6..8</td>
+                <td><strong>Carrega no acumulador (AC) a palavra armazenada no endereço absoluto x.</strong><br><span class="muted">Operando de 12 bits (0..4095). Utiliza leitura na D-Cache (2 ciclos de RD).</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=TE9ERCBWCkhBTFQKVjogREFUQSA0Mg">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="memory">
+                <td class="mono"><strong>STOD</strong><br><span class="badge" style="margin-top:0.2rem">Memória</span></td>
+                <td class="mono">0x1xxx<br><span class="card-meta">0001 xxxx xxxx xxxx</span></td>
+                <td class="mono">m[x] := AC</td>
+                <td class="mono">9..10</td>
+                <td><strong>Armazena o conteúdo atual de AC no endereço de memória x.</strong><br><span class="muted">Respeita as políticas Write-Through/Write-Back e invalida I-Cache com flush se necessário.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=TE9DTyA3NwpTVE9EIE9VVApIQUxUCk9VVDogREFUQSAw">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="alu">
+                <td class="mono"><strong>ADDD</strong><br><span class="badge" style="margin-top:0.2rem">ULA / Constantes</span></td>
+                <td class="mono">0x2xxx<br><span class="card-meta">0010 xxxx xxxx xxxx</span></td>
+                <td class="mono">AC := AC + m[x]</td>
+                <td class="mono">12..14</td>
+                <td><strong>Soma o valor em m[x] ao acumulador AC (módulo 2¹⁶).</strong><br><span class="muted">Reutiliza o ciclo de leitura RD para colocar o operando em MBR antes de somar.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=TE9ERCBBCkFEREQgQgpIQUxUCkE6IERBVEEgMTAKQjogREFUQSAzMg">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="alu">
+                <td class="mono"><strong>SUBD</strong><br><span class="badge" style="margin-top:0.2rem">ULA / Constantes</span></td>
+                <td class="mono">0x3xxx<br><span class="card-meta">0011 xxxx xxxx xxxx</span></td>
+                <td class="mono">AC := AC - m[x]</td>
+                <td class="mono">15..18</td>
+                <td><strong>Subtrai m[x] de AC usando complemento de 2.</strong><br><span class="muted">Executada em 4 micros: AC := AC + 1; A := NOT MBR; AC := AC + A.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=TE9ERCBBClNVQkQgQgpIQUxUCkE6IERBVEEgNTAKQjogREFUQSA4">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="branch">
+                <td class="mono"><strong>JPOS</strong><br><span class="badge" style="margin-top:0.2rem">Desvios</span></td>
+                <td class="mono">0x4xxx<br><span class="card-meta">0100 xxxx xxxx xxxx</span></td>
+                <td class="mono">if AC &gt;= 0 then PC := x</td>
+                <td class="mono">21..22</td>
+                <td><strong>Desvia para x se AC for não negativo (flag N = 0).</strong><br><span class="muted">Atenção: AC = 0 também tem N = 0, portanto JPOS é tomado quando AC == 0!</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=TE9DTyAwCkpQT1MgT0sKTE9DTyAxCk9LOiBIQUxU">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="branch">
+                <td class="mono"><strong>JZER</strong><br><span class="badge" style="margin-top:0.2rem">Desvios</span></td>
+                <td class="mono">0x5xxx<br><span class="card-meta">0101 xxxx xxxx xxxx</span></td>
+                <td class="mono">if AC == 0 then PC := x</td>
+                <td class="mono">23..24</td>
+                <td><strong>Desvia para x se AC for exatamente zero (flag Z = 1).</strong><br><span class="muted">Avalia alu := ac na micro 23; se Z=1 reaproveita a micro 22 para atualizar PC.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=TE9DTyAwCkpaRVIgT0sKTE9DTyAxCk9LOiBIQUxU">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="branch">
+                <td class="mono"><strong>JUMP</strong><br><span class="badge" style="margin-top:0.2rem">Desvios</span></td>
+                <td class="mono">0x6xxx<br><span class="card-meta">0110 xxxx xxxx xxxx</span></td>
+                <td class="mono">PC := x</td>
+                <td class="mono">26</td>
+                <td><strong>Salto incondicional para o endereço de 12 bits x.</strong><br><span class="muted">JUMP para o próprio endereço é codificado pelo montador como a pseudo-instrução HALT.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=SlVNUCBGSU0KTE9DTyA5OQpGSU06IEhBTFQ">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="memory">
+                <td class="mono"><strong>LOCO</strong><br><span class="badge" style="margin-top:0.2rem">Memória</span></td>
+                <td class="mono">0x7xxx<br><span class="card-meta">0111 xxxx xxxx xxxx</span></td>
+                <td class="mono">AC := x (0..4095)</td>
+                <td class="mono">27</td>
+                <td><strong>Carrega a constante imediata sem sinal de 12 bits (0..4095) em AC.</strong><br><span class="muted">Usa IR AND AMASK (0x0FFF) sem acessar a memória de dados.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=TE9DTyAxMjMKSEFMVA">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="stack">
+                <td class="mono"><strong>LODL</strong><br><span class="badge" style="margin-top:0.2rem">Pilha / Sub-rotinas</span></td>
+                <td class="mono">0x8xxx<br><span class="card-meta">1000 xxxx xxxx xxxx</span></td>
+                <td class="mono">AC := m[SP + x]</td>
+                <td class="mono">31..32, 7..8</td>
+                <td><strong>Lê uma palavra da pilha usando endereçamento relativo a SP.</strong><br><span class="muted">Calcula A := IR + SP e reutiliza as micros 7..8 de LODD.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=TE9DTyA1NQpQVVNICkxPREwgMApJTlNQIDEKSEFMVA">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="stack">
+                <td class="mono"><strong>STOL</strong><br><span class="badge" style="margin-top:0.2rem">Pilha / Sub-rotinas</span></td>
+                <td class="mono">0x9xxx<br><span class="card-meta">1001 xxxx xxxx xxxx</span></td>
+                <td class="mono">m[SP + x] := AC</td>
+                <td class="mono">33..34, 10</td>
+                <td><strong>Grava AC na posição m[SP + x] do frame de pilha atual.</strong><br><span class="muted">Calcula A := IR + SP e reutiliza a micro 10 de escrita.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=REVTUCAxCkxPQ08gMzMKU1RPTCAwCkxPREwgMApJTlNQIDEKSEFMVA">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="alu">
+                <td class="mono"><strong>ADDL</strong><br><span class="badge" style="margin-top:0.2rem">ULA / Constantes</span></td>
+                <td class="mono">0xAxxx<br><span class="card-meta">1010 xxxx xxxx xxxx</span></td>
+                <td class="mono">AC := AC + m[SP + x]</td>
+                <td class="mono">36..37, 13..14</td>
+                <td><strong>Soma ao AC a variável local ou parâmetro em m[SP + x].</strong><br><span class="muted">Reaproveita micros 13..14 de ADDD após calcular SP + x.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=TE9DTyAxMgpQVVNICkxPQ08gOApBRERMIDAKSU5TUCAxCkhBTFQ">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="alu">
+                <td class="mono"><strong>SUBL</strong><br><span class="badge" style="margin-top:0.2rem">ULA / Constantes</span></td>
+                <td class="mono">0xBxxx<br><span class="card-meta">1011 xxxx xxxx xxxx</span></td>
+                <td class="mono">AC := AC - m[SP + x]</td>
+                <td class="mono">38..39, 16..18</td>
+                <td><strong>Subtrai m[SP + x] de AC usando complemento de 2.</strong><br><span class="muted">Reaproveita micros 16..18 de SUBD após calcular SP + x.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=TE9DTyA1ClBVU0gKTE9DTyAyNQpTVUJMIDAKSU5TUCAxCkhBTFQ">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="branch">
+                <td class="mono"><strong>JNEG</strong><br><span class="badge" style="margin-top:0.2rem">Desvios</span></td>
+                <td class="mono">0xCxxx<br><span class="card-meta">1100 xxxx xxxx xxxx</span></td>
+                <td class="mono">if AC &lt; 0 then PC := x</td>
+                <td class="mono">42..43</td>
+                <td><strong>Desvia para x se AC for estritamente negativo (flag N = 1).</strong><br><span class="muted">Complemento exato de JPOS: testa o bit 15 (sinal) de AC.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=TE9ERCBWCkpORUcgT0sKTE9DTyAxCk9LOiBIQUxUClY6IERBVEEgLTU">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="branch">
+                <td class="mono"><strong>JNZE</strong><br><span class="badge" style="margin-top:0.2rem">Desvios</span></td>
+                <td class="mono">0xDxxx<br><span class="card-meta">1101 xxxx xxxx xxxx</span></td>
+                <td class="mono">if AC != 0 then PC := x</td>
+                <td class="mono">44..45</td>
+                <td><strong>Desvia para x se AC for diferente de zero (flag Z = 0).</strong><br><span class="muted">Muito útil para loops decrescentes que param quando o contador zera.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=TE9DTyAzCkpOWkUgT0sKTE9DTyAwCk9LOiBIQUxU">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="stack">
+                <td class="mono"><strong>CALL</strong><br><span class="badge" style="margin-top:0.2rem">Pilha / Sub-rotinas</span></td>
+                <td class="mono">0xExxx<br><span class="card-meta">1110 xxxx xxxx xxxx</span></td>
+                <td class="mono">SP := SP - 1; m[SP] := PC; PC := x</td>
+                <td class="mono">47..49</td>
+                <td><strong>Empilha o endereço de retorno (PC já incrementado) e salta para x.</strong><br><span class="muted">A sobreposição de escrita WR e troca de PC economiza um ciclo na micro 49.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=Q0FMTCBGTgpIQUxUCkZOOiBMT0NPIDQyClJFVE4">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="stack">
+                <td class="mono"><strong>PSHI</strong><br><span class="badge" style="margin-top:0.2rem">Pilha / Sub-rotinas</span></td>
+                <td class="mono">0xF000<br><span class="card-meta">1111 0000 0000 0000</span></td>
+                <td class="mono">SP := SP - 1; m[SP] := m[AC]</td>
+                <td class="mono">53..55, 10</td>
+                <td><strong>Empilha indiretamente o conteúdo da memória apontado por AC.</strong><br><span class="muted">Útil para dereferenciar ponteiros e copiar elementos de vetores para a pilha.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=TE9DTyBTUkMKUFNISQpQT1AKSEFMVApTUkM6IERBVEEgOTk">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="stack">
+                <td class="mono"><strong>POPI</strong><br><span class="badge" style="margin-top:0.2rem">Pilha / Sub-rotinas</span></td>
+                <td class="mono">0xF200<br><span class="card-meta">1111 0010 0000 0000</span></td>
+                <td class="mono">m[AC] := m[SP]; SP := SP + 1</td>
+                <td class="mono">56..58, 10</td>
+                <td><strong>Desempilha o topo e grava indiretamente em m[AC].</strong><br><span class="muted">A micro 56 coloca +1 no Barramento A e SP no Barramento B para que MAR receba o SP antigo.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=TE9DTyA4OApQVVNICkxPQ08gRFNUClBPUEkKTE9ERCBEU1QKSEFMVApEU1Q6IERBVEEgMA">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="stack">
+                <td class="mono"><strong>PUSH</strong><br><span class="badge" style="margin-top:0.2rem">Pilha / Sub-rotinas</span></td>
+                <td class="mono">0xF400<br><span class="card-meta">1111 0100 0000 0000</span></td>
+                <td class="mono">SP := SP - 1; m[SP] := AC</td>
+                <td class="mono">60..61, 10</td>
+                <td><strong>Decrementa SP e empilha o valor de AC no topo da pilha.</strong><br><span class="muted">Com SP inicial = 4096, o primeiro PUSH grava em m[4095] (0xFFF).</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=TE9DTyAyMQpQVVNIClBPUApIQUxU">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="stack">
+                <td class="mono"><strong>POP</strong><br><span class="badge" style="margin-top:0.2rem">Pilha / Sub-rotinas</span></td>
+                <td class="mono">0xF600<br><span class="card-meta">1111 0110 0000 0000</span></td>
+                <td class="mono">AC := m[SP]; SP := SP + 1</td>
+                <td class="mono">62..64</td>
+                <td><strong>Lê o topo da pilha para AC e incrementa SP em +1.</strong><br><span class="muted">Também usa a=+1, b=SP para ler o topo antigo antes de incrementar.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=TE9DTyA2NApQVVNICkxPQ08gMApQT1AKSEFMVA">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="stack">
+                <td class="mono"><strong>RETN</strong><br><span class="badge" style="margin-top:0.2rem">Pilha / Sub-rotinas</span></td>
+                <td class="mono">0xF800<br><span class="card-meta">1111 1000 0000 0000</span></td>
+                <td class="mono">PC := m[SP]; SP := SP + 1</td>
+                <td class="mono">67..69</td>
+                <td><strong>Desempilha o endereço de retorno para PC, retornando da sub-rotina.</strong><br><span class="muted">Exige que SP aponte exatamente para o valor salvo pelo CALL.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=Q0FMTCBGCkhBTFQKRjogTE9DTyA3ClJFVE4">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="stack">
+                <td class="mono"><strong>SWAP</strong><br><span class="badge" style="margin-top:0.2rem">Pilha / Sub-rotinas</span></td>
+                <td class="mono">0xFA00<br><span class="card-meta">1111 1010 0000 0000</span></td>
+                <td class="mono">AC ↔ SP</td>
+                <td class="mono">70..72</td>
+                <td><strong>Troca atomicamente os conteúdos de AC e SP usando o registrador auxiliar A.</strong><br><span class="muted">Útil para manipular múltiplas pilhas ou inspecionar o valor exato de SP.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=TE9DTyA0MDkwClNXQVAKU1dBUApIQUxU">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="stack">
+                <td class="mono"><strong>INSP</strong><br><span class="badge" style="margin-top:0.2rem">Pilha / Sub-rotinas</span></td>
+                <td class="mono">0xFCyy<br><span class="card-meta">1111 1100 yyyy yyyy</span></td>
+                <td class="mono">SP := SP + y (0..255)</td>
+                <td class="mono">74..75</td>
+                <td><strong>Soma a constante de 8 bits y (0..255) ao ponteiro SP, liberando espaço.</strong><br><span class="muted">Extrai y com IR AND SMASK (0x00FF) na micro 74.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=REVTUCA0CklOU1AgNApIQUxU">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="stack">
+                <td class="mono"><strong>DESP</strong><br><span class="badge" style="margin-top:0.2rem">Pilha / Sub-rotinas</span></td>
+                <td class="mono">0xFEyy<br><span class="card-meta">1111 1110 yyyy yyyy</span></td>
+                <td class="mono">SP := SP - y (0..255)</td>
+                <td class="mono">76..78, 75</td>
+                <td><strong>Subtrai y (0..255) de SP, reservando palavras para variáveis locais.</strong><br><span class="muted">Calcula -y em complemento de 2 (NOT y + 1) e reutiliza a micro 75.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=REVTUCAyCkxPQ08gOQpTVE9MIDAKSU5TUCAyCkhBTFQ">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="directive">
+                <td class="mono"><strong>ORG</strong><br><span class="badge" style="margin-top:0.2rem">Diretivas</span></td>
+                <td class="mono">—<br><span class="card-meta">Diretiva</span></td>
+                <td class="mono">PC_asm := addr</td>
+                <td class="mono">—</td>
+                <td><strong>Diretiva do montador que posiciona as próximas instruções/dados no endereço addr (0..4095).</strong><br><span class="muted">Atualiza rótulos pendentes na mesma linha ou na linha anterior; não gera opcode próprio.</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=T1JHIDB4MDEwCkxPQ08gMQpIQUxU">Testar no Simulador</a></td>
+              </tr>
+              <tr data-filter-item data-category="directive">
+                <td class="mono"><strong>EQU</strong><br><span class="badge" style="margin-top:0.2rem">Diretivas</span></td>
+                <td class="mono">—<br><span class="card-meta">Diretiva</span></td>
+                <td class="mono">CONST := val</td>
+                <td class="mono">—</td>
+                <td><strong>Define uma constante simbólica em tempo de montagem (NOME EQU valor).</strong><br><span class="muted">Proibido sobrescrever mnemônicos ou diretivas reservadas (ex.: LODD, HALT, ORG).</span></td>
+                <td><a class="btn btn-sm btn-primary" href="../mic1/#code=SyBFUVUgMTUKTE9DTyBLCkhBTFQ">Testar no Simulador</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" data-filter-empty hidden style="margin-top:0.75rem">Nenhum item corresponde ao filtro atual.</p>
+      </div>
+    </section>
+
+    <aside class="ad-slot ad-slot--hidden" id="ad-slot-reference-mid" data-ad-slot-name="reference-mid" data-ad-label="Publicidade" aria-label="Publicidade"></aside>
+
+    <section class="related-section" id="glossario-visual">
+      <h2>Glossário Visual (18 diagramas SVG)</h2>
+      <div data-widget="filter-list">
+        <div class="filter-bar">
+          <div class="filter-chips" role="group" aria-label="Filtrar glossário">
+            <button type="button" class="filter-chip is-active" data-filter-btn data-filter-value="all" aria-pressed="true">Todos</button>
+            <button type="button" class="filter-chip" data-filter-btn data-filter-value="mic1" aria-pressed="false">MIC-1</button>
+            <button type="button" class="filter-chip" data-filter-btn data-filter-value="cache" aria-pressed="false">Cache</button>
+            <button type="button" class="filter-chip" data-filter-btn data-filter-value="binary" aria-pressed="false">Binário / IEEE-754</button>
+          </div>
+          <div class="filter-search-wrap">
+            <input type="search" data-filter-search placeholder="Buscar termo..." aria-label="Buscar termo do glossário">
+            <span class="card-meta" data-filter-count></span>
+          </div>
+        </div>
+
+        <div class="glossary-grid" style="margin-top:0.9rem">
+          <div class="glossary-card" data-filter-item data-category="mic1">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="MIR 32-bit layout" style="width:100%;max-width:240px;height:auto;display:block"><rect x="4" y="20" width="232" height="32" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><line x1="22" y1="20" x2="22" y2="52" stroke="#93c5fd"/><line x1="60" y1="20" x2="60" y2="52" stroke="#93c5fd"/><line x1="122" y1="20" x2="122" y2="52" stroke="#93c5fd"/><line x1="184" y1="20" x2="184" y2="52" stroke="#93c5fd"/><text x="13" y="39" font-size="7" font-family="monospace" text-anchor="middle" fill="#1e40af">AX</text><text x="41" y="39" font-size="7" font-family="monospace" text-anchor="middle" fill="#1e40af">CN/AL</text><text x="91" y="39" font-size="7" font-family="monospace" text-anchor="middle" fill="#1e40af">SH/MEM/ENC</text><text x="153" y="39" font-size="7" font-family="monospace" text-anchor="middle" fill="#1e40af">C / B / A</text><text x="210" y="39" font-size="7" font-family="monospace" text-anchor="middle" fill="#1e40af">ADDR</text><text x="120" y="70" font-size="8" font-family="sans-serif" text-anchor="middle" fill="#475569">32 bits (bit 31 → bit 0)</text></svg></div>
+            <div class="card-kicker-row"><span class="badge">MIC-1 / MAC-1</span></div>
+            <h3>MIR (Microinstruction Register)</h3>
+            <p>Registrador de 32 bits que guarda a microinstrução ativa.</p>
+            <p class="glossary-detail">Cada campo de bits comanda diretamente um componente do caminho de dados (AMUX, COND, ALU, SH, MBR, MAR, RD, WR, ENC, C, B, A e ADDR).</p>
+          </div>
+          <div class="glossary-card" data-filter-item data-category="mic1">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="MPC next address" style="width:100%;max-width:240px;height:auto;display:block"><rect x="10" y="22" width="58" height="36" rx="5" fill="#dbeafe" stroke="#1d4ed8"/><text x="39" y="44" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle" fill="#1e40af">MPC</text><rect x="92" y="10" width="56" height="24" rx="4" fill="#f8fafc" stroke="#94a3b8"/><text x="120" y="25" font-size="8" font-family="monospace" text-anchor="middle" fill="#334155">MPC+1</text><rect x="92" y="46" width="56" height="24" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="120" y="61" font-size="8" font-family="monospace" text-anchor="middle" fill="#92400e">ADDR</text><polygon points="172,18 224,28 224,54 172,64" fill="#dcfce7" stroke="#15803d"/><text x="198" y="44" font-size="9" font-family="monospace" text-anchor="middle" fill="#166534">MMUX</text><line x1="68" y1="30" x2="92" y2="22" stroke="#1d4ed8" stroke-width="1.5"/><line x1="148" y1="22" x2="172" y2="32" stroke="#64748b" stroke-width="1.5"/><line x1="148" y1="58" x2="172" y2="50" stroke="#d97706" stroke-width="1.5"/></svg></div>
+            <div class="card-kicker-row"><span class="badge">MIC-1 / MAC-1</span></div>
+            <h3>MPC (Microprogram Counter)</h3>
+            <p>Ponteiro de 8 bits da próxima microinstrução na ROM de Controle.</p>
+            <p class="glossary-detail">Ao final do Subciclo 4, o MMUX carrega no MPC ou MPC + 1 ou o campo ADDR, dependendo de COND e das flags N/Z.</p>
+          </div>
+          <div class="glossary-card" data-filter-item data-category="mic1">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="MAR and MBR interface" style="width:100%;max-width:240px;height:auto;display:block"><rect x="12" y="14" width="76" height="24" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="50" y="29" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle" fill="#1e40af">MAR (12b)</text><rect x="12" y="48" width="76" height="24" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="50" y="63" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle" fill="#166534">MBR (16b)</text><rect x="136" y="14" width="90" height="58" rx="6" fill="#f8fafc" stroke="#475569"/><text x="181" y="40" font-size="9" font-weight="bold" font-family="sans-serif" text-anchor="middle" fill="#0f172a">Cache L1 /</text><text x="181" y="54" font-size="9" font-weight="bold" font-family="sans-serif" text-anchor="middle" fill="#0f172a">RAM</text><line x1="88" y1="26" x2="136" y2="26" stroke="#1d4ed8" stroke-width="2"/><line x1="88" y1="60" x2="136" y2="60" stroke="#15803d" stroke-width="2"/></svg></div>
+            <div class="card-kicker-row"><span class="badge">MIC-1 / MAC-1</span></div>
+            <h3>MAR / MBR</h3>
+            <p>Interface de endereço (12 bits) e dados (16 bits) com a memória.</p>
+            <p class="glossary-detail">MAR recebe exclusivamente o Latch B; MBR envia dados na escrita e recebe palavras da I-Cache/D-Cache após 2 ciclos de RD.</p>
+          </div>
+          <div class="glossary-card" data-filter-item data-category="mic1">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="MIC-1 Buses A, B, C" style="width:100%;max-width:240px;height:auto;display:block"><rect x="10" y="12" width="52" height="60" rx="4" fill="#f8fafc" stroke="#334155"/><text x="36" y="45" font-size="9" font-weight="bold" text-anchor="middle" fill="#0f172a">Regs</text><line x1="62" y1="24" x2="128" y2="24" stroke="#1d4ed8" stroke-width="2.5"/><text x="95" y="19" font-size="8" font-family="monospace" text-anchor="middle" fill="#1d4ed8">Bus A</text><line x1="62" y1="42" x2="128" y2="42" stroke="#0369a1" stroke-width="2.5"/><text x="95" y="38" font-size="8" font-family="monospace" text-anchor="middle" fill="#0369a1">Bus B</text><rect x="128" y="16" width="58" height="36" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="157" y="37" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle" fill="#92400e">ALU+SH</text><path d="M186 34 L212 34 L212 66 L62 66" fill="none" stroke="#15803d" stroke-width="2.5"/><text x="145" y="79" font-size="8" font-family="monospace" text-anchor="middle" fill="#15803d">Bus C (writeback)</text></svg></div>
+            <div class="card-kicker-row"><span class="badge">MIC-1 / MAC-1</span></div>
+            <h3>Barramentos A, B e C</h3>
+            <p>Dois barramentos de leitura (A/B) e um de escrita (C) no datapath.</p>
+            <p class="glossary-detail">Permitem ler dois registradores, operar na ULA/deslocador e gravar o resultado de volta em um único ciclo de relógio.</p>
+          </div>
+          <div class="glossary-card" data-filter-item data-category="mic1">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="Four clock subcycles" style="width:100%;max-width:240px;height:auto;display:block"><rect x="8" y="22" width="50" height="34" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="33" y="37" font-size="8" font-weight="bold" text-anchor="middle" fill="#1e40af">S1</text><text x="33" y="49" font-size="6.5" text-anchor="middle" fill="#1e40af">MIR</text><rect x="66" y="22" width="50" height="34" rx="4" fill="#e0f2fe" stroke="#0369a1"/><text x="91" y="37" font-size="8" font-weight="bold" text-anchor="middle" fill="#075985">S2</text><text x="91" y="49" font-size="6.5" text-anchor="middle" fill="#075985">Latch A/B</text><rect x="124" y="22" width="50" height="34" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="149" y="37" font-size="8" font-weight="bold" text-anchor="middle" fill="#92400e">S3</text><text x="149" y="49" font-size="6.5" text-anchor="middle" fill="#92400e">ALU/SH</text><rect x="182" y="22" width="50" height="34" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="207" y="37" font-size="8" font-weight="bold" text-anchor="middle" fill="#166534">S4</text><text x="207" y="49" font-size="6.5" text-anchor="middle" fill="#166534">Bus C/MPC</text><text x="120" y="72" font-size="8" text-anchor="middle" fill="#475569">1 microciclo = S1 → S2 → S3 → S4</text></svg></div>
+            <div class="card-kicker-row"><span class="badge">MIC-1 / MAC-1</span></div>
+            <h3>Ciclo de 4 Subciclos</h3>
+            <p>Divisão temporal de cada microinstrução em 4 fases.</p>
+            <p class="glossary-detail">S1 busca MIR na ROM; S2 carrega Latches A/B; S3 executa AMUX→ULA→SH e MAR; S4 grava Bus C/MBR, acessa cache e atualiza MPC.</p>
+          </div>
+          <div class="glossary-card" data-filter-item data-category="cache">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="AMAT formula" style="width:100%;max-width:240px;height:auto;display:block"><rect x="8" y="18" width="224" height="44" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="120" y="37" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle" fill="#1e40af">AMAT = t_hit + m_rate × pen</text><text x="120" y="53" font-size="8" text-anchor="middle" fill="#475569">Ex.: 1 + 0,25 × 4 = 2,0 ciclos</text></svg></div>
+            <div class="card-kicker-row"><span class="badge">Cache L1</span></div>
+            <h3>AMAT</h3>
+            <p>Average Memory Access Time — tempo médio de acesso à memória.</p>
+            <p class="glossary-detail">Combina tempo de hit com a penalidade média de misses (incluindo stalls de write-back na evicção de linhas dirty).</p>
+          </div>
+          <div class="glossary-card" data-filter-item data-category="cache">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="Compulsory miss" style="width:100%;max-width:240px;height:auto;display:block"><rect x="14" y="20" width="76" height="36" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="4 2"/><text x="52" y="42" font-size="8" text-anchor="middle" fill="#64748b">Vazio / Empty</text><text x="116" y="42" font-size="14" text-anchor="middle" fill="#b91c1c">→</text><rect x="142" y="20" width="84" height="36" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="184" y="36" font-size="8" font-weight="bold" text-anchor="middle" fill="#991b1b">1º acesso</text><text x="184" y="49" font-size="7" text-anchor="middle" fill="#991b1b">Cold Miss</text></svg></div>
+            <div class="card-kicker-row"><span class="badge">Cache L1</span></div>
+            <h3>Compulsory Miss (Cold Miss)</h3>
+            <p>Primeiro acesso absoluto a um bloco de memória.</p>
+            <p class="glossary-detail">Inevitável mesmo em uma cache infinita; só é reduzido aumentando o tamanho do bloco para aproveitar localidade espacial.</p>
+          </div>
+          <div class="glossary-card" data-filter-item data-category="cache">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="Capacity miss" style="width:100%;max-width:240px;height:auto;display:block"><rect x="14" y="18" width="90" height="46" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="59" y="34" font-size="7.5" font-family="monospace" text-anchor="middle" fill="#92400e">B0 B1 B2 B3</text><text x="59" y="49" font-size="7" text-anchor="middle" fill="#92400e">Cache cheia</text><rect x="140" y="24" width="86" height="34" rx="4" fill="#fee2e2" stroke="#dc2626"/><text x="183" y="44" font-size="8" font-weight="bold" text-anchor="middle" fill="#991b1b">B4 excede cap.</text><line x1="104" y1="41" x2="140" y2="41" stroke="#dc2626" stroke-width="1.5"/></svg></div>
+            <div class="card-kicker-row"><span class="badge">Cache L1</span></div>
+            <h3>Capacity Miss</h3>
+            <p>Ocorre quando o conjunto de trabalho excede o tamanho total da cache.</p>
+            <p class="glossary-detail">Mesmo uma cache totalmente associativa sofreria o miss porque não há linhas suficientes para guardar todos os blocos ativos.</p>
+          </div>
+          <div class="glossary-card" data-filter-item data-category="cache">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="Conflict miss" style="width:100%;max-width:240px;height:auto;display:block"><rect x="12" y="16" width="54" height="22" rx="3" fill="#fee2e2" stroke="#dc2626"/><text x="39" y="30" font-size="8" font-family="monospace" text-anchor="middle" fill="#991b1b">0x040</text><rect x="12" y="46" width="54" height="22" rx="3" fill="#fee2e2" stroke="#dc2626"/><text x="39" y="60" font-size="8" font-family="monospace" text-anchor="middle" fill="#991b1b">0x050</text><line x1="66" y1="27" x2="112" y2="40" stroke="#dc2626" stroke-width="1.5"/><line x1="66" y1="57" x2="112" y2="44" stroke="#dc2626" stroke-width="1.5"/><rect x="112" y="20" width="114" height="44" rx="4" fill="#f8fafc" stroke="#475569"/><text x="169" y="37" font-size="8" font-weight="bold" text-anchor="middle" fill="#991b1b">Conj. 0 disputa!</text><text x="169" y="52" font-size="7" text-anchor="middle" fill="#64748b">Conj. 1..3 vazios</text></svg></div>
+            <div class="card-kicker-row"><span class="badge">Cache L1</span></div>
+            <h3>Conflict Miss</h3>
+            <p>Colisão de blocos diferentes no mesmo conjunto de cache.</p>
+            <p class="glossary-detail">Eliminado aumentando a associatividade (ex.: de Direto 4×1 para 2-vias ou Totalmente Associativo).</p>
+          </div>
+          <div class="glossary-card" data-filter-item data-category="cache">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="Write-Back vs Write-Through" style="width:100%;max-width:240px;height:auto;display:block"><rect x="8" y="12" width="106" height="58" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="61" y="28" font-size="8" font-weight="bold" text-anchor="middle" fill="#1e40af">Write-Through</text><text x="61" y="45" font-size="7" text-anchor="middle" fill="#334155">Escreve sempre</text><text x="61" y="58" font-size="7" text-anchor="middle" fill="#334155">na Cache + RAM</text><rect x="126" y="12" width="106" height="58" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="179" y="28" font-size="8" font-weight="bold" text-anchor="middle" fill="#92400e">Write-Back</text><text x="179" y="45" font-size="7" text-anchor="middle" fill="#334155">Marca Dirty=1;</text><text x="179" y="58" font-size="7" text-anchor="middle" fill="#334155">grava na evicção</text></svg></div>
+            <div class="card-kicker-row"><span class="badge">Cache L1</span></div>
+            <h3>Write-Back vs Write-Through</h3>
+            <p>Estratégias de propagação de escrita da cache para a RAM.</p>
+            <p class="glossary-detail">Write-Through mantém RAM sempre atualizada (mais tráfego). Write-Back usa bit Dirty e reduz tráfego agrupando escritas até a evicção ou flush.</p>
+          </div>
+          <div class="glossary-card" data-filter-item data-category="cache">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="Write-Allocate vs No-Write-Allocate" style="width:100%;max-width:240px;height:auto;display:block"><rect x="8" y="16" width="106" height="50" rx="5" fill="#dcfce7" stroke="#15803d"/><text x="61" y="34" font-size="8" font-weight="bold" text-anchor="middle" fill="#166534">Write-Allocate</text><text x="61" y="50" font-size="7" text-anchor="middle" fill="#166534">Traz bloco p/ cache</text><rect x="126" y="16" width="106" height="50" rx="5" fill="#f8fafc" stroke="#64748b"/><text x="179" y="34" font-size="8" font-weight="bold" text-anchor="middle" fill="#334155">No-Write-Alloc</text><text x="179" y="50" font-size="7" text-anchor="middle" fill="#475569">Direto na RAM</text></svg></div>
+            <div class="card-kicker-row"><span class="badge">Cache L1</span></div>
+            <h3>Write-Allocate</h3>
+            <p>Define se um write miss carrega o bloco para dentro da cache.</p>
+            <p class="glossary-detail">Costuma ser pareado com Write-Back; já No-Write-Allocate (write-around) evita poluir a cache em escritas sem leitura posterior.</p>
+          </div>
+          <div class="glossary-card" data-filter-item data-category="cache">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="LRU vs FIFO replacement" style="width:100%;max-width:240px;height:auto;display:block"><rect x="10" y="16" width="100" height="50" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="60" y="33" font-size="8" font-weight="bold" text-anchor="middle" fill="#1e40af">LRU</text><text x="60" y="49" font-size="7" text-anchor="middle" fill="#334155">Remove menos usado</text><text x="60" y="59" font-size="7" text-anchor="middle" fill="#334155">recentemente</text><rect x="130" y="16" width="100" height="50" rx="5" fill="#f8fafc" stroke="#64748b"/><text x="180" y="33" font-size="8" font-weight="bold" text-anchor="middle" fill="#334155">FIFO</text><text x="180" y="49" font-size="7" text-anchor="middle" fill="#475569">Remove o mais</text><text x="180" y="59" font-size="7" text-anchor="middle" fill="#475569">antigo na fila</text></svg></div>
+            <div class="card-kicker-row"><span class="badge">Cache L1</span></div>
+            <h3>LRU vs FIFO</h3>
+            <p>Políticas de substituição de vítima em conjuntos cheios.</p>
+            <p class="glossary-detail">LRU preserva blocos quentes re-acessados recentemente; FIFO olha apenas a ordem de entrada e pode descartar blocos ainda usados.</p>
+          </div>
+          <div class="glossary-card" data-filter-item data-category="cache">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="Temporal and spatial locality" style="width:100%;max-width:240px;height:auto;display:block"><rect x="10" y="16" width="104" height="50" rx="5" fill="#dcfce7" stroke="#15803d"/><text x="62" y="33" font-size="8" font-weight="bold" text-anchor="middle" fill="#166534">Temporal</text><text x="62" y="49" font-size="7" font-family="monospace" text-anchor="middle" fill="#166534">X, X, X (laço)</text><rect x="126" y="16" width="104" height="50" rx="5" fill="#dbeafe" stroke="#1d4ed8"/><text x="178" y="33" font-size="8" font-weight="bold" text-anchor="middle" fill="#1e40af">Espacial / Spatial</text><text x="178" y="49" font-size="7" font-family="monospace" text-anchor="middle" fill="#1e40af">A[0], A[1], A[2]</text></svg></div>
+            <div class="card-kicker-row"><span class="badge">Cache L1</span></div>
+            <h3>Localidade Temporal e Espacial</h3>
+            <p>Padrões estatísticos que tornam a cache extremamente eficaz.</p>
+            <p class="glossary-detail">Temporal: endereços recém-usados tendem a ser reutilizados logo. Espacial: vizinhos de um endereço acessado tendem a ser usados em seguida.</p>
+          </div>
+          <div class="glossary-card" data-filter-item data-category="binary">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="Two's complement steps" style="width:100%;max-width:240px;height:auto;display:block"><rect x="8" y="16" width="66" height="44" rx="4" fill="#f8fafc" stroke="#64748b"/><text x="41" y="35" font-size="8" font-family="monospace" text-anchor="middle" fill="#0f172a">0000 0101</text><text x="41" y="50" font-size="7" text-anchor="middle" fill="#475569">+5</text><text x="82" y="42" font-size="10" text-anchor="middle" fill="#1d4ed8">~</text><rect x="90" y="16" width="64" height="44" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="122" y="35" font-size="8" font-family="monospace" text-anchor="middle" fill="#1e40af">1111 1010</text><text x="122" y="50" font-size="7" text-anchor="middle" fill="#1e40af">C1</text><text x="162" y="42" font-size="9" text-anchor="middle" fill="#15803d">+1</text><rect x="170" y="16" width="62" height="44" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="201" y="35" font-size="8" font-family="monospace" text-anchor="middle" fill="#166534">1111 1011</text><text x="201" y="50" font-size="7" text-anchor="middle" fill="#166534">-5 (C2)</text></svg></div>
+            <div class="card-kicker-row"><span class="badge">Binário / IEEE-754</span></div>
+            <h3>Complemento de 2</h3>
+            <p>Representação padrão de inteiros com sinal sem zero negativo.</p>
+            <p class="glossary-detail">Em 16 bits cobre de -32768 (0x8000) a +32767 (0x7FFF) e unifica o circuito de soma e subtração na ULA.</p>
+          </div>
+          <div class="glossary-card" data-filter-item data-category="binary">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="Signed overflow V=1" style="width:100%;max-width:240px;height:auto;display:block"><rect x="8" y="18" width="224" height="44" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="120" y="37" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle" fill="#991b1b">0x7FFF + 0x0001 = 0x8000</text><text x="120" y="53" font-size="7.5" text-anchor="middle" fill="#991b1b">+32767 + 1 → -32768 (V = 1)</text></svg></div>
+            <div class="card-kicker-row"><span class="badge">Binário / IEEE-754</span></div>
+            <h3>Overflow (Flag V)</h3>
+            <p>Estouro de faixa em operações aritméticas com sinal.</p>
+            <p class="glossary-detail">Dispara quando dois positivos geram negativo ou dois negativos geram positivo. É independente da flag de Carry (C).</p>
+          </div>
+          <div class="glossary-card" data-filter-item data-category="binary">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="IEEE-754 32-bit fields" style="width:100%;max-width:240px;height:auto;display:block"><rect x="8" y="20" width="22" height="32" rx="3" fill="#fee2e2" stroke="#dc2626"/><text x="19" y="39" font-size="8" font-weight="bold" text-anchor="middle" fill="#991b1b">S</text><rect x="34" y="20" width="68" height="32" rx="3" fill="#dbeafe" stroke="#1d4ed8"/><text x="68" y="39" font-size="8" font-weight="bold" text-anchor="middle" fill="#1e40af">Exp (8b)</text><rect x="106" y="20" width="126" height="32" rx="3" fill="#dcfce7" stroke="#15803d"/><text x="169" y="39" font-size="8" font-weight="bold" text-anchor="middle" fill="#166534">Mantissa (23b)</text><text x="120" y="69" font-size="8" font-family="monospace" text-anchor="middle" fill="#475569">E = e + 127 (bias)</text></svg></div>
+            <div class="card-kicker-row"><span class="badge">Binário / IEEE-754</span></div>
+            <h3>IEEE-754 Viés 127</h3>
+            <p>Deslocamento que armazena expoentes negativos e positivos como unsigned.</p>
+            <p class="glossary-detail">No float de 32 bits, E = 1..254 representa expoentes reais de -126 a +127; E = 0 e E = 255 são reservados para zero, subnormais, ±∞ e NaN.</p>
+          </div>
+          <div class="glossary-card" data-filter-item data-category="binary">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="Subnormal numbers near zero" style="width:100%;max-width:240px;height:auto;display:block"><line x1="16" y1="44" x2="224" y2="44" stroke="#64748b" stroke-width="1.5"/><circle cx="48" cy="44" r="4" fill="#0f172a"/><text x="48" y="60" font-size="7.5" text-anchor="middle" fill="#0f172a">0</text><circle cx="72" cy="44" r="3" fill="#d97706"/><circle cx="92" cy="44" r="3" fill="#d97706"/><circle cx="112" cy="44" r="3" fill="#d97706"/><text x="92" y="29" font-size="7.5" text-anchor="middle" fill="#92400e">Subnormais</text><circle cx="152" cy="44" r="4" fill="#1d4ed8"/><text x="176" y="60" font-size="7.5" text-anchor="middle" fill="#1e40af">Normais (2⁻¹²⁶)</text></svg></div>
+            <div class="card-kicker-row"><span class="badge">Binário / IEEE-754</span></div>
+            <h3>Número Subnormal</h3>
+            <p>Valores minúsculos com expoente 0 e mantissa ≠ 0.</p>
+            <p class="glossary-detail">Removem o '1' implícito, formando (0 + frac) × 2⁻¹²⁶ para oferecer underflow gradual até zero.</p>
+          </div>
+          <div class="glossary-card" data-filter-item data-category="mic1">
+            <div class="glossary-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" role="img" aria-label="Stack growth in MAC-1" style="width:100%;max-width:240px;height:auto;display:block"><rect x="70" y="10" width="100" height="20" rx="2" fill="#f8fafc" stroke="#94a3b8"/><text x="120" y="23" font-size="7.5" font-family="monospace" text-anchor="middle" fill="#334155">4094: local</text><rect x="70" y="30" width="100" height="20" rx="2" fill="#dbeafe" stroke="#1d4ed8"/><text x="120" y="43" font-size="7.5" font-family="monospace" text-anchor="middle" fill="#1e40af">4095: ret PC</text><rect x="70" y="50" width="100" height="20" rx="2" fill="#fef3c7" stroke="#d97706"/><text x="120" y="63" font-size="7.5" font-family="monospace" text-anchor="middle" fill="#92400e">4096: base SP</text><text x="38" y="42" font-size="8" font-family="monospace" text-anchor="middle" fill="#1d4ed8">SP ↓</text><line x1="52" y1="22" x2="52" y2="56" stroke="#1d4ed8" stroke-width="1.5"/></svg></div>
+            <div class="card-kicker-row"><span class="badge">MIC-1 / MAC-1</span></div>
+            <h3>Pilha (SP / CALL / RETN)</h3>
+            <p>Região LIFO que cresce do endereço 4096 para baixo.</p>
+            <p class="glossary-detail">PUSH e CALL decrementam SP antes de gravar; POP e RETN leem m[SP] e incrementam SP. Permite recursão e passagem de parâmetros.</p>
+          </div>
+        </div>
+        <p class="muted" data-filter-empty hidden style="margin-top:0.75rem">Nenhum item corresponde ao filtro atual.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Projeto educacional independente — não afiliado a Andrew S. Tanenbaum ou Pearson Education.</p>
+        <p>100% client-side — seus programas ficam apenas no seu navegador.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · Licença MIT</p>
+      </div>
+      <div class="footer-col">
+        <h3>Ferramentas</h3>
+        <ul>
+          <li><a href="../mic1/">Simulador MIC-1</a></li>
+          <li><a href="../cache-lab/">Lab de Cache</a></li>
+          <li><a href="../converter/">Conversor 16-bit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Estudo</h3>
+        <ul>
+          <li><a href="../trilhas/">Trilhas</a></li>
+          <li><a href="../artigos/">Artigos</a></li>
+          <li><a href="../exercicios/">Exercícios</a></li>
+          <li><a href="../referencia/">Referência</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="../about.html">Sobre</a></li>
+          <li><a href="../privacy.html">Privacidade</a></li>
+          <li><a href="../terms.html">Termos</a></li>
+          <li><a href="../en/reference/" hreflang="en">English</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Preferências de privacidade e cookies"></div>
+  <script type="module" src="../src/portal.js"></script>
+</body>
+</html>

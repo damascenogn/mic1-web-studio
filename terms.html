@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
   <title>Termos de Uso — MIC-1 Web Studio</title>
-  <meta name="description" content="Termos de Uso do MIC-1 Web Studio: uso educacional gratuito, licença MIT, isenção de garantias e aviso de não afiliação.">
+  <meta name="description" content="Termos de Uso do MIC-1 Web Studio: finalidade educacional gratuita, licença MIT, isenção de garantias e aviso de não afiliação.">
+  
   <meta name="author" content="Nicolas Damasceno de Souza">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1d4ed8">
@@ -18,7 +19,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/terms.html">
   <meta property="og:title" content="Termos de Uso — MIC-1 Web Studio">
-  <meta property="og:description" content="Termos de Uso do MIC-1 Web Studio: uso educacional gratuito, licença MIT, isenção de garantias e aviso de não afiliação.">
+  <meta property="og:description" content="Termos de Uso do MIC-1 Web Studio: finalidade educacional gratuita, licença MIT, isenção de garantias e aviso de não afiliação.">
   <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,7 +28,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Termos de Uso — MIC-1 Web Studio">
-  <meta name="twitter:description" content="Termos de Uso do MIC-1 Web Studio: uso educacional gratuito, licença MIT, isenção de garantias e aviso de não afiliação.">
+  <meta name="twitter:description" content="Termos de Uso do MIC-1 Web Studio: finalidade educacional gratuita, licença MIT, isenção de garantias e aviso de não afiliação.">
   <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -37,92 +38,129 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://damascenogn.github.io/mic1-web-studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Termos de Uso",
+          "item": "https://damascenogn.github.io/mic1-web-studio/terms.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="./">
-        <img class="brand-mark" src="./favicon.svg" alt="" width="34" height="34">
+<body data-default-lang="pt" data-base-path="./">
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="./" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="32" height="32">
         <span class="brand-text">
           <span class="brand-title">MIC-1 Web Studio</span>
-          <span class="brand-sub">Termos de Uso</span>
+          <span class="brand-sub">Arquitetura de Computadores</span>
         </span>
       </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Navegação principal do portal">
+        <a href="./" class="portal-nav-link">Início</a>
+        <div class="portal-nav-group">
+          <a href="./mic1/" class="portal-nav-link">Ferramentas</a>
+          <div class="portal-nav-dropdown">
+            <a href="./mic1/">Simulador MIC-1</a>
+            <a href="./cache-lab/">Lab de Cache</a>
+            <a href="./converter/">Conversor 16-bit</a>
+          </div>
+        </div>
+        <a href="./trilhas/" class="portal-nav-link">Trilhas</a>
+        <a href="./artigos/" class="portal-nav-link">Artigos</a>
+        <a href="./exercicios/" class="portal-nav-link">Exercícios</a>
+        <a href="./referencia/" class="portal-nav-link">Referência</a>
+        <a href="./about.html" class="portal-nav-link is-active" aria-current="page">Sobre</a>
+      </nav>
+
       <div class="header-actions">
-        <a class="btn btn-sm btn-ghost" href="./en/terms.html" hreflang="en">English</a>
-        <a class="btn btn-sm btn-primary" href="./">Voltar ao Simulador</a>
+        <a class="btn btn-sm btn-ghost" href="./en/terms.html" hreflang="en" title="Switch to English version">EN</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
       </div>
     </div>
   </header>
+  <noscript><div class="noscript-banner">Alguns mini-widgets interativos e filtros exigem JavaScript habilitado. Todo o conteúdo editorial, artigos, resoluções e referência MAC-1 continua acessível sem JavaScript.</div></noscript>
 
-  <main class="editorial-main">
-    <article class="editorial-card">
-      <div>
+  <main id="main-content" class="editorial-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Início</a><span aria-hidden="true">/</span> <span aria-current="page">Termos de Uso</span></nav>
+    <article class="article-shell">
+      <header class="article-head">
         <p class="editorial-meta">Última atualização: 27/12/2026</p>
         <h1>Termos de Uso</h1>
-      </div>
-      
-      <p>
-        Ao acessar o <strong>MIC-1 Web Studio</strong>, você concorda com estes termos de uso. Caso discorde de
-        alguma condição, interrompa o acesso ao site.
-      </p>
-
+      </header>
+      <div class="article-body">
+        <p>Ao acessar o <strong>MIC-1 Web Studio</strong>, você concorda com estes termos de uso.</p>
       <h2>1. Finalidade educacional</h2>
-      <p>
-        As ferramentas são oferecidas gratuitamente para ensino, estudo e simulação didática de microarquitetura
-        MIC-1, linguagem MAC-1, memória cache L1 e aritmética binária / IEEE-754.
-      </p>
-
+      <p>Ferramentas e conteúdos gratuitos para ensino e estudo de microarquitetura MIC-1, MAC-1, memória cache L1 e aritmética binária/IEEE-754.</p>
       <h2>2. Licença MIT</h2>
-      <p>
-        O código-fonte é distribuído sob a <strong>Licença MIT</strong> (Copyright © 2026 Nicolas Damasceno de
-        Souza), disponível integralmente em
-        <a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">github.com/damascenogn/mic1-web-studio</a>.
-      </p>
-
+      <p>Código-fonte distribuído sob licença MIT (Copyright © 2026 Nicolas Damasceno de Souza) em <a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">github.com/damascenogn/mic1-web-studio</a>.</p>
       <h2>3. Isenção de garantias</h2>
-      <p>
-        O software é fornecido <strong>"como está" (as is)</strong>, sem garantias expressas ou implícitas quanto à
-        adequação absoluta a convenções específicas de cada disciplina. Confira sempre opcodes, latências e critérios
-        de arredondamento com o material do seu professor e mantenha backups externos dos seus programas.
-      </p>
-
+      <p>O software é fornecido "como está" (as is). Confira sempre convenções de opcodes, penalidades e arredondamentos com o material do seu professor e mantenha backups externos dos seus programas.</p>
       <h2>4. Não afiliação</h2>
-      <p>
-        Projeto educacional independente e autoral, sem vínculo, endosso ou patrocínio de Andrew S. Tanenbaum ou
-        Pearson Education.
-      </p>
-
+      <p>Projeto educacional independente, sem vínculo com Andrew S. Tanenbaum ou Pearson Education.</p>
       <h2>5. Contato</h2>
-      <p>
-        Para dúvidas sobre estes termos, entre em contato em
-        <a href="mailto:contato@SEU-DOMINIO.com">contato@SEU-DOMINIO.com</a> ou via
-        <a href="https://github.com/damascenogn/mic1-web-studio/issues" rel="noopener noreferrer" target="_blank">GitHub Issues</a>.
-      </p>
+      <p><a href="mailto:contato@SEU-DOMINIO.com">contato@SEU-DOMINIO.com</a> ou <a href="https://github.com/damascenogn/mic1-web-studio/issues" rel="noopener noreferrer" target="_blank">GitHub Issues</a>.</p>
+      </div>
     </article>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
+    <div class="footer-grid">
       <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
         <p>Projeto educacional independente — não afiliado a Andrew S. Tanenbaum ou Pearson Education.</p>
         <p>100% client-side — seus programas ficam apenas no seu navegador.</p>
-        <nav class="footer-tools-links" aria-label="Páginas das ferramentas">
-          <a href="./">MIC-1 (PT)</a>
-          <a href="./cache-lab/">Cache Lab (PT)</a>
-          <a href="./converter/">Conversor (PT)</a>
-          <a href="./en/">MIC-1 (EN)</a>
-          <a href="./en/cache-lab/">Cache Lab (EN)</a>
-          <a href="./en/converter/">Converter (EN)</a>
-        </nav>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · Licença MIT</p>
       </div>
-      <nav class="footer-links" aria-label="Links institucionais">
-        <a href="./about.html">Sobre</a>
-        <a href="./privacy.html">Privacidade</a>
-        <a href="./terms.html">Termos</a>
-        <a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a>
-      </nav>
+      <div class="footer-col">
+        <h3>Ferramentas</h3>
+        <ul>
+          <li><a href="./mic1/">Simulador MIC-1</a></li>
+          <li><a href="./cache-lab/">Lab de Cache</a></li>
+          <li><a href="./converter/">Conversor 16-bit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Estudo</h3>
+        <ul>
+          <li><a href="./trilhas/">Trilhas</a></li>
+          <li><a href="./artigos/">Artigos</a></li>
+          <li><a href="./exercicios/">Exercícios</a></li>
+          <li><a href="./referencia/">Referência</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="./about.html">Sobre</a></li>
+          <li><a href="./privacy.html">Privacidade</a></li>
+          <li><a href="./terms.html">Termos</a></li>
+          <li><a href="./en/terms.html" hreflang="en">English</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
     </div>
   </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Preferências de privacidade e cookies"></div>
+  <script type="module" src="./src/portal.js"></script>
 </body>
 </html>

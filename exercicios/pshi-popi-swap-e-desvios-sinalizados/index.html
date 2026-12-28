@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>Operações Indiretas (PSHI/POPI), SWAP e Bug Clássico da Micro 56 | MIC-1 Web Studio</title>
+  <meta name="description" content="Analise transferência indireta via pilha, troca AC↔SP e por que POPI coloca +1 no Barramento A e SP no Barramento B.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/exercicios/pshi-popi-swap-e-desvios-sinalizados/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/pshi-popi-swap-e-desvios-sinalizados/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/pshi-popi-swap-signed-branches/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/pshi-popi-swap-e-desvios-sinalizados/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/exercicios/pshi-popi-swap-e-desvios-sinalizados/">
+  <meta property="og:title" content="Operações Indiretas (PSHI/POPI), SWAP e Bug Clássico da Micro 56 | MIC-1 Web Studio">
+  <meta property="og:description" content="Analise transferência indireta via pilha, troca AC↔SP e por que POPI coloca +1 no Barramento A e SP no Barramento B.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Operações Indiretas (PSHI/POPI), SWAP e Bug Clássico da Micro 56 | MIC-1 Web Studio">
+  <meta name="twitter:description" content="Analise transferência indireta via pilha, troca AC↔SP e por que POPI coloca +1 no Barramento A e SP no Barramento B.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Operações Indiretas (PSHI/POPI), SWAP e Bug Clássico da Micro 56",
+      "description": "Analise transferência indireta via pilha, troca AC↔SP e por que POPI coloca +1 no Barramento A e SP no Barramento B.",
+      "url": "https://damascenogn.github.io/mic1-web-studio/exercicios/pshi-popi-swap-e-desvios-sinalizados/",
+      "inLanguage": "pt-BR",
+      "learningResourceType": "Practice Problem",
+      "educationalLevel": "Nível Prova"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://damascenogn.github.io/mic1-web-studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Exercícios",
+          "item": "https://damascenogn.github.io/mic1-web-studio/exercicios/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Operações Indiretas (PSHI/POPI), SWAP e Bug Clássico da Micro 56",
+          "item": "https://damascenogn.github.io/mic1-web-studio/exercicios/pshi-popi-swap-e-desvios-sinalizados/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="pt" data-base-path="../../">
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../../" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Arquitetura de Computadores</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Navegação principal do portal">
+        <a href="../../" class="portal-nav-link">Início</a>
+        <div class="portal-nav-group">
+          <a href="../../mic1/" class="portal-nav-link">Ferramentas</a>
+          <div class="portal-nav-dropdown">
+            <a href="../../mic1/">Simulador MIC-1</a>
+            <a href="../../cache-lab/">Lab de Cache</a>
+            <a href="../../converter/">Conversor 16-bit</a>
+          </div>
+        </div>
+        <a href="../../trilhas/" class="portal-nav-link">Trilhas</a>
+        <a href="../../artigos/" class="portal-nav-link">Artigos</a>
+        <a href="../../exercicios/" class="portal-nav-link is-active" aria-current="page">Exercícios</a>
+        <a href="../../referencia/" class="portal-nav-link">Referência</a>
+        <a href="../../about.html" class="portal-nav-link">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../../en/exercises/pshi-popi-swap-signed-branches/" hreflang="en" title="Switch to English version">EN</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Alguns mini-widgets interativos e filtros exigem JavaScript habilitado. Todo o conteúdo editorial, artigos, resoluções e referência MAC-1 continua acessível sem JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Início</a><span aria-hidden="true">/</span> <a href="../../exercicios/">Exercícios</a><span aria-hidden="true">/</span> <span aria-current="page">Operações Indiretas (PSHI/POPI), SWAP e Bug Clássico da Micro 56</span></nav>
+    <article class="article-shell">
+      <header class="article-head">
+        <div class="article-meta-row">
+          <span class="badge badge-exam">Nível Prova</span>
+          <span class="badge badge-info">MIC-1 / MAC-1</span>
+        </div>
+        <h1>Operações Indiretas (PSHI/POPI), SWAP e Bug Clássico da Micro 56</h1>
+        <p class="article-lead">Analise transferência indireta via pilha, troca AC↔SP e por que POPI coloca +1 no Barramento A e SP no Barramento B.</p>
+      </header>
+
+      <div class="article-body">
+        <section>
+          <h2>Enunciado</h2>
+          <p>Examine o programa abaixo (que usa <code>EQU</code>, <code>ORG</code> e <code>.BLOCK</code>):</p>
+<pre><code>NEG_K EQU -15
+        LOCO ORIG
+        PSHI
+        LOCO DEST
+        POPI
+        LODD VAL
+        JNEG NEG_OK
+        JUMP FAIL
+NEG_OK: SWAP
+        SWAP
+        LODD DEST
+        JNZE DONE
+FAIL:   LOCO 0
+DONE:   HALT
+
+        ORG 0x030
+ORIG:   DATA 42
+VAL:    DATA NEG_K
+DEST:   .BLOCK 1</code></pre>
+<p>Responda: (a) qual valor termina em <code>m[DEST]</code> e em <code>AC</code>? (b) por que a microinstrução 56 (<code>POPI</code>) precisa configurar <code>a = "+1", b = "SP"</code> em vez de <code>a = "SP", b = "+1"</code>? (c) o desvio <code>JNEG NEG_OK</code> é tomado?</p>
+        </section>
+      </div>
+
+      <div class="exercise-cta-bar">
+        <a class="btn btn-primary" href="../../mic1/#code=TkVHX0sgRVFVIC0xNQogICAgICAgIExPQ08gT1JJRwogICAgICAgIFBTSEkKICAgICAgICBMT0NPIERFU1QKICAgICAgICBQT1BJCiAgICAgICAgTE9ERCBWQUwKICAgICAgICBKTkVHIE5FR19PSwogICAgICAgIEpVTVAgRkFJTApORUdfT0s6IFNXQVAKICAgICAgICBTV0FQCiAgICAgICAgTE9ERCBERVNUCiAgICAgICAgSk5aRSBET05FCkZBSUw6ICAgTE9DTyAwCkRPTkU6ICAgSEFMVAoKICAgICAgICBPUkcgMHgwMzAKT1JJRzogICBEQVRBIDQyClZBTDogICAgREFUQSBORUdfSwpERVNUOiAgIC5CTE9DSyAx">Abrir e rodar no Simulador →</a>
+        
+      </div>
+
+      <details class="hints-details">
+          <summary>Dicas progressivas (clique para revelar)</summary>
+          <ol><li>No caminho de dados MIC-1, o registrador MAR só pode receber dados provenientes do Latch B.</li><li>POPI lê m[SP antigo] e incrementa SP na mesma microinstrução.</li><li>NEG_K vale -15 (bit 15 = 1, flag N = 1).</li></ol>
+        </details>
+
+      <aside class="ad-slot ad-slot--hidden" id="ad-slot-in-exercise" data-ad-slot-name="in-exercise" data-ad-label="Publicidade" aria-label="Publicidade"></aside>
+
+      <details class="solution-details">
+        <summary>Resolução passo a passo (clique para revelar)</summary>
+        <div class="solution-body"><ol>
+<li><code>LOCO ORIG</code> coloca <code>0x030</code> em <code>AC</code>. <code>PSHI</code> lê <code>m[0x030]=42</code>, decrementa <code>SP=4095</code> e grava <code>42</code> em <code>m[4095]</code>. <code>LOCO DEST</code> coloca <code>0x032</code> em <code>AC</code>; <code>POPI</code> desempilha <code>42</code> e grava em <code>m[0x032]</code>, restaurando <code>SP=4096</code>.</li>
+<li><strong>Hardware da micro 56:</strong> o <code>MAR</code> carrega obrigatoriamente a saída do <code>Latch B</code>. Se colocássemos <code>+1</code> em <code>B</code>, o <code>MAR</code> receberia o endereço <code>1</code> em vez de <code>SP</code>! Ao colocar <code>SP</code> em <code>B</code> e <code>+1</code> em <code>A</code>, temos simultaneamente <code>MAR := SP</code> e <code>SP := (+1) + SP</code> (a soma é comutativa).</li>
+<li><code>LODD VAL</code> carrega <code>-15 (0xFFF1)</code> → bit de sinal <code>N=1</code> → <code>JNEG NEG_OK</code> é tomado. Dois <code>SWAP</code> restauram <code>AC=-15, SP=4096</code>. Por fim, <code>LODD DEST</code> carrega <strong>42</strong> em <code>AC</code> e <code>JNZE DONE</code> encerra em <code>HALT</code>.</li>
+</ol></div>
+      </details>
+
+      <div class="takeaway-box">
+        <h2>Lição principal</h2>
+        <p>Questão clássica de prova: MAR só enxerga o Barramento B, então qualquer microinstrução que faz mar := R; R := R + 1 exige a = +1 e b = R.</p>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Navegação entre exercícios">
+        <a href="../../exercicios/frame-pilha-call-desp-lodl-retn/">← Anterior: Frame de Pilha com CALL, DESP, LODL, STOL e RETN</a>
+        <a href="../../exercicios/mapeamento-direto-tag-indice-offset/">Decomposição Tag / Índice / Offset e Localidade Espacial Próximo →</a>
+      </nav>
+    </article>
+
+    <section class="related-section">
+    <h2>Exercícios e artigos relacionados</h2>
+    <div class="portal-grid"><a class="content-card" href="../../exercicios/rastreio-ciclo-mic1-soma-subtracao/">
+      <div class="card-kicker-row">
+        <span class="badge badge-basic">Básico</span>
+        <span class="card-meta">Exercícios</span>
+      </div>
+      <h3>Rastreio de AC, PC, MAR e MBR em Soma e Subtração MAC-1</h3>
+      <p>Acompanhe passo a passo a execução das macroinstruções LODD, ADDD, SUBD e STOD no caminho de dados MIC-1.</p>
+      <span class="card-footer-link">Resolver exercício →</span>
+    </a>
+<a class="content-card" href="../../exercicios/frame-pilha-call-desp-lodl-retn/">
+      <div class="card-kicker-row">
+        <span class="badge badge-intermediate">Intermediário</span>
+        <span class="card-meta">Exercícios</span>
+      </div>
+      <h3>Frame de Pilha com CALL, DESP, LODL, STOL e RETN</h3>
+      <p>Calcule a evolução de SP e os deslocamentos relativos (SP + offset) em uma sub-rotina com variável local.</p>
+      <span class="card-footer-link">Resolver exercício →</span>
+    </a>
+<a class="content-card" href="../../artigos/como-funciona-mic1-tanenbaum/">
+      <div class="card-kicker-row">
+        <span class="badge badge-info">Microarquitetura</span>
+        <span class="card-meta">9 min de leitura</span>
+      </div>
+      <h3>Como funciona a arquitetura MIC-1 / MAC-1 de Tanenbaum (passo a passo)</h3>
+      <p>Guia definitivo da microarquitetura MIC-1: banco de registradores, barramentos A/B/C, ciclo de 4 subciclos, decodificação de opcodes na ROM e execução completa de uma soma em MAC-1.</p>
+      <span class="card-footer-link">Ler artigo →</span>
+    </a></div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Projeto educacional independente — não afiliado a Andrew S. Tanenbaum ou Pearson Education.</p>
+        <p>100% client-side — seus programas ficam apenas no seu navegador.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · Licença MIT</p>
+      </div>
+      <div class="footer-col">
+        <h3>Ferramentas</h3>
+        <ul>
+          <li><a href="../../mic1/">Simulador MIC-1</a></li>
+          <li><a href="../../cache-lab/">Lab de Cache</a></li>
+          <li><a href="../../converter/">Conversor 16-bit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Estudo</h3>
+        <ul>
+          <li><a href="../../trilhas/">Trilhas</a></li>
+          <li><a href="../../artigos/">Artigos</a></li>
+          <li><a href="../../exercicios/">Exercícios</a></li>
+          <li><a href="../../referencia/">Referência</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="../../about.html">Sobre</a></li>
+          <li><a href="../../privacy.html">Privacidade</a></li>
+          <li><a href="../../terms.html">Termos</a></li>
+          <li><a href="../../en/exercises/pshi-popi-swap-signed-branches/" hreflang="en">English</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Preferências de privacidade e cookies"></div>
+  <script type="module" src="../../src/portal.js"></script>
+</body>
+</html>

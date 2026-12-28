@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>IEEE-754 explicado: sinal, expoente, mantissa e por que 0.1 + 0.2 ≠ 0.3 | MIC-1 Web Studio</title>
+  <meta name="description" content="Guia prático de ponto flutuante IEEE-754 de 32 bits: conversão passo a passo de -12.75 e 0.1, expoente com bias 127, bit implícito, subnormais, Infinity e NaN.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/artigos/ieee-754-ponto-flutuante-explicado/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/artigos/ieee-754-ponto-flutuante-explicado/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/articles/ieee-754-floating-point-explained/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/artigos/ieee-754-ponto-flutuante-explicado/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/artigos/ieee-754-ponto-flutuante-explicado/">
+  <meta property="og:title" content="IEEE-754 explicado: sinal, expoente, mantissa e por que 0.1 + 0.2 ≠ 0.3 | MIC-1 Web Studio">
+  <meta property="og:description" content="Guia prático de ponto flutuante IEEE-754 de 32 bits: conversão passo a passo de -12.75 e 0.1, expoente com bias 127, bit implícito, subnormais, Infinity e NaN.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IEEE-754 explicado: sinal, expoente, mantissa e por que 0.1 + 0.2 ≠ 0.3 | MIC-1 Web Studio">
+  <meta name="twitter:description" content="Guia prático de ponto flutuante IEEE-754 de 32 bits: conversão passo a passo de -12.75 e 0.1, expoente com bias 127, bit implícito, subnormais, Infinity e NaN.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "IEEE-754 explicado: sinal, expoente, mantissa e por que 0.1 + 0.2 ≠ 0.3",
+      "description": "Guia prático de ponto flutuante IEEE-754 de 32 bits: conversão passo a passo de -12.75 e 0.1, expoente com bias 127, bit implícito, subnormais, Infinity e NaN.",
+      "dateModified": "2026-12-27",
+      "datePublished": "2026-12-27",
+      "inLanguage": "pt-BR",
+      "image": "https://damascenogn.github.io/mic1-web-studio/assets/og-image.png",
+      "author": {
+        "@type": "Person",
+        "name": "Nicolas Damasceno de Souza"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MIC-1 Web Studio"
+      },
+      "mainEntityOfPage": "https://damascenogn.github.io/mic1-web-studio/artigos/ieee-754-ponto-flutuante-explicado/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Por que existem +0 e -0 no padrão IEEE-754?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Como o bit de sinal é independente dos demais campos, zerar expoente e mantissa mantém S=0 ou S=1. O padrão exige que +0 == -0 seja verdadeiro, mas preserva o sinal em operações como 1/+0 (+Infinity) e 1/-0 (-Infinity)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual é a diferença entre IEEE-754 de 32 bits e 64 bits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Float32 usa 1+8+23 bits (bias 127, ~7 dígitos decimais precisos). Float64 usa 1+11+52 bits (bias 1023, ~15–17 dígitos decimais precisos), reduzindo erros de arredondamento sem eliminá-los para frações como 0.1."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que significa NaN em IEEE-754?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NaN (Not a Number) ocorre quando exp=255 e a mantissa não é zero. Representa resultados indefinidos como 0.0/0.0 ou raiz quadrada de negativo, e tem a propriedade única de que NaN === NaN é sempre falso."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://damascenogn.github.io/mic1-web-studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Artigos",
+          "item": "https://damascenogn.github.io/mic1-web-studio/artigos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "IEEE-754 explicado: sinal, expoente, mantissa e por que 0.1 + 0.2 ≠ 0.3",
+          "item": "https://damascenogn.github.io/mic1-web-studio/artigos/ieee-754-ponto-flutuante-explicado/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="pt" data-base-path="../../">
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../../" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Arquitetura de Computadores</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Navegação principal do portal">
+        <a href="../../" class="portal-nav-link">Início</a>
+        <div class="portal-nav-group">
+          <a href="../../mic1/" class="portal-nav-link">Ferramentas</a>
+          <div class="portal-nav-dropdown">
+            <a href="../../mic1/">Simulador MIC-1</a>
+            <a href="../../cache-lab/">Lab de Cache</a>
+            <a href="../../converter/">Conversor 16-bit</a>
+          </div>
+        </div>
+        <a href="../../trilhas/" class="portal-nav-link">Trilhas</a>
+        <a href="../../artigos/" class="portal-nav-link is-active" aria-current="page">Artigos</a>
+        <a href="../../exercicios/" class="portal-nav-link">Exercícios</a>
+        <a href="../../referencia/" class="portal-nav-link">Referência</a>
+        <a href="../../about.html" class="portal-nav-link">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../../en/articles/ieee-754-floating-point-explained/" hreflang="en" title="Switch to English version">EN</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Alguns mini-widgets interativos e filtros exigem JavaScript habilitado. Todo o conteúdo editorial, artigos, resoluções e referência MAC-1 continua acessível sem JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Início</a><span aria-hidden="true">/</span> <a href="../../artigos/">Artigos</a><span aria-hidden="true">/</span> <span aria-current="page">IEEE-754 explicado: sinal, expoente, mantissa e por que 0.1 + 0.2 ≠ 0.3</span></nav>
+    <article class="article-shell">
+      <header class="article-head">
+        <div class="article-meta-row">
+          <span class="badge badge-info">Binário &amp; IEEE-754</span>
+          <span>9 min de leitura</span>
+          <span>Atualizado em 2026-12-27</span>
+        </div>
+        <h1>IEEE-754 explicado: sinal, expoente, mantissa e por que 0.1 + 0.2 ≠ 0.3</h1>
+        <p class="article-lead">Todo desenvolvedor já esbarrou no clássico 0.1 + 0.2 === 0.30000000000000004 em JavaScript, Python ou C. Isso não é um bug da linguagem — é uma consequência matemática direta de representar frações decimais usando o padrão binário IEEE-754.</p>
+      </header>
+
+      <nav class="toc-box" aria-label="Neste artigo">
+        <h2>Neste artigo</h2>
+        <ol><li><a href="#os-tres-campos-de-um-numero-ieee-754-de-32-bits">Os três campos de um número IEEE-754 de 32 bits</a></li><li><a href="#exemplo-1-por-que-12-75-e-exato-0xc14c0000">Exemplo 1: por que -12.75 é exato (0xC14C0000)</a></li><li><a href="#exemplo-2-a-origem-exata-de-0-1-0-2-0-3">Exemplo 2: a origem exata de 0.1 + 0.2 ≠ 0.3</a></li><li><a href="#precisao-vs-alcance-por-que-existem-numeros-subnormais">Precisão vs. alcance: por que existem números subnormais</a></li></ol>
+      </nav>
+
+      <div class="article-body">
+        <section><h2 id="os-tres-campos-de-um-numero-ieee-754-de-32-bits">Os três campos de um número IEEE-754 de 32 bits</h2><p>O padrão <strong>IEEE-754 binary32</strong> (<code>float</code> em C/Java, base didática do nosso inspetor) codifica qualquer valor real aproximado usando exatamente 32 bits:</p>
+<table class="data-table">
+  <thead>
+    <tr><th>Campo</th><th>Posição</th><th>Largura</th><th>Função matemática</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Sinal (S)</td><td class="mono">bit 31</td><td>1 bit</td><td><code>0</code> = positivo, <code>1</code> = negativo (<code>(-1)^S</code>)</td></tr>
+    <tr><td>Expoente (exp)</td><td class="mono">bits 30–23</td><td>8 bits</td><td>Expoente enviesado: <code>E = exp - 127</code></td></tr>
+    <tr><td>Mantissa / Fração (F)</td><td class="mono">bits 22–0</td><td>23 bits</td><td>Parte fracionária após o bit implícito <code>1.</code></td></tr>
+  </tbody>
+</table>
+<p>Por que usar <strong>viés (bias) 127</strong> no expoente em vez de complemento de 2? Porque com bias, números flutuantes positivos ficam ordenados exatamente na mesma sequência lexicográfica de inteiros sem sinal de 32 bits! Comparar dois floats em hardware fica tão rápido quanto comparar dois inteiros.</p></section>
+        <section><h2 id="exemplo-1-por-que-12-75-e-exato-0xc14c0000">Exemplo 1: por que -12.75 é exato (0xC14C0000)</h2><p>Frações cujos denominadores são potências de 2 (<code>0.5</code>, <code>0.25</code>, <code>0.75</code>, <code>0.125</code>) têm representação finita exata em binário. Veja <code>-12.75</code>:</p>
+<ol>
+  <li><code>S = 1</code> (negativo).</li>
+  <li>Parte inteira: <code>12 = 8 + 4 = 1100<sub>2</sub></code>. Parte fracionária: <code>0.75 = 1/2 + 1/4 = .11<sub>2</sub></code>.</li>
+  <li>Valor em binário: <code>1100.11<sub>2</sub> = 1.10011<sub>2</sub> × 2<sup>3</sup></code>.</li>
+  <li>Expoente enviesado: <code>exp = 3 + 127 = 130 = 10000010<sub>2</sub></code>.</li>
+  <li>Mantissa (23 bits): <code>10011000000000000000000</code>.</li>
+  <li>Concatenação: <code>1100 0001 0100 1100 0000 0000 0000 0000<sub>2</sub> = 0xC14C0000</code>.</li>
+</ol>
+<p>Zero perda de informação: reconverter <code>0xC14C0000</code> devolve exatamente <code>-12.75</code>.</p></section>
+<aside class="ad-slot ad-slot--hidden" id="ad-slot-in-article" data-ad-slot-name="in-article" data-ad-label="Publicidade" aria-label="Publicidade"></aside>
+        <section><h2 id="exemplo-2-a-origem-exata-de-0-1-0-2-0-3">Exemplo 2: a origem exata de 0.1 + 0.2 ≠ 0.3</h2><p>Da mesma forma que <code>1/3 = 0.3333…</code> não termina em base 10, <code>1/10 = 0.1</code> não termina em base 2 porque <code>10 = 2 × 5</code> contém o fator primo <code>5</code>:</p>
+<p><code>0.1<sub>10</sub> = 0.00011001100110011001100110011…<sub>2</sub></code></p>
+<p>Normalizando: <code>1.100110011001100110011001100… × 2<sup>-4</sup></code>. Como a precisão simples só guarda 23 bits após a vírgula, o padrão aplica <em>round-to-nearest-even</em>, arredondando para cima o último bit:</p>
+<ul>
+  <li><code>0.1</code> em float32 → <code>0x3DCCCCCD</code> (expoente <code>exp = 123</code>, <code>E = -4</code>) ≈ <code>0.10000000149011612</code>.</li>
+  <li><code>0.2</code> em float32 → <code>0x3E4CCCCD</code> (expoente <code>exp = 124</code>, <code>E = -3</code>) ≈ <code>0.20000000298023224</code>.</li>
+  <li>Em float64 (64 bits, usado pelo <code>Number</code> do JavaScript), o mesmo fenômeno acontece na casa de <code>10<sup>-17</sup></code>, produzindo <code>0.30000000000000004</code>!</li>
+</ul>
+<h3>Boas práticas em código de produção</h3>
+<p>Nunca compare floats calculados com igualdade estrita (<code>a === b</code>). Use tolerância (<code>Math.abs(a - b) &lt; 1e-6</code>) para cálculos científicos/gráficos e use inteiros em centavos (ou bibliotecas decimais arbitrárias) para valores monetários.</p></section>
+        <section><h2 id="precisao-vs-alcance-por-que-existem-numeros-subnormais">Precisão vs. alcance: por que existem números subnormais</h2><p>O menor float32 normalizado positivo é <code>1.0 × 2<sup>-126</sup> ≈ 1.175 × 10<sup>-38</sup></code>. Sem números subnormais (<code>exp = 0, F ≠ 0</code>), haveria um salto abrupto até <code>0</code> — fazendo expressões válidas como <code>x - y === 0</code> retornarem verdadeiro quando <code>x ≠ y</code>! Os subnormais abrem mão do bit implícito <code>1.</code> (<code>0.F × 2<sup>-126</sup></code>), garantindo <em>underflow gradual</em> até <code>2<sup>-149</sup> ≈ 1.4 × 10<sup>-45</sup></code>.</p>
+<h3>Tabela de referência rápida: padrões especiais IEEE-754</h3>
+<table class="data-table">
+  <thead>
+    <tr><th>Padrão</th><th>Expoente (exp)</th><th>Mantissa (F)</th><th>Exemplo hex</th><th>Significado</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>+0 / -0</td><td class="mono">0x00</td><td class="mono">0</td><td class="mono">0x00000000 / 0x80000000</td><td>Zero com sinal</td></tr>
+    <tr><td>Subnormal</td><td class="mono">0x00</td><td class="mono">≠ 0</td><td class="mono">0x00000001</td><td>Valor mínimo (~1.4e-45)</td></tr>
+    <tr><td>Normal</td><td class="mono">0x01–0xFE</td><td>qualquer</td><td class="mono">0x3F800000 (1.0)</td><td>Float normalizado padrão</td></tr>
+    <tr><td>+Inf / -Inf</td><td class="mono">0xFF</td><td class="mono">0</td><td class="mono">0x7F800000 / 0xFF800000</td><td>Overflow acima de ~3.4e38</td></tr>
+    <tr><td>NaN</td><td class="mono">0xFF</td><td class="mono">≠ 0</td><td class="mono">0x7FC00000</td><td>Operação indefinida (0/0, √-1)</td></tr>
+  </tbody>
+</table>
+<h3>Cuidado com o cancelamento catastrófico</h3>
+<p>Outro efeito clássico da mantissa finita de 23 bits é o <strong>cancelamento catastrófico</strong>: subtrair dois números muito próximos (ex.: <code>1.0000002 - 1.0000001</code>) anula os dígitos mais significativos exatos e amplia o ruído de arredondamento nos bits finais. Experimente digitar <code>16777216</code> (<code>2<sup>24</sup></code>) e depois <code>16777217</code> no inspetor acima: a partir desse limiar, o espaçamento entre floats consecutivos chega a <code>1.0</code>, fazendo <code>16777216 + 1 === 16777216</code> em precisão simples!</p></section>
+      </div>
+
+      <section class="edu-section">
+          <h3>Perguntas frequentes</h3>
+          <div class="faq-list">
+            <details class="faq-item"><summary>Por que existem +0 e -0 no padrão IEEE-754?</summary><p>Como o bit de sinal é independente dos demais campos, zerar expoente e mantissa mantém S=0 ou S=1. O padrão exige que +0 == -0 seja verdadeiro, mas preserva o sinal em operações como 1/+0 (+Infinity) e 1/-0 (-Infinity).</p></details>
+            <details class="faq-item"><summary>Qual é a diferença entre IEEE-754 de 32 bits e 64 bits?</summary><p>Float32 usa 1+8+23 bits (bias 127, ~7 dígitos decimais precisos). Float64 usa 1+11+52 bits (bias 1023, ~15–17 dígitos decimais precisos), reduzindo erros de arredondamento sem eliminá-los para frações como 0.1.</p></details>
+            <details class="faq-item"><summary>O que significa NaN em IEEE-754?</summary><p>NaN (Not a Number) ocorre quando exp=255 e a mantissa não é zero. Representa resultados indefinidos como 0.0/0.0 ou raiz quadrada de negativo, e tem a propriedade única de que NaN === NaN é sempre falso.</p></details>
+          </div>
+        </section>
+
+      <section class="related-section" style="padding:1.15rem;box-shadow:none;background:var(--surface-subtle)">
+        <h2>Pratique agora</h2>
+        <div class="portal-grid">
+          <a class="tool-card" href="../../converter/">
+            <span class="badge badge-info">Abrir ferramenta completa</span>
+            <h3>Conversor 16-bit</h3>
+            <span class="card-footer-link">Abrir ferramenta completa →</span>
+          </a>
+          <a class="content-card" href="../../exercicios/overflow-complemento-de-2-e-ieee754/">
+              <span class="badge badge-intermediate">Intermediário</span>
+              <h3>Overflow em 16 Bits (Complemento de 2) e Codificação IEEE-754 de -13,625</h3>
+              <span class="card-footer-link">Resolver exercício →</span>
+            </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Projeto educacional independente — não afiliado a Andrew S. Tanenbaum ou Pearson Education.</p>
+        <p>100% client-side — seus programas ficam apenas no seu navegador.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · Licença MIT</p>
+      </div>
+      <div class="footer-col">
+        <h3>Ferramentas</h3>
+        <ul>
+          <li><a href="../../mic1/">Simulador MIC-1</a></li>
+          <li><a href="../../cache-lab/">Lab de Cache</a></li>
+          <li><a href="../../converter/">Conversor 16-bit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Estudo</h3>
+        <ul>
+          <li><a href="../../trilhas/">Trilhas</a></li>
+          <li><a href="../../artigos/">Artigos</a></li>
+          <li><a href="../../exercicios/">Exercícios</a></li>
+          <li><a href="../../referencia/">Referência</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="../../about.html">Sobre</a></li>
+          <li><a href="../../privacy.html">Privacidade</a></li>
+          <li><a href="../../terms.html">Termos</a></li>
+          <li><a href="../../en/articles/ieee-754-floating-point-explained/" hreflang="en">English</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Preferências de privacidade e cookies"></div>
+  <script type="module" src="../../src/portal.js"></script>
+</body>
+</html>

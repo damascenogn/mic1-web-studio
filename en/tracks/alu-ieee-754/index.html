@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>16-bit ALU, N/Z Flags, and IEEE-754 Floating Point | MIC-1 Web Studio</title>
+  <meta name="description" content="Explore the four primitive operations of the MIC-1 ALU, arithmetic vs. logical shifting, and the complete anatomy of a single-precision IEEE-754 float.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/alu-ieee-754/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/trilhas/ula-ieee-754/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/alu-ieee-754/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/trilhas/ula-ieee-754/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/en/tracks/alu-ieee-754/">
+  <meta property="og:title" content="16-bit ALU, N/Z Flags, and IEEE-754 Floating Point | MIC-1 Web Studio">
+  <meta property="og:description" content="Explore the four primitive operations of the MIC-1 ALU, arithmetic vs. logical shifting, and the complete anatomy of a single-precision IEEE-754 float.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="16-bit ALU, N/Z Flags, and IEEE-754 Floating Point | MIC-1 Web Studio">
+  <meta name="twitter:description" content="Explore the four primitive operations of the MIC-1 ALU, arithmetic vs. logical shifting, and the complete anatomy of a single-precision IEEE-754 float.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "16-bit ALU, N/Z Flags, and IEEE-754 Floating Point",
+      "description": "Explore the four primitive operations of the MIC-1 ALU, arithmetic vs. logical shifting, and the complete anatomy of a single-precision IEEE-754 float.",
+      "url": "https://damascenogn.github.io/mic1-web-studio/en/tracks/alu-ieee-754/",
+      "inLanguage": "en",
+      "learningResourceType": "Interactive Chapter",
+      "timeRequired": "PT20M",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "MIC-1 Web Studio",
+        "url": "https://damascenogn.github.io/mic1-web-studio"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tracks",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/tracks/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "16-bit ALU, N/Z Flags, and IEEE-754 Floating Point",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/tracks/alu-ieee-754/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="en" data-base-path="../../../">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../../../en/" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../../../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Computer Architecture</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Main portal navigation">
+        <a href="../../../en/" class="portal-nav-link">Home</a>
+        <div class="portal-nav-group">
+          <a href="../../../en/mic1/" class="portal-nav-link">Tools</a>
+          <div class="portal-nav-dropdown">
+            <a href="../../../en/mic1/">MIC-1 Simulator</a>
+            <a href="../../../en/cache-lab/">Cache Lab</a>
+            <a href="../../../en/converter/">16-bit Converter</a>
+          </div>
+        </div>
+        <a href="../../../en/tracks/" class="portal-nav-link is-active" aria-current="page">Tracks</a>
+        <a href="../../../en/articles/" class="portal-nav-link">Articles</a>
+        <a href="../../../en/exercises/" class="portal-nav-link">Exercises</a>
+        <a href="../../../en/reference/" class="portal-nav-link">Reference</a>
+        <a href="../../../en/about.html" class="portal-nav-link">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../../../trilhas/ula-ieee-754/" hreflang="pt-BR" title="Mudar para versão em Português">PT</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Interactive live widgets and instant filters require JavaScript enabled. All editorial articles, walkthroughs, and the MAC-1 reference remain readable without JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../en/">Home</a><span aria-hidden="true">/</span> <a href="../../../en/tracks/">Tracks</a><span aria-hidden="true">/</span> <span aria-current="page">16-bit ALU, N/Z Flags, and IEEE-754 Floating Point</span></nav>
+    <article class="article-shell">
+      <header class="article-head">
+        <div class="article-meta-row">
+          <span class="badge badge-info">Module 2</span>
+          <span>20 min</span>
+        </div>
+        <h1>16-bit ALU, N/Z Flags, and IEEE-754 Floating Point</h1>
+        <p class="article-lead">Module 2 · How the ALU executes logic/arithmetic and how real numbers fit in 32 bits</p>
+      </header>
+
+      <div class="objectives-box">
+        <h2>Learning objectives</h2>
+        <ul><li>Map the MIR ALU and SH control fields to concrete hardware operations.</li><li>Interpret the N (negative) and Z (zero) flags driving conditional microbranches.</li><li>Break down a 32-bit IEEE-754 float into sign (1), biased exponent (8), and mantissa (23).</li><li>Explain why 0.1 + 0.2 does not equal exactly 0.3 in binary floating point.</li></ul>
+      </div>
+
+      <div class="live-widget-box">
+        <div class="live-widget-head">
+          <h2>Embedded interactive lab</h2>
+          <a class="btn btn-sm" href="../../../en/converter/">Open full tool →</a>
+        </div>
+        <p>Enter values such as -12.75, 0.1, Infinity, or NaN to inspect the color-coded 32-bit layout (sign, exponent, mantissa) and decoded scientific formula live.</p>
+        <div data-widget="ieee754" data-simulator-url="../../../en/converter/" data-initial="-12.75"></div>
+      </div>
+
+      <div class="article-body">
+        <section><h2>The MIC-1 ALU operations and 2-bit shifter</h2><p>While full commercial CPUs expose dozens of arithmetic instructions, the <strong>MIC-1 ALU</strong> shows that just four primitive operations selected by a <strong>2-bit</strong> field (<code>ALU</code>) suffice to implement the entire MAC-1 instruction set:</p>
+<table class="data-table">
+  <thead>
+    <tr><th>ALU field</th><th>Operation</th><th>Typical microprogram use</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="mono">00 (0)</td><td class="mono">A + B</td><td>Increment <code>PC</code>, add operands (<code>ADDD</code>), adjust <code>SP</code></td></tr>
+    <tr><td class="mono">01 (1)</td><td class="mono">A AND B</td><td>Apply address/stack masks <code>AMASK</code> (0x0FFF) and <code>SMASK</code> (0x00FF)</td></tr>
+    <tr><td class="mono">10 (2)</td><td class="mono">A</td><td>Pass a register or <code>MBR</code> straight through to the shifter</td></tr>
+    <tr><td class="mono">11 (3)</td><td class="mono">NOT A (~A)</td><td>One's complement building block for subtraction (<code>SUBD</code>, <code>SUBL</code>)</td></tr>
+  </tbody>
+</table>
+<p>Immediately below the ALU sits the <strong>Shifter</strong>, driven by the 2-bit <code>SH</code> field: <code>00</code> passes the value unchanged; <code>01</code> shifts left (<code>lshift</code>, multiplying by 2 and exposing opcode bits inside <code>TIR</code>); and <code>10</code> performs an arithmetic shift right (<code>rshift</code>, dividing by 2 while preserving the sign bit).</p>
+<p>At the same time, the ALU outputs two status flags consumed by the control unit: <strong>N = 1</strong> when output bit 15 is <code>1</code> (negative) and <strong>Z = 1</strong> when all 16 bits are <code>0</code>. Macro branches such as <code>JPOS</code>, <code>JNEG</code>, <code>JZER</code>, and <code>JNZE</code> rely directly on those two signals.</p></section>
+        <section><h2>Anatomy of IEEE-754 single precision (32-bit float)</h2><p>Sixteen-bit integers cannot represent astronomical magnitudes or continuous fractions like <code>3.14159</code>. To span huge dynamic ranges inside a fixed word size, <strong>IEEE-754 (float32)</strong> uses binary scientific notation packed into three fields:</p>
+<ul>
+  <li><strong>Sign (1 bit, bit 31):</strong> <code>0</code> means positive; <code>1</code> means negative.</li>
+  <li><strong>Biased exponent (8 bits, bits 30–23):</strong> stores <code>E + 127</code>, enabling unbiased exponents from <code>-126</code> to <code>+127</code> without needing a separate sign bit for the exponent.</li>
+  <li><strong>Mantissa / fraction (23 bits, bits 22–0):</strong> stores only digits <em>after</em> the binary point, because normalized numbers always start with an implicit leading <code>1.</code> — yielding 24 effective bits of precision for the cost of 23 stored bits.</li>
+</ul>
+<p>For normalized numbers (<code>1 ≤ exp ≤ 254</code>), the value equals <code>(-1)<sup>S</sup> × (1 + F) × 2<sup>(exp - 127)</sup></code>.</p></section>
+<aside class="ad-slot ad-slot--hidden" id="ad-slot-in-article" data-ad-slot-name="in-article" data-ad-label="Advertisement" aria-label="Advertisement"></aside>
+        <section><h2>Worked example: encoding -12.75 as 0xC14C0000</h2><p>Let us encode <code>-12.75</code> in IEEE-754 single precision step by step:</p>
+<ol>
+  <li><strong>Sign:</strong> negative → <code>S = 1</code>.</li>
+  <li><strong>Integer and fractional parts in binary:</strong> <code>12 = 1100<sub>2</sub></code> and <code>0.75 = 0.5 + 0.25 = .11<sub>2</sub></code>, giving <code>1100.11<sub>2</sub></code>.</li>
+  <li><strong>Normalize:</strong> shift the binary point 3 places left: <code>1.10011<sub>2</sub> × 2<sup>3</sup></code>, so <code>E = 3</code>.</li>
+  <li><strong>Biased exponent:</strong> <code>exp = 3 + 127 = 130 = 10000010<sub>2</sub></code>.</li>
+  <li><strong>Mantissa (23 bits):</strong> drop the implicit leading <code>1</code> and right-pad with zeros: <code>10011000000000000000000</code>.</li>
+  <li><strong>Final 32-bit word:</strong> <code>1 10000010 10011000000000000000000</code> = <code>0xC14C0000</code>.</li>
+</ol>
+<p>Why is <code>0.1</code> slightly inaccurate? In base 2, <code>1/10</code> becomes the repeating binary fraction <code>0.0001100110011…<sub>2</sub></code>. Rounded to 23 fraction bits, it is stored as <code>0x3DCCCCCD</code> (roughly <code>0.10000000149011612</code>). That rounding gap is why financial software relies on scaled integers (cents) or decimal types rather than binary floats.</p></section>
+        <section><h2>Special encodings: zero, subnormals, infinity, and NaN</h2><table class="data-table">
+  <thead>
+    <tr><th>Exponent (exp)</th><th>Mantissa (F)</th><th>Class</th><th>Practical meaning</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="mono">0 (0x00)</td><td class="mono">0</td><td>±0</td><td>Signed zero (helpful in numerical limits)</td></tr>
+    <tr><td class="mono">0 (0x00)</td><td class="mono">≠ 0</td><td>Subnormal</td><td>Gradual underflow: <code>(-1)^S × 0.F × 2^-126</code></td></tr>
+    <tr><td class="mono">1..254</td><td>any</td><td>Normal</td><td><code>(-1)^S × 1.F × 2^(exp-127)</code></td></tr>
+    <tr><td class="mono">255 (0xFF)</td><td class="mono">0</td><td>±Infinity</td><td>Overflow (e.g., <code>1.0 / 0.0</code>)</td></tr>
+    <tr><td class="mono">255 (0xFF)</td><td class="mono">≠ 0</td><td>NaN</td><td>Indeterminate forms like <code>0.0 / 0.0</code> or <code>√-1</code></td></tr>
+  </tbody>
+</table></section>
+      </div>
+
+      <div class="takeaway-box">
+        <h2>Key exam takeaways</h2>
+        <ul><li>The MIC-1 ALU needs only 4 operations (A+B, A AND B, A, NOT A) plus a 2-bit shifter (0=NO, 1=LSH, 2=RSH).</li><li>Flags N (negative) and Z (zero) drive all conditional control-unit microbranches.</li><li>IEEE-754 float32 stores 1 sign bit, 8 exponent bits (bias 127), and 23 fraction bits with an implicit leading 1.</li><li>Simple base-10 fractions like 0.1 repeat endlessly in base 2 and suffer rounding error in 23 bits.</li></ul>
+      </div>
+
+      <div class="chapter-progress-bar">
+        <div data-widget="track-progress" data-chapter-id="modulo-2-ula-ieee754"></div>
+        <a class="btn btn-primary" href="../../../en/converter/">Open full tool →</a>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Module navigation">
+        <a href="../../../en/tracks/binary-twos-complement/">← Previous: Binary Representation, Two's Complement, and 16-bit Overflow</a>
+        <a href="../../../en/tracks/mic1-microarchitecture/">MIC-1 Microarchitecture, Datapath, and the 4 Subcycles Next →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Independent educational project — not affiliated with Andrew S. Tanenbaum or Pearson Education.</p>
+        <p>100% client-side — your programs stay exclusively in your browser.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · MIT License</p>
+      </div>
+      <div class="footer-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="../../../en/mic1/">MIC-1 Simulator</a></li>
+          <li><a href="../../../en/cache-lab/">Cache Lab</a></li>
+          <li><a href="../../../en/converter/">16-bit Converter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Study</h3>
+        <ul>
+          <li><a href="../../../en/tracks/">Tracks</a></li>
+          <li><a href="../../../en/articles/">Articles</a></li>
+          <li><a href="../../../en/exercises/">Exercises</a></li>
+          <li><a href="../../../en/reference/">Reference</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal &amp; Info</h3>
+        <ul>
+          <li><a href="../../../en/about.html">About</a></li>
+          <li><a href="../../../en/privacy.html">Privacy</a></li>
+          <li><a href="../../../en/terms.html">Terms</a></li>
+          <li><a href="../../../trilhas/ula-ieee-754/" hreflang="pt-BR">Português</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Privacy and cookie preferences"></div>
+  <script type="module" src="../../../src/portal.js"></script>
+</body>
+</html>

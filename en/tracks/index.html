@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>Interactive Tracks (Living Book) — MIC-1 Web Studio</title>
+  <meta name="description" content="Learn Computer Architecture across 4 hands-on modules with embedded live widgets: two's complement, ALU/IEEE-754, MIC-1, and L1 caches (3Cs).">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/trilhas/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/trilhas/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/en/tracks/">
+  <meta property="og:title" content="Interactive Tracks (Living Book) — MIC-1 Web Studio">
+  <meta property="og:description" content="Learn Computer Architecture across 4 hands-on modules with embedded live widgets: two's complement, ALU/IEEE-754, MIC-1, and L1 caches (3Cs).">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Interactive Tracks (Living Book) — MIC-1 Web Studio">
+  <meta name="twitter:description" content="Learn Computer Architecture across 4 hands-on modules with embedded live widgets: two's complement, ALU/IEEE-754, MIC-1, and L1 caches (3Cs).">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tracks",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/tracks/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="en" data-base-path="../../">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../../en/" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Computer Architecture</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Main portal navigation">
+        <a href="../../en/" class="portal-nav-link">Home</a>
+        <div class="portal-nav-group">
+          <a href="../../en/mic1/" class="portal-nav-link">Tools</a>
+          <div class="portal-nav-dropdown">
+            <a href="../../en/mic1/">MIC-1 Simulator</a>
+            <a href="../../en/cache-lab/">Cache Lab</a>
+            <a href="../../en/converter/">16-bit Converter</a>
+          </div>
+        </div>
+        <a href="../../en/tracks/" class="portal-nav-link is-active" aria-current="page">Tracks</a>
+        <a href="../../en/articles/" class="portal-nav-link">Articles</a>
+        <a href="../../en/exercises/" class="portal-nav-link">Exercises</a>
+        <a href="../../en/reference/" class="portal-nav-link">Reference</a>
+        <a href="../../en/about.html" class="portal-nav-link">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../../trilhas/" hreflang="pt-BR" title="Mudar para versão em Português">PT</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Interactive live widgets and instant filters require JavaScript enabled. All editorial articles, walkthroughs, and the MAC-1 reference remain readable without JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell editorial-shell--wide">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../en/">Home</a><span aria-hidden="true">/</span> <span aria-current="page">Tracks</span></nav>
+    <header class="article-head" style="border-bottom:0;padding-bottom:0">
+      <h1>Living Book — Interactive Tracks</h1>
+      <p class="article-lead">Learn Computer Architecture across 4 hands-on modules with embedded live widgets: two's complement, ALU/IEEE-754, MIC-1, and L1 caches (3Cs). Progress is saved locally in your browser.</p>
+    </header>
+
+    <div data-widget="track-progress">
+      <div class="portal-grid portal-grid--4">
+        <div class="track-card" data-chapter-id="modulo-1-binario">
+          <div class="card-kicker-row">
+            <span class="badge badge-info">Module 1</span>
+            <label class="field-inline" style="cursor:pointer">
+              <input type="checkbox" aria-label="Binary Representation, Two's Complement, and 16-bit Overflow">
+              <span class="card-meta">18 min</span>
+            </label>
+          </div>
+          <h3><a href="../../en/tracks/binary-twos-complement/" style="color:inherit">Binary Representation, Two's Complement, and 16-bit Overflow</a></h3>
+          <p>Learn how 16-bit words encode signed and unsigned integers, master two's complement step by step, and tell Carry apart from Overflow using worked numerical examples.</p>
+          <a class="card-footer-link" href="../../en/tracks/binary-twos-complement/">Open module →</a>
+        </div>
+        <div class="track-card" data-chapter-id="modulo-2-ula-ieee754">
+          <div class="card-kicker-row">
+            <span class="badge badge-info">Module 2</span>
+            <label class="field-inline" style="cursor:pointer">
+              <input type="checkbox" aria-label="16-bit ALU, N/Z Flags, and IEEE-754 Floating Point">
+              <span class="card-meta">20 min</span>
+            </label>
+          </div>
+          <h3><a href="../../en/tracks/alu-ieee-754/" style="color:inherit">16-bit ALU, N/Z Flags, and IEEE-754 Floating Point</a></h3>
+          <p>Explore the four primitive operations of the MIC-1 ALU, arithmetic vs. logical shifting, and the complete anatomy of a single-precision IEEE-754 float.</p>
+          <a class="card-footer-link" href="../../en/tracks/alu-ieee-754/">Open module →</a>
+        </div>
+        <div class="track-card" data-chapter-id="modulo-3-mic1">
+          <div class="card-kicker-row">
+            <span class="badge badge-info">Module 3</span>
+            <label class="field-inline" style="cursor:pointer">
+              <input type="checkbox" aria-label="MIC-1 Microarchitecture, Datapath, and the 4 Subcycles">
+              <span class="card-meta">22 min</span>
+            </label>
+          </div>
+          <h3><a href="../../en/tracks/mic1-microarchitecture/" style="color:inherit">MIC-1 Microarchitecture, Datapath, and the 4 Subcycles</a></h3>
+          <p>Follow the fetch-decode-execute loop inside Tanenbaum's MIC-1, unpack all 13 fields of the MIR register, and step through 15 + 27 = 42 live.</p>
+          <a class="card-footer-link" href="../../en/tracks/mic1-microarchitecture/">Open module →</a>
+        </div>
+        <div class="track-card" data-chapter-id="modulo-4-cache-3cs">
+          <div class="card-kicker-row">
+            <span class="badge badge-info">Module 4</span>
+            <label class="field-inline" style="cursor:pointer">
+              <input type="checkbox" aria-label="Memory Hierarchy, L1 Cache, AMAT, and the 3Cs Model">
+              <span class="card-meta">22 min</span>
+            </label>
+          </div>
+          <h3><a href="../../en/tracks/cache-memory-3cs/" style="color:inherit">Memory Hierarchy, L1 Cache, AMAT, and the 3Cs Model</a></h3>
+          <p>Learn temporal and spatial locality, slice 12-bit addresses into Tag/Index/Offset, compute AMAT, and eliminate thrashing by comparing direct-mapped vs. 2-way caches.</p>
+          <a class="card-footer-link" href="../../en/tracks/cache-memory-3cs/">Open module →</a>
+        </div>
+      </div>
+    </div>
+
+    <aside class="ad-slot ad-slot--hidden" id="ad-slot-tracks-index" data-ad-slot-name="tracks-index" data-ad-label="Advertisement" aria-label="Advertisement"></aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Independent educational project — not affiliated with Andrew S. Tanenbaum or Pearson Education.</p>
+        <p>100% client-side — your programs stay exclusively in your browser.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · MIT License</p>
+      </div>
+      <div class="footer-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="../../en/mic1/">MIC-1 Simulator</a></li>
+          <li><a href="../../en/cache-lab/">Cache Lab</a></li>
+          <li><a href="../../en/converter/">16-bit Converter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Study</h3>
+        <ul>
+          <li><a href="../../en/tracks/">Tracks</a></li>
+          <li><a href="../../en/articles/">Articles</a></li>
+          <li><a href="../../en/exercises/">Exercises</a></li>
+          <li><a href="../../en/reference/">Reference</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal &amp; Info</h3>
+        <ul>
+          <li><a href="../../en/about.html">About</a></li>
+          <li><a href="../../en/privacy.html">Privacy</a></li>
+          <li><a href="../../en/terms.html">Terms</a></li>
+          <li><a href="../../trilhas/" hreflang="pt-BR">Português</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Privacy and cookie preferences"></div>
+  <script type="module" src="../../src/portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>Conflict Thrashing (3Cs), Write-Back, and AMAT Calculation | MIC-1 Web Studio</title>
+  <meta name="description" content="Diagnose conflict misses between 0x040 and 0x050, compute AMAT under miss penalties, and see how 2-way associativity stops thrashing.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/conflict-thrashing-amat-write-back/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/exercicios/conflito-thrashing-amat-write-back/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/exercises/conflict-thrashing-amat-write-back/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/exercicios/conflito-thrashing-amat-write-back/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/en/exercises/conflict-thrashing-amat-write-back/">
+  <meta property="og:title" content="Conflict Thrashing (3Cs), Write-Back, and AMAT Calculation | MIC-1 Web Studio">
+  <meta property="og:description" content="Diagnose conflict misses between 0x040 and 0x050, compute AMAT under miss penalties, and see how 2-way associativity stops thrashing.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Conflict Thrashing (3Cs), Write-Back, and AMAT Calculation | MIC-1 Web Studio">
+  <meta name="twitter:description" content="Diagnose conflict misses between 0x040 and 0x050, compute AMAT under miss penalties, and see how 2-way associativity stops thrashing.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Conflict Thrashing (3Cs), Write-Back, and AMAT Calculation",
+      "description": "Diagnose conflict misses between 0x040 and 0x050, compute AMAT under miss penalties, and see how 2-way associativity stops thrashing.",
+      "url": "https://damascenogn.github.io/mic1-web-studio/en/exercises/conflict-thrashing-amat-write-back/",
+      "inLanguage": "en",
+      "learningResourceType": "Practice Problem",
+      "educationalLevel": "Exam Level"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Exercises",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/exercises/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Conflict Thrashing (3Cs), Write-Back, and AMAT Calculation",
+          "item": "https://damascenogn.github.io/mic1-web-studio/en/exercises/conflict-thrashing-amat-write-back/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="en" data-base-path="../../../">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../../../en/" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../../../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Computer Architecture</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Main portal navigation">
+        <a href="../../../en/" class="portal-nav-link">Home</a>
+        <div class="portal-nav-group">
+          <a href="../../../en/mic1/" class="portal-nav-link">Tools</a>
+          <div class="portal-nav-dropdown">
+            <a href="../../../en/mic1/">MIC-1 Simulator</a>
+            <a href="../../../en/cache-lab/">Cache Lab</a>
+            <a href="../../../en/converter/">16-bit Converter</a>
+          </div>
+        </div>
+        <a href="../../../en/tracks/" class="portal-nav-link">Tracks</a>
+        <a href="../../../en/articles/" class="portal-nav-link">Articles</a>
+        <a href="../../../en/exercises/" class="portal-nav-link is-active" aria-current="page">Exercises</a>
+        <a href="../../../en/reference/" class="portal-nav-link">Reference</a>
+        <a href="../../../en/about.html" class="portal-nav-link">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../../../exercicios/conflito-thrashing-amat-write-back/" hreflang="pt-BR" title="Mudar para versão em Português">PT</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Interactive live widgets and instant filters require JavaScript enabled. All editorial articles, walkthroughs, and the MAC-1 reference remain readable without JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../en/">Home</a><span aria-hidden="true">/</span> <a href="../../../en/exercises/">Exercises</a><span aria-hidden="true">/</span> <span aria-current="page">Conflict Thrashing (3Cs), Write-Back, and AMAT Calculation</span></nav>
+    <article class="article-shell">
+      <header class="article-head">
+        <div class="article-meta-row">
+          <span class="badge badge-exam">Exam Level</span>
+          <span class="badge badge-info">L1 Cache</span>
+        </div>
+        <h1>Conflict Thrashing (3Cs), Write-Back, and AMAT Calculation</h1>
+        <p class="article-lead">Diagnose conflict misses between 0x040 and 0x050, compute AMAT under miss penalties, and see how 2-way associativity stops thrashing.</p>
+      </header>
+
+      <div class="article-body">
+        <section>
+          <h2>Problem Statement</h2>
+          <p>In the program below, <code>A</code> sits at <code>0x040</code> and <code>B</code> at <code>0x050</code> (stride of 16 words):</p>
+<pre><code>        LOCO 4
+        STOD ITERS
+LOOP:   LODD ITERS
+        JZER DONE
+        SUBD ONE
+        STOD ITERS
+        LODD A
+        ADDD ONE
+        STOD A
+        LODD B
+        ADDD ONE
+        STOD B
+        JUMP LOOP
+DONE:   LODD A
+        ADDD B
+        HALT
+
+ONE:    DATA 1
+ITERS:  DATA 0
+        ORG 0x040
+A:      DATA 10
+        ORG 0x050
+B:      DATA 20</code></pre>
+<p>With a <strong>4×1 (block 4)</strong> cache, <code>hitTime = 1</code>, and <code>missPenalty = 4</code>: (a) why do <code>A</code> and <code>B</code> cause <em>Conflict Misses</em>? (b) compute AMAT at <code>62.5%</code> Hit Rate vs <code>22.5%</code> (without extra WB stalls); (c) what happens under <code>Write-Back</code> when a dirty line is evicted?</p>
+        </section>
+      </div>
+
+      <div class="exercise-cta-bar">
+        <a class="btn btn-primary" href="../../../en/mic1/#code=ICAgICAgICBMT0NPIDQKICAgICAgICBTVE9EIElURVJTCkxPT1A6ICAgTE9ERCBJVEVSUwogICAgICAgIEpaRVIgRE9ORQogICAgICAgIFNVQkQgT05FCiAgICAgICAgU1RPRCBJVEVSUwogICAgICAgIExPREQgQQogICAgICAgIEFEREQgT05FCiAgICAgICAgU1RPRCBBCiAgICAgICAgTE9ERCBCCiAgICAgICAgQURERCBPTkUKICAgICAgICBTVE9EIEIKICAgICAgICBKVU1QIExPT1AKRE9ORTogICBMT0REIEEKICAgICAgICBBREREIEIKICAgICAgICBIQUxUCgpPTkU6ICAgIERBVEEgMQpJVEVSUzogIERBVEEgMAogICAgICAgIE9SRyAweDA0MApBOiAgICAgIERBVEEgMTAKICAgICAgICBPUkcgMHgwNTAKQjogICAgICBEQVRBIDIw&cfg=eyJudW1TZXRzIjo0LCJ3YXlzIjoxLCJ3b3Jkc1BlckJsb2NrIjo0LCJyZXBsYWNlbWVudFBvbGljeSI6ImxydSIsIndyaXRlUG9saWN5Ijoid3JpdGVfYmFjayIsIndyaXRlQWxsb2NQb2xpY3kiOiJ3cml0ZV9hbGxvY2F0ZSIsIm1pc3NQZW5hbHR5Ijo0fQ">Open &amp; run in Simulator →</a>
+        <a class="btn" href="../../../en/cache-lab/">Open L1 Cache Lab</a>
+      </div>
+
+      <details class="hints-details">
+          <summary>Progressive hints (click to reveal)</summary>
+          <ol><li>Total cache size = 4 sets × 4 words = 16 words (a stride of 16 maps to the exact same set!).</li><li>Base formula: AMAT = hitTime + missRate × missPenalty.</li><li>Under Write-Back, evicting a dirty line requires flushing that block to RAM before loading the new one.</li></ol>
+        </details>
+
+      <aside class="ad-slot ad-slot--hidden" id="ad-slot-in-exercise" data-ad-slot-name="in-exercise" data-ad-label="Advertisement" aria-label="Advertisement"></aside>
+
+      <details class="solution-details">
+        <summary>Step-by-step solution (click to reveal)</summary>
+        <div class="solution-body"><ol>
+<li><strong>Set 0 collision:</strong> both <code>0x040</code> (Tag <code>0x04</code>) and <code>0x050</code> (Tag <code>0x05</code>) have index bits <code>00</code>. With only 1 way, they endlessly evict each other while the rest of the cache sits idle — classic <strong>Conflict Misses</strong>.</li>
+<li><strong>AMAT calculation:</strong>
+<ul>
+<li>At 22.5% Hit (<code>missRate = 0.775</code>): <code>AMAT = 1 + 0.775 × 4 = 4.10 cycles</code>.</li>
+<li>At 62.5% Hit (<code>missRate = 0.375</code>): <code>AMAT = 1 + 0.375 × 4 = 2.50 cycles</code> (39% lower average access time).</li>
+</ul></li>
+<li><strong>Dirty eviction in Write-Back:</strong> the modified block must be written back to RAM before fetching the replacement block, incurring an extra miss penalty stall (<code>+4</code> cycles in our simulator).</li>
+</ol></div>
+      </details>
+
+      <div class="takeaway-box">
+        <h2>Key takeaway</h2>
+        <p>Switching from direct-mapped to 2-way set-associative eliminates A/B ping-ponging without adding a single extra word of cache capacity.</p>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Exercise navigation">
+        <a href="../../../en/exercises/direct-mapped-tag-index-offset/">← Previous: Tag / Index / Offset Decoding and Spatial Locality</a>
+        <a href="../../../en/exercises/twos-complement-overflow-and-ieee754/">16-Bit Two's-Complement Overflow &amp; IEEE-754 Encoding of -13.625 Next →</a>
+      </nav>
+    </article>
+
+    <section class="related-section">
+    <h2>Related exercises &amp; articles</h2>
+    <div class="portal-grid"><a class="content-card" href="../../../en/exercises/direct-mapped-tag-index-offset/">
+      <div class="card-kicker-row">
+        <span class="badge badge-basic">Basic</span>
+        <span class="card-meta">Exercises</span>
+      </div>
+      <h3>Tag / Index / Offset Decoding and Spatial Locality</h3>
+      <p>Split 12-bit MAC-1 addresses into Tag, Set Index, and Block Offset for a 4×1 direct-mapped cache with 4-word blocks.</p>
+      <span class="card-footer-link">Solve exercise →</span>
+    </a>
+<a class="content-card" href="../../../en/exercises/conflict-thrashing-amat-write-back/">
+      <div class="card-kicker-row">
+        <span class="badge badge-exam">Exam Level</span>
+        <span class="card-meta">Exercises</span>
+      </div>
+      <h3>Conflict Thrashing (3Cs), Write-Back, and AMAT Calculation</h3>
+      <p>Diagnose conflict misses between 0x040 and 0x050, compute AMAT under miss penalties, and see how 2-way associativity stops thrashing.</p>
+      <span class="card-footer-link">Solve exercise →</span>
+    </a>
+<a class="content-card" href="../../../en/articles/cache-memory-amat-3cs/">
+      <div class="card-kicker-row">
+        <span class="badge badge-info">L1 Cache</span>
+        <span class="card-meta">10 min read</span>
+      </div>
+      <h3>L1 Cache Memory, AMAT Calculations, and the 3Cs Model in Practice</h3>
+      <p>Master direct-mapped, set-associative, and fully associative caches, split Tag/Index/Offset bits, compute AMAT with real numbers, and fix conflict thrashing.</p>
+      <span class="card-footer-link">Read article →</span>
+    </a></div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Independent educational project — not affiliated with Andrew S. Tanenbaum or Pearson Education.</p>
+        <p>100% client-side — your programs stay exclusively in your browser.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · MIT License</p>
+      </div>
+      <div class="footer-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="../../../en/mic1/">MIC-1 Simulator</a></li>
+          <li><a href="../../../en/cache-lab/">Cache Lab</a></li>
+          <li><a href="../../../en/converter/">16-bit Converter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Study</h3>
+        <ul>
+          <li><a href="../../../en/tracks/">Tracks</a></li>
+          <li><a href="../../../en/articles/">Articles</a></li>
+          <li><a href="../../../en/exercises/">Exercises</a></li>
+          <li><a href="../../../en/reference/">Reference</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal &amp; Info</h3>
+        <ul>
+          <li><a href="../../../en/about.html">About</a></li>
+          <li><a href="../../../en/privacy.html">Privacy</a></li>
+          <li><a href="../../../en/terms.html">Terms</a></li>
+          <li><a href="../../../exercicios/conflito-thrashing-amat-write-back/" hreflang="pt-BR">Português</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Privacy and cookie preferences"></div>
+  <script type="module" src="../../../src/portal.js"></script>
+</body>
+</html>

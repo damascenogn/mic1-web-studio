@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self';">
+  <title>Representação Binária, Complemento de 2 e Overflow em 16 bits | MIC-1 Web Studio</title>
+  <meta name="description" content="Entenda como palavras de 16 bits representam inteiros com e sem sinal, domine o passo a passo do complemento de 2 e saiba diferenciar Carry de Overflow com exemplos resolvidos.">
+  
+  <meta name="author" content="Nicolas Damasceno de Souza">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="canonical" href="https://damascenogn.github.io/mic1-web-studio/trilhas/binario-complemento-de-2/">
+  <link rel="alternate" hreflang="pt-BR" href="https://damascenogn.github.io/mic1-web-studio/trilhas/binario-complemento-de-2/">
+  <link rel="alternate" hreflang="en" href="https://damascenogn.github.io/mic1-web-studio/en/tracks/binary-twos-complement/">
+  <link rel="alternate" hreflang="x-default" href="https://damascenogn.github.io/mic1-web-studio/trilhas/binario-complemento-de-2/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damascenogn.github.io/mic1-web-studio/trilhas/binario-complemento-de-2/">
+  <meta property="og:title" content="Representação Binária, Complemento de 2 e Overflow em 16 bits | MIC-1 Web Studio">
+  <meta property="og:description" content="Entenda como palavras de 16 bits representam inteiros com e sem sinal, domine o passo a passo do complemento de 2 e saiba diferenciar Carry de Overflow com exemplos resolvidos.">
+  <meta property="og:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Representação Binária, Complemento de 2 e Overflow em 16 bits | MIC-1 Web Studio">
+  <meta name="twitter:description" content="Entenda como palavras de 16 bits representam inteiros com e sem sinal, domine o passo a passo do complemento de 2 e saiba diferenciar Carry de Overflow com exemplos resolvidos.">
+  <meta name="twitter:image" content="https://damascenogn.github.io/mic1-web-studio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Representação Binária, Complemento de 2 e Overflow em 16 bits",
+      "description": "Entenda como palavras de 16 bits representam inteiros com e sem sinal, domine o passo a passo do complemento de 2 e saiba diferenciar Carry de Overflow com exemplos resolvidos.",
+      "url": "https://damascenogn.github.io/mic1-web-studio/trilhas/binario-complemento-de-2/",
+      "inLanguage": "pt-BR",
+      "learningResourceType": "Interactive Chapter",
+      "timeRequired": "PT18M",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "MIC-1 Web Studio",
+        "url": "https://damascenogn.github.io/mic1-web-studio"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://damascenogn.github.io/mic1-web-studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Trilhas",
+          "item": "https://damascenogn.github.io/mic1-web-studio/trilhas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Representação Binária, Complemento de 2 e Overflow em 16 bits",
+          "item": "https://damascenogn.github.io/mic1-web-studio/trilhas/binario-complemento-de-2/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-default-lang="pt" data-base-path="../../">
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="brand" href="../../" aria-label="MIC-1 Web Studio">
+        <img class="brand-mark" src="../../favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">MIC-1 Web Studio</span>
+          <span class="brand-sub">Arquitetura de Computadores</span>
+        </span>
+      </a>
+
+      <nav id="portal-nav" class="portal-nav" aria-label="Navegação principal do portal">
+        <a href="../../" class="portal-nav-link">Início</a>
+        <div class="portal-nav-group">
+          <a href="../../mic1/" class="portal-nav-link">Ferramentas</a>
+          <div class="portal-nav-dropdown">
+            <a href="../../mic1/">Simulador MIC-1</a>
+            <a href="../../cache-lab/">Lab de Cache</a>
+            <a href="../../converter/">Conversor 16-bit</a>
+          </div>
+        </div>
+        <a href="../../trilhas/" class="portal-nav-link is-active" aria-current="page">Trilhas</a>
+        <a href="../../artigos/" class="portal-nav-link">Artigos</a>
+        <a href="../../exercicios/" class="portal-nav-link">Exercícios</a>
+        <a href="../../referencia/" class="portal-nav-link">Referência</a>
+        <a href="../../about.html" class="portal-nav-link">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="../../en/tracks/binary-twos-complement/" hreflang="en" title="Switch to English version">EN</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+  <noscript><div class="noscript-banner">Alguns mini-widgets interativos e filtros exigem JavaScript habilitado. Todo o conteúdo editorial, artigos, resoluções e referência MAC-1 continua acessível sem JavaScript.</div></noscript>
+
+  <main id="main-content" class="editorial-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Início</a><span aria-hidden="true">/</span> <a href="../../trilhas/">Trilhas</a><span aria-hidden="true">/</span> <span aria-current="page">Representação Binária, Complemento de 2 e Overflow em 16 bits</span></nav>
+    <article class="article-shell">
+      <header class="article-head">
+        <div class="article-meta-row">
+          <span class="badge badge-info">Módulo 1</span>
+          <span>18 min</span>
+        </div>
+        <h1>Representação Binária, Complemento de 2 e Overflow em 16 bits</h1>
+        <p class="article-lead">Módulo 1 · Da eletrônica de dois estados até a aritmética com sinal usada pela MAC-1</p>
+      </header>
+
+      <div class="objectives-box">
+        <h2>Objetivos de aprendizagem</h2>
+        <ul><li>Converter valores entre decimal com sinal (S16), sem sinal (U16), hexadecimal e binário agrupado em nibbles.</li><li>Calcular o complemento de 2 de qualquer inteiro de 16 bits sem memorizar fórmulas obscuras.</li><li>Explicar por que a ULA usa um único somador para números positivos e negativos.</li><li>Identificar overflow aritmético em somas e subtrações e distingui-lo do bit de carry.</li></ul>
+      </div>
+
+      <div class="live-widget-box">
+        <div class="live-widget-head">
+          <h2>Laboratório interativo embutido</h2>
+          <a class="btn btn-sm" href="../../converter/">Abrir ferramenta completa →</a>
+        </div>
+        <p>Altere o valor decimal ou clique diretamente nos 16 bits abaixo para observar o sinal (bit 15), o complemento de 1 e o complemento de 2 sendo recalculados em tempo real.</p>
+        <div data-widget="twos-complement" data-simulator-url="../../converter/" data-initial="-42"></div>
+      </div>
+
+      <div class="article-body">
+        <section><h2>Por que a arquitetura MAC-1 trabalha com palavras de 16 bits</h2><p>Em qualquer computador digital, informações são armazenadas como sequências finitas de bits (<code>0</code> e <code>1</code>). Na máquina acadêmica <strong>MAC-1</strong>, executada sobre a microarquitetura <strong>MIC-1</strong>, cada célula da memória principal e cada registrador (<code>PC</code>, <code>AC</code>, <code>SP</code>, <code>IR</code>) guarda exatamente <strong>16 bits</strong> — dois bytes.</p>
+<p>Com 16 bits existem <code>2<sup>16</sup> = 65.536</code> combinações distintas. A forma como o hardware ou o programador interpreta essas combinações define o tipo numérico: se todos os bits tiverem peso positivo (<code>2<sup>15</sup></code> até <code>2<sup>0</sup></code>), obtemos inteiros sem sinal (<code>U16</code>) no intervalo de <code>0</code> a <code>65.535</code>. Quando precisamos representar temperaturas, saldos ou deslocamentos negativos, dividimos esse mesmo espaço ao meio usando <strong>complemento de 2</strong> (<code>S16</code>), indo de <code>-32.768</code> até <code>+32.767</code>.</p>
+<table class="data-table">
+  <thead>
+    <tr><th>Sistema</th><th>Menor valor</th><th>Maior valor</th><th>Representações de zero</th><th>Uso típico na MIC-1</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Sem sinal (U16)</td><td class="mono">0 (0x0000)</td><td class="mono">65535 (0xFFFF)</td><td>1 (0x0000)</td><td>Endereços, máscaras (AMASK/SMASK)</td></tr>
+    <tr><td>Sinal-Magnitude</td><td class="mono">-32767</td><td class="mono">+32767</td><td>2 (+0 e -0)</td><td>Exige circuito extra na ULA (raro)</td></tr>
+    <tr><td>Complemento de 1</td><td class="mono">-32767</td><td class="mono">+32767</td><td>2 (0x0000 e 0xFFFF)</td><td>Passo intermediário didático</td></tr>
+    <tr><td>Complemento de 2 (S16)</td><td class="mono">-32768 (0x8000)</td><td class="mono">+32767 (0x7FFF)</td><td>1 (0x0000)</td><td>Acumulador AC, dados e desvios</td></tr>
+  </tbody>
+</table></section>
+        <section><h2>Anatomia do Complemento de 2: passo a passo com -42</h2><p>O complemento de 2 atribui peso negativo (<code>-2<sup>15</sup> = -32.768</code>) ao bit mais significativo (bit 15, chamado <strong>MSB</strong>) e pesos positivos aos demais bits (<code>2<sup>14</sup></code> até <code>2<sup>0</sup></code>). Graças a essa escolha matemática, o número <code>-1</code> vira <code>1111 1111 1111 1111</code> (<code>0xFFFF</code>), que é exatamente a constante de hardware armazenada no registrador somente-leitura <code>-1</code> da MIC-1.</p>
+<p>Na prática, há uma receita direta em três etapas para encontrar a codificação de <code>-42</code> em 16 bits:</p>
+<ol>
+  <li><strong>Escreva o módulo em binário (16 bits):</strong> <code>42 = 32 + 8 + 2 = 0000 0000 0010 1010<sub>2</sub></code> (<code>0x002A</code>).</li>
+  <li><strong>Inverta todos os bits (Complemento de 1):</strong> <code>1111 1111 1101 0101<sub>2</sub></code> (<code>0xFFD5</code>).</li>
+  <li><strong>Some 1 ao resultado:</strong> <code>1111 1111 1101 0110<sub>2</sub></code> (<code>0xFFD6</code>).</li>
+</ol>
+<p>Para verificar que não houve erro, basta somar <code>+42</code> e <code>-42</code> em módulo <code>2<sup>16</sup></code>: <code>0x002A + 0xFFD6 = 0x10000</code>. Descartando o 17º bit (o <em>carry out</em>), restam exatamente 16 zeros (<code>0x0000</code>). O grande benefício para a engenharia de processadores é que <strong>não é preciso construir um subtrator separado</strong>: subtrair <code>B</code> de <code>A</code> equivale a somar <code>A + (~B) + 1</code> usando o mesmo somador binário da ULA.</p>
+<p>Outro truque mental valioso para provas: para converter rapidamente <code>0xFFD6</code> de volta para decimal, note o peso do MSB (<code>-32768</code>) e some os bits ligados, ou simplesmente aplique o mesmo processo de inversão + 1. Como a operação de complemento de 2 é sua própria inversa, inverter <code>0xFFD6</code> (<code>0x0029</code>) e somar <code>1</code> devolve imediatamente <code>0x002A = 42</code>, revelando o valor original <code>-42</code>.</p></section>
+<aside class="ad-slot ad-slot--hidden" id="ad-slot-in-article" data-ad-slot-name="in-article" data-ad-label="Publicidade" aria-label="Publicidade"></aside>
+        <section><h2>Hexadecimal como atalho seguro para leitura humana</h2><p>Ler 16 dígitos binários seguidos induz erros facilmente. Como <code>16 = 2<sup>4</sup></code>, cada dígito hexadecimal representa exatamente um grupo de 4 bits (um <em>nibble</em>). Na MIC-1, todas as instruções MAC-1 seguem essa divisão natural: por exemplo, <code>LODD 0x010</code> vira <code>0x0010</code>, enquanto <code>LOCO 42</code> vira <code>0x702A</code> (o primeiro dígito <code>7</code> identifica o opcode <code>0111<sub>2</sub></code> e os três últimos guardam o operando de 12 bits).</p>
+<p>Uma regra prática imediata ao olhar para um valor hexadecimal de 16 bits em complemento de 2: se o primeiro dígito estiver entre <code>0</code> e <code>7</code>, o bit 15 é <code>0</code> (número não negativo). Se estiver entre <code>8</code> e <code>F</code>, o bit 15 é <code>1</code> (número negativo). Isso permite inspecionar o registrador <code>AC</code> e detectar desvios <code>JNEG</code> num piscar de olhos.</p></section>
+        <section><h2>Carry vs. Overflow: a armadilha clássica em 16 bits</h2><p>Um erro recorrente ao estudar aritmética computacional é confundir a flag de <strong>Carry (C)</strong> com a flag de <strong>Overflow (V)</strong>. O Carry sinaliza que uma soma sem sinal ultrapassou <code>65.535</code> (ou que uma subtração precisou de empréstimo). Já o Overflow indica que o resultado matemático correto saiu da faixa representável <strong>com sinal</strong> (<code>-32.768</code> a <code>+32.767</code>).</p>
+<table class="data-table">
+  <thead>
+    <tr><th>Operação (16 bits)</th><th>Hex resultante</th><th>S16 lido</th><th>C (Carry)</th><th>V (Overflow)</th><th>Diagnóstico</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="mono">(-1) + (+1)</td><td class="mono">0x0000</td><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td><td>Correto em S16 (Z=1)</td></tr>
+    <tr><td class="mono">32767 + 1</td><td class="mono">0x8000</td><td class="mono">-32768</td><td class="mono">0</td><td class="mono">1</td><td>Overflow positivo → negativo!</td></tr>
+    <tr><td class="mono">-32768 + (-1)</td><td class="mono">0x7FFF</td><td class="mono">+32767</td><td class="mono">1</td><td class="mono">1</td><td>Overflow negativo → positivo!</td></tr>
+    <tr><td class="mono">15 + 27</td><td class="mono">0x002A</td><td class="mono">42</td><td class="mono">0</td><td class="mono">0</td><td>Correto em U16 e S16</td></tr>
+  </tbody>
+</table>
+<p>A regra de detecção de overflow na soma em complemento de 2 é elegante: <strong>só ocorre overflow quando dois operandos de mesmo sinal produzem um resultado de sinal oposto</strong>. Em lógica booleana: <code>V = (A<sub>15</sub> = B<sub>15</sub>) ∧ (R<sub>15</sub> ≠ A<sub>15</sub>)</code>. Somar um positivo com um negativo nunca estoura o intervalo de 16 bits. Note ainda o caso extremo da negação de <code>-32.768</code> (<code>0x8000</code>): inverter os bits gera <code>0x7FFF</code> e somar <code>1</code> devolve novamente <code>0x8000</code> — o único número em complemento de 2 sem positivo correspondente em 16 bits.</p></section>
+      </div>
+
+      <div class="takeaway-box">
+        <h2>Pontos-chave para levar para a prova</h2>
+        <ul><li>16 bits em complemento de 2 vão de -32768 (0x8000) a +32767 (0x7FFF) com apenas um zero (0x0000).</li><li>O bit 15 define o sinal: primeiro dígito hex 0–7 é não negativo; 8–F é negativo.</li><li>Negar um número equivale a ~x + 1, permitindo reutilizar o somador da ULA para subtrações.</li><li>Carry (C) pertence à aritmética sem sinal; Overflow (V) ocorre quando operandos de mesmo sinal geram resultado de sinal oposto.</li></ul>
+      </div>
+
+      <div class="chapter-progress-bar">
+        <div data-widget="track-progress" data-chapter-id="modulo-1-binario"></div>
+        <a class="btn btn-primary" href="../../converter/">Abrir ferramenta completa →</a>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Navegação entre módulos">
+        <span></span>
+        <a href="../../trilhas/ula-ieee-754/">ULA de 16 bits, Flags (N/Z) e Ponto Flutuante IEEE-754 Próximo →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-notes">
+        <strong>MIC-1 Web Studio</strong>
+        <p>Projeto educacional independente — não afiliado a Andrew S. Tanenbaum ou Pearson Education.</p>
+        <p>100% client-side — seus programas ficam apenas no seu navegador.</p>
+        <p class="card-meta">© 2026 Nicolas Damasceno de Souza · Licença MIT</p>
+      </div>
+      <div class="footer-col">
+        <h3>Ferramentas</h3>
+        <ul>
+          <li><a href="../../mic1/">Simulador MIC-1</a></li>
+          <li><a href="../../cache-lab/">Lab de Cache</a></li>
+          <li><a href="../../converter/">Conversor 16-bit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Estudo</h3>
+        <ul>
+          <li><a href="../../trilhas/">Trilhas</a></li>
+          <li><a href="../../artigos/">Artigos</a></li>
+          <li><a href="../../exercicios/">Exercícios</a></li>
+          <li><a href="../../referencia/">Referência</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="../../about.html">Sobre</a></li>
+          <li><a href="../../privacy.html">Privacidade</a></li>
+          <li><a href="../../terms.html">Termos</a></li>
+          <li><a href="../../en/tracks/binary-twos-complement/" hreflang="en">English</a></li>
+          <li><a href="https://github.com/damascenogn/mic1-web-studio" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Preferências de privacidade e cookies"></div>
+  <script type="module" src="../../src/portal.js"></script>
+</body>
+</html>
